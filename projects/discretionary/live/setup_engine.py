@@ -32,6 +32,15 @@ LEDGER = os.path.join(HERE, "setup_ledger.jsonl")
 T2SB_LEDGER = os.path.join(HERE, "touch2sb_ledger.jsonl")   # ★本命touch2sbの発火記録（demo_execが読んで撃つ・観測も兼ねる）
 T2SB_STATE = os.path.join(HERE, "touch2sb_state.json")      # 最後に書いた確認足ts（同じ足での二重記録を防ぐ）
 SPREAD_LOG = os.path.join(HERE, "spread_log.jsonl")   # 2分ごとの実測スプレッド(JST時間帯別の中央値→AI成績のコスト控除に使う)
+# ★ゲートA-0（2026-11-29 会長GO）: 発火した瞬間の「入力そのもの」を凍結する追記専用の記録。
+#   中壁が往復した原因は成績ではなく、測り直すと壁の位置と発火がずれること。wallbox.dynamic_box は
+#   渡した窓だけで決まる純粋な計算なので、ずれの源は「どの窓を渡したか」＝足の中身と走査の開始位置だけ。
+#   足は後から取り直すと変わる（11-01〜11-11の時刻ずれバグが実例）ので、その場で保存しておけば
+#   定義を作り直さずに1件ずつの再生ができる。前向きのみ（過去は復元できない）。
+#   ファイル名は台帳から作る。15分車線は se.LEDGER を差し替えて sync_once を呼ぶので、
+#   固定名にすると5分と15分の発火が同じファイルに混ざり、連番IDまで衝突する。
+def _box_snaps_path():
+    return os.path.splitext(LEDGER)[0] + "_box_snapshots.jsonl"
 DAMASHI_FILE = os.path.join(HERE, "damashi_hour_jst.json")
 INTERVAL = 15           # ★2026-10-22 会長GO: 再加速(肥料)を紙に近づけるため2分→15秒(sync_once実測0.51s=激軽)。setup_ledger/reaccelが15秒更新=fertが鮮度内で掴む
 RETRACE_BARS = 12       # 戻り目を待つ本数（1時間）
@@ -283,6 +292,37 @@ def _touch2_from(o, h, l, c, idx, ib, side, wall, width, n):
     return out
 
 
+def _box_snapshot(m5, i_box, i_break, start_t):
+    """ゲートA-0: 再生に必要な最小の入力を固めて返す（読取のみ・副作用なし）。
+       dynamic_box は渡した窓の高安終値しか見ない純粋な計算なので、壁の位置の再現に要るのは
+       (1) 窓の足そのもの (2) 箱を計算した足の位置 (3) 走査の開始位置 の3つ。
+       ただし**発火**の再現にはブレイク足とその1本前の終値も要る。箱の窓はブレイク足より前で
+       終わっている（後読み防止）ので、窓だけ保存すると発火を検算できない。だから保存する範囲は
+       「箱の窓の先頭 〜 ブレイク足」まで伸ばし、どこまでが箱の窓かを n_box_win で持たせる。
+       寄り値も入れる（特徴量と約定判定が使う）。"""
+    i0 = max(0, i_box - wallbox.WALL_WIN)
+    iend = max(i_box, i_break)
+    sl = m5.iloc[i0:iend + 1]
+    o_ = sl["open"].to_numpy(); h_ = sl["high"].to_numpy()
+    l_ = sl["low"].to_numpy();  c_ = sl["close"].to_numpy()
+    bars = []
+    for j, t in enumerate(sl.index):
+        bars.append([int(pd.Timestamp(t).timestamp()), round(float(o_[j]), 3),
+                     round(float(h_[j]), 3), round(float(l_[j]), 3), round(float(c_[j]), 3)])
+    return {
+        "wall_win": int(wallbox.WALL_WIN),
+        "scan_start_t": int(start_t) if start_t is not None else None,
+        "i0": int(i0), "i_box": int(i_box), "i_break": int(i_break),
+        "n_box_win": int(i_box - i0),          # bars[:n_box_win] が箱を作った窓
+        "box_bar_t": int(pd.Timestamp(m5.index[i_box]).timestamp()),
+        "break_bar_t": int(pd.Timestamp(m5.index[i_break]).timestamp()),
+        "win_first_t": bars[0][0] if bars else None,
+        "win_last_t": bars[-1][0] if bars else None,
+        "n_win": len(bars),
+        "bars": bars,
+    }
+
+
 def scan(m5, dm, start_t=None):
     """過去→現在へ一方向に走査し、セットアップ記録の列を返す（先読みなし・確定的）。
        start_t: この epoch 以降のバーから走査を始める（台帳の続きから＝窓のズレで過去が湧かない）。"""
@@ -334,6 +374,7 @@ def scan(m5, dm, start_t=None):
             i += 1; continue
         direction, kind, wall = ev
         emitted.append((float(wall), direction, i_break))
+        i_box = i                                     # 箱を計算した足＝経路依存の源。i はこの後ブレイク足に移る
         i = i_break                                   # 以降の特徴・戻り目探索はブレイク足基準
         if kind == "outer":
             pool = pool_width(dn, mid, up, direction)
@@ -372,6 +413,11 @@ def scan(m5, dm, start_t=None):
             "features": feats,
             "status": "waiting", "entry_mode": "retest",
         }
+        # ゲートA-0: 台帳には入れず、新規採録のときだけ別ファイルへ逃がす（台帳の型は変えない）
+        try:
+            s["_snap"] = _box_snapshot(m5, i_box, i_break, start_t)
+        except Exception as e:
+            sys.stderr.write("snap build err: %s\n" % e)
         # 追いかけ変種（抜けた足の終値で即エントリー）
         ch_entry = float(c[i])
         ok_ch = (sl > ch_entry > tp) if side == "SELL" else (tp > ch_entry > sl)
@@ -655,6 +701,7 @@ def sync_once(n_bars=None):
     now = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(LEDGER, "a", encoding="utf-8") as f:
         for s in setups:
+            snap = s.pop("_snap", None)   # ゲートA-0: 台帳には書かず、新規採録時だけ別ファイルへ
             k = _key(s)
             # 建玉を持った瞬間の実測スプレッドを記録に残す（成績のコスト控除＝実測優先・無ければ時間帯中央値/仮値）
             if s.get("status") == "open" and tick and "spread_pt" not in s:
@@ -672,6 +719,21 @@ def sync_once(n_bars=None):
                 except Exception as e:
                     sys.stderr.write("v1 err: %s\n" % e)
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                # ★ゲートA-0: 発火の入力を凍結する。別ファイル・追記のみ・try で囲むので
+                #   ここが失敗しても紙の記帳と執行は絶対に止まらない。
+                if snap is not None:
+                    try:
+                        with open(_box_snaps_path(), "a", encoding="utf-8") as sf:
+                            row = {"id": rec["id"], "kind": "box_snapshot",
+                                   "ledger": os.path.basename(LEDGER),
+                                   "break_time": rec["break_time"], "break_jst": rec["break_jst"],
+                                   "wall_kind": rec["wall_kind"], "dir": rec["dir"],
+                                   "wall": rec["wall"], "up": rec["up"], "dn": rec["dn"],
+                                   "mid": rec["mid"], "logged_at": now}
+                            row.update(snap)
+                            sf.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    except Exception as e:
+                        sys.stderr.write("snap write err: %s\n" % e)
                 by_key[k] = rec["id"]; recs[rec["id"]] = rec
                 added += 1
             else:

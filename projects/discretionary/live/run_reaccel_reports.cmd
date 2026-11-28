@@ -23,3 +23,6 @@ cd /d C:\Users\user\.aurel\bin
 rem Outer vs mid wall monthly, observation only (2026-11-28, read-only)
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" wall_kind_monthly.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Gate A-2 replay check - do the saved inputs reproduce wall and firing one by one (2026-11-29 chairman GO)
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" box_replay_check.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
