@@ -294,7 +294,59 @@ for Y in range(2012, 2027):
 p("- " + " / ".join("%d %+.0f" % (a, b) for a, b in zip(ys, bs)))
 p("- β<0 の年 %d/%d" % (int(np.sum(np.array(bs) < 0)), len(bs)))
 
+# --- 3b. 年内 vs 年間（事後・記述）: 年 FE で within 変換した版 -----------------
+# 注意: 年平均での除去は **その年の未来を使う**（実時間で不可能）。
+# 目的は「年別 β が一斉に負なのに プールで 0」という矛盾の正体を特定することだけ。
+p("")
+p("## 3b. 年内 vs プール の分解（事後・記述・年 FE は look-ahead）")
+p("")
+p("| h | 窓 | β_within(年FE) | boot t | β_pool | sd(z) 全体 | sd(z) 年内 |")
+p("|---|---|---|---|---|---|---|")
+for h in (21, 63):
+    fwd = np.full(N, np.nan)
+    fwd[:N - h] = (lc[h:] - lc[:N - h]) * 1e4
+    for wname, msk in (("在 2010-20", IS), ("外 2021-26H1", OS)):
+        mm = msk & np.isfinite(z_ec) & np.isfinite(fwd)
+        zz, ff, yy = z_ec[mm], fwd[mm], yr[mm]
+        dz = np.empty_like(zz)
+        df_ = np.empty_like(ff)
+        for Y in np.unique(yy):
+            s = yy == Y
+            dz[s] = zz[s] - zz[s].mean()
+            df_[s] = ff[s] - ff[s].mean()
+        Xc = np.column_stack([np.ones(len(dz)), dz])
+        bw, *_ = np.linalg.lstsq(Xc, df_, rcond=None)
+        se_b, nb = block_boot_beta(Xc, df_, h, 2000)
+        bp_, _ = cell(z_ec, h, msk, "pool")
+        p("| %d | %s | %+.0f | %+.2f | %+.1f | %.2f | %.2f |"
+          % (h, wname, bw[1], bw[1] / se_b if se_b else np.nan, bp_["beta"],
+             zz.std(), np.sqrt(np.mean(dz ** 2))))
+
+# --- 6. 水準 vs 変化（この行の本当の構造）--------------------------------------
+p("")
+p("## 6. 水準（アンカー）vs 変化（同時共変動）— どちらに関係が在るか")
+dl = np.diff(lc) * 1e4
+dy = np.diff(yv)
+p("")
+p("| 窓 | ρ(Δlc, Δy) 日次 | ρ(Δ21 lc, Δ21 y) | ρ(水準 lc, y) |")
+p("|---|---|---|---|")
+for wname, msk in (("在 2010-20", IS), ("外 2021-26H1", OS), ("全 2010-26H1", np.ones(N, bool))):
+    m1 = msk[1:] & np.isfinite(dl) & np.isfinite(dy)
+    r1 = np.corrcoef(dl[m1], dy[m1])[0, 1]
+    l21 = (lc[21:] - lc[:-21]) * 1e4
+    y21 = yv[21:] - yv[:-21]
+    m2 = msk[21:] & np.isfinite(l21) & np.isfinite(y21)
+    r2 = np.corrcoef(l21[m2], y21[m2])[0, 1]
+    r3 = np.corrcoef(lc[msk], yv[msk])[0, 1]
+    p("| %s | %+.3f | %+.3f | %+.3f |" % (wname, r1, r2, r3))
+p("")
+p("- 読み: **変化は負（理論どおり）・水準は窓で符号が変わる** → 「実質金利が決める")
+p("  水準（アンカー）」が存在しないので、そこからの乖離 z は誤差修正項として機能しない。")
+p("- Engle–Granger: 残差 DF t = %.2f（≫ −3.4）＝共和分なし。主仮説は前提の段階で不成立。" % df_t)
+
 # 二値状態の少数側（候補 112）
+p("")
+p("## 7. 二値状態の少数側件数（方法論候補 112）")
 for wname, msk in (("在", IS), ("外", OS)):
     mm = msk & np.isfinite(z_ec)
     hi = int(np.sum(z_ec[mm] > 0))
