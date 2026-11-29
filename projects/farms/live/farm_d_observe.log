@@ -3721,3 +3721,6 @@ MemoryError
   M5 17110本 (2026-10-01 00:00:00+00:00..2026-11-29 09:45:00+00:00)
   新規記録 1本 / 台帳累計 123本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
     2026-11-29 09:20:00+00:00 SELL entry58773.34 risk366.62 R+0.73 net+0.68
+[探索観測] yfinance BTC-USD 取得中...
+  M5 17116本 (2026-10-01 00:00:00+00:00..2026-11-29 10:15:00+00:00)
+  新規記録 0本 / 台帳累計 123本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
