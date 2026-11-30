@@ -1656,3 +1656,24 @@ You've hit your session limit · resets 2:10am (Asia/Tokyo)
 PROMOTED.md は変更なし（正しく空）。書き込みは AUREL_RESEARCH 配下のみ、本番・執行機・プロップには一切触れていません。
 2026/11/30  6:46:24.22 done
 ========== 2026/11/30 12:30:02.70 cycle start ==========
+Cycle 71 complete — ran synchronously, all numbers filled, one entry appended.
+
+## What I did
+
+**Picked (deepening, per the 探索:深化 ledger):** the one conditioning dimension left open after c7/c21/c23/c59/c61/c68 closed the exit-path system — **the memory of the price level itself**: does a target wall we already attacked recently behave differently?
+
+**Enabling discovery (new tool):** the scan cache only held R-relative quantities, so "what price level was this trade at" was unavailable. I found and verified an identity — `high0 − low0 = (mfe_bar0 + mae_bar0)·risk` (median error 1.3e-4 USD) — which **exactly recovers the entry price**, hence absolute entry/stop/target wall levels for all 19404 trades with no M5 scan. That unlocks cross-checking our walls against round numbers, strike prices, prior-session extremes, fix levels.
+
+## Results (pre-registered, IS 2010-20 / OOS 2021-26H1)
+
+- **Main cell null.** Re-attacked wall (≤14 d, same side, |ΔT| ≤ 0.25·risk) vs virgin: Δx = **−0.76 pp** (t −0.78, MDE 2.73) IS / **+0.01 pp** (t +0.01, MDE 3.40) OOS; Δμ −0.021R / −0.001R → gate ㉛ fails. The **offset placebo was larger than the real effect** (OOS −2.51 pp, t −2.14), so level identity contributes less than the regime/geometry confound.
+- **Trap documented:** the raw TP-rate gap (+1.8 / +2.6 pp) is **100% explained by the RW geometry q̄** (+2.8 / +2.5 pp) — a "re-attacked walls get hit more" headline would be pure `b`.
+- **Real positive — closed half of c37's open item:** the slow state in wall width is **not** reuse of the same wall. Dropping every same-level repeat leaves weekly lag1 at +0.655 vs a matched random-thinning control of +0.675 ±0.018 (1.1 sd). Isolated walls alone still persist at r1 +0.30–0.50. The "same *range*" variant stays undecided (power).
+- One grid cell (L=3 d) passed its placebo and an 8-cell FWER permutation (p 0.0150) at OOS +5.53 pp — but IS is flat (+0.41, t 0.27), so it fails the pre-registered rule and is logged as a forward cell only.
+
+**Strongest counter-argument recorded:** that L=3 cell is probably selecting "pullback-and-retest within one swing", not level memory — and the decisive tell is that the `prev=TP` arm flips sign between windows (IS −3.57 pp vs OOS +7.35 pp), which no genuine absorption mechanism can do.
+
+**Also logged:** methodology candidates 136 (print the placebo family's max effect next to MDE) and 137 (always show q̄/b̄ in group tables), plus a closed-form O(n) clustered SE (c71b's day-loop version blew the 250 s budget; c71c finished in 21 s).
+
+Writes went only to `AUREL_RESEARCH/` (findings/2026-11-30.md +1 entry, backlog, DATA_MAP, cells.csv, 3 result files, 3 scripts). No scan built, no orders, nothing production touched.
+2026/11/30 12:52:13.67 done
