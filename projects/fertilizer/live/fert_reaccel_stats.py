@@ -103,7 +103,10 @@ def main():
             return "  %-14s n=%d\n" % (lab, s.get("n", 0))
         return "  %-14s n=%2d 平均R%+.3f 合計R%+.2f 勝率%d%% DD%.1fR 損益%+.2f$\n" % (
             lab, s["n"], s["avg_R"], s["sum_R"], s["win"], s["max_dd_R"], s["profit_usd"])
-    md = "# 肥料reaccel(806809) デモ成績 — 台帳集計 %s\n\n" % res["generated"]
+    # ★見出しに口座番号を書かない(2026-12-01): 6桁なので金額マスク(8桁以上)を素通りし、
+    #   このファイルを鏡に入れようとした時に口座番号が外部へ出る寸前だった。
+    #   「秘密は桁数で判定できない」(11-28の教訓)の2例目。
+    md = "# 肥料reaccel(金デモ) 成績 — 台帳集計 %s\n\n" % res["generated"]
     md += "約定%d本(建玉中%d・確定%d)。R=約定値基準・損益は手数料込み実額。\n\n" % (len(fills), open_n, len(closes))
     md += "## ① 撃つ集合(2026-10-24 GO: keep+drop 全部)\n"
     md += line("全部(確定)", res["all"]) + line("採用keep", res["keep"]) + line("除外drop", res["drop"])
