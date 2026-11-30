@@ -139,10 +139,10 @@ say("| 窓 | 両側 min Δx (t) | **方向側のみ Δx (t) n** | 逆側のみ �
 say("|---|---|---|---|")
 for wn, wm in W.items():
     gd = (d_dir <= 0.25 * rk_f) & okv; go = (d_opp <= 0.25 * rk_f) & okv
-    d0, _, t0 = clus_diff(x_dec, g, day_tw, wm & dec_tw & okv)[:3]
+    d0, _, tz = clus_diff(x_dec, g, day_tw, wm & dec_tw & okv)[:3]
     d1, _, t1, n1, _, _ = clus_diff(x_dec, gd, day_tw, wm & dec_tw & okv)
     d2, _, t2, n2, _, _ = clus_diff(x_dec, go, day_tw, wm & dec_tw & okv)
-    say(f"| {wn} | {100*d0:+.2f} ({t0:+.2f}) | **{100*d1:+.2f} ({t1:+.2f}) {n1}** | {100*d2:+.2f} ({t2:+.2f}) {n2} |")
+    say(f"| {wn} | {100*d0:+.2f} ({tz:+.2f}) | **{100*d1:+.2f} ({t1:+.2f}) {n1}** | {100*d2:+.2f} ({t2:+.2f}) {n2} |")
 say("")
 
 say("## R4 在の部分窓（独立 3 窓）と年別符号")
@@ -172,14 +172,14 @@ say("## R5 プラセボ族を広げる（内部点 m = 0.1..0.9 の 9 本・帰�
 say("| 窓 | 実測 Δx (t) | プラセボ 9 本の min..max | max\\|Δx\\| (t) | sd(プラセボ) |")
 say("|---|---|---|---|---|")
 for wn, wm in W.items():
-    d0, _, t0 = clus_diff(x_dec, g, day_tw, wm & dec_tw & okv)[:3]
+    d0, _, tz = clus_diff(x_dec, g, day_tw, wm & dec_tw & okv)[:3]
     vals = []
     for m in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
         gp = (np.abs(T_tw - (lx + m * (hx - lx))) <= 0.25 * rk_f) & okv
         dp, _, tpp = clus_diff(x_dec, gp, day_tw, wm & dec_tw & okv)[:3]
         if np.isfinite(dp): vals.append((dp, tpp))
     arr = np.array([v[0] for v in vals]); mi = int(np.argmax(np.abs(arr)))
-    say(f"| {wn} | {100*d0:+.2f} ({t0:+.2f}) | {100*arr.min():+.2f} .. {100*arr.max():+.2f} | "
+    say(f"| {wn} | {100*d0:+.2f} ({tz:+.2f}) | {100*arr.min():+.2f} .. {100*arr.max():+.2f} | "
         f"{100*arr[mi]:+.2f} ({vals[mi][1]:+.2f}) | {100*arr.std(ddof=1):.2f} |")
 say("")
 

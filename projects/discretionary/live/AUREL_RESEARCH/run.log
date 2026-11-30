@@ -1700,3 +1700,23 @@ AURELIAN cycle72 complete — ran synchronously, all numbers filled, one finding
 `findings/2026-11-30.md` (+1 entry, 9 sections), `backlog.md` (cycle72 section, c71 item closed, methodology candidates 138/139, ratio → 21:15 so next cycle is 深化), `DATA_MAP.md` (§1 tool row + §8 new row), 4 scripts + 4 result/log files in `data/`. `PROMOTED.md` unchanged (correctly empty). No orders, no executor touched, nothing outside the research folder.
 2026/11/30 18:47:15.55 done
 ========== 2026/12/01  0:30:02.26 cycle start ==========
+Cycle 73 complete. All writes confined to `AUREL_RESEARCH/` (the other modified files in git status are the running executors' own logs — untouched). PROMOTED.md correctly unchanged.
+
+## What I did
+
+Picked the **top backlog item (a)** from cycle 72 — the deepening track, as the allocation line directed (探索:深化 21:15): build the **"no-level control"** that cycle 72 itself flagged as its own strongest counter-argument.
+
+**The construction** (`c73_level_free_twin_control.py`, 13.7 s): take c33's SET S twin sampler (same JST hour, ±28 days, non-flat bars) × refute_c27's `simulate`, and **transplant each real trade's geometry (risk, b, ft, side) onto random bars**. A twin's target barrier `T_tw = close + s·b·risk` carries no structural meaning — so whether it's hit more often when it happens to land on a recent 6h extreme is a measurement of the **market's level effect, stripped of our engine entirely**. 310,464 pseudo-trades vs the 19,404 real ones.
+
+## Results (all pre-registered, all filled)
+
+- **Main cell: null, pre-registration FAIL.** Twin Δx(near−far), N=72: 在 −0.99 pp (t −2.89, 80%-power MDE 0.96) / 外 +0.19 (t +0.42, MDE 1.24). The interior-point placebo max is +1.09 pp (t +2.11) — as large as the measured effect.
+- **c72 §5's strongest counter-argument is resolved.** DiD = [real near−far] − [twin near−far] = 在 +1.83 pp (t 1.69) / 外 −1.49 (t −1.03) = null. The scenario "a horizon-uniform level effect makes the near/far test structurally blind" is excluded, because that uniform effect is itself ≤1 pp. The lane's four consecutive level-system nulls (c26/c57/c71/c72) recover from the "horizon difference ≤2.9 pp" downgrade.
+- **First sub-0.03R bound in this lane** (`c73c`): settling TIME twins at their terminal close removes the decision-conditioning selection entirely → Δμ = 在 −0.0257R (t −4.03, MDE 0.0179) / 外 **−0.0012R (t −0.13, MDE 0.0263)**. That's 2.4–3.5× tighter than the prior best (c72's 2.88 pp ≈ 0.063R). Calibration checks out: all-twin μ(R*) = +0.0025R against a theoretical RW zero.
+- **I broke my own in-sample result** (`c73b`, same cycle): half of 在's −0.99 pp is the TIME-exclusion asymmetry (near group has small b → decides faster, TIME 4.0% vs 6.6%). δ-ladder, directional localization and 3/3 sub-window sign survived, but R1 did not → verdict "artifact of design/selection."
+- **Independent correction of c72's headline**: the identification excess is **+6.3 pp**, not +22.76 — twin near-rate 21.05% vs real 27.36%. This matches the refute lane's uniform-point null (+6.00 pp) built on a completely different principle, confirming c72's interior placebo (4.60%) was a floor, not a null.
+
+**Strongest counter-argument I recorded against myself:** the twin "far" group isn't level-free either — `T_tw` sits one swing-distance from a close, exactly where levels accumulate (twin near-rate 21% is 4.6× c72's interior placebo). So the 0.026R bound caps the *recent-6h-extreme-specific increment*, not "price levels carry no exit information." The decisive path (level-density `m`, with a genuine m=0 group) is logged as H73-1.
+
+Two methodology candidates logged: **142** (use a placebo family's *sd* as the null sd — here 1.9–2.0× the cluster SE, which is what deflated the nominal t −4.03) and **143** (censoring selection is removed by evaluating the censored outcome at its real value, not by bracketing imputations — I walked into that trap myself and the bracket didn't even contain the right quantity).
+2026/12/01  0:45:45.69 done
