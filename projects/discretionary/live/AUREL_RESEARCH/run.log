@@ -1720,3 +1720,4 @@ Picked the **top backlog item (a)** from cycle 72 — the deepening track, as th
 
 Two methodology candidates logged: **142** (use a placebo family's *sd* as the null sd — here 1.9–2.0× the cluster SE, which is what deflated the nominal t −4.03) and **143** (censoring selection is removed by evaluating the censored outcome at its real value, not by bracketing imputations — I walked into that trap myself and the bracket didn't even contain the right quantity).
 2026/12/01  0:45:45.69 done
+========== 2026/12/01  6:30:02.77 cycle start ==========
