@@ -1,42 +1,42 @@
 {
- "generated": "2026-11-30 06:45",
+ "generated": "2026-12-01 06:45",
  "rule": "R-05 (2026-11-17 会長GO)",
  "metric": "紙・再加速 正味R(コックピットと同じ)",
- "n_closed": 443,
+ "n_closed": 450,
  "g1_chop_avg": {
-  "n": 116,
+  "n": 122,
   "n_needed": 100,
-  "avg_R": 0.064,
+  "avg_R": 0.082,
   "unlabeled": 0,
   "hit": false,
   "state": "本数到達・平均R≥0=無事"
  },
  "g2_drawdown": {
-  "cum_R": 46.01,
+  "cum_R": 47.66,
   "peak_R": 49.62,
-  "dd_now": -3.62,
+  "dd_now": -1.97,
   "limit": -15.0,
   "hit": false,
-  "state": "想定内(-3.6R / 線-15R)"
+  "state": "想定内(-2.0R / 線-15R)"
  },
  "g3_big_share": {
   "n": 100,
-  "big_n": 9,
-  "share": 0.09,
+  "big_n": 7,
+  "share": 0.07,
   "min": 0.05,
   "hit": false,
-  "state": "健在(9%)"
+  "state": "健在(7%)"
  },
  "g4_cusum": {
-  "n": 1,
+  "n": 8,
   "since": "2026-11-28",
   "k": 0.052,
   "h": 80.0,
-  "S": 1.06,
-  "S_max": 1.06,
+  "S": 1.07,
+  "S_max": 2.4,
   "fired_at": null,
   "hit": false,
-  "state": "遅れ1.1 / 線80(前向き1本)"
+  "state": "遅れ1.1 / 線80(前向き8本)"
  },
  "any_hit": false,
  "action": "触れたら『合わない』の検討(サイズ縮小/休止・会長GO)。レシピは変えない。"

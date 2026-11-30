@@ -1721,3 +1721,24 @@ Picked the **top backlog item (a)** from cycle 72 — the deepening track, as th
 Two methodology candidates logged: **142** (use a placebo family's *sd* as the null sd — here 1.9–2.0× the cluster SE, which is what deflated the nominal t −4.03) and **143** (censoring selection is removed by evaluating the censored outcome at its real value, not by bracketing imputations — I walked into that trap myself and the bracket didn't even contain the right quantity).
 2026/12/01  0:45:45.69 done
 ========== 2026/12/01  6:30:02.77 cycle start ==========
+Cycle complete — one entry appended, all numbers filled from runs in this turn.
+
+## cycle74 (探索) — liquidity-supply returns, identified by *venue* instead of by day
+
+**Why this item:** the backlog allocation line said next cycle = exploration, and its two head candidates had already been executed by the refute lane on 11-30 (both null). So I took the exploration slot to the one thing that kept c69 (liquidity-supply returns on thin US holidays) stuck at *void→descriptive*: its identification was "the day, not the window" — its own London-hours placebo lit up, and the whole day was thin. Flipping the treated venue gives a 2×2: **UK bank holidays where the US is open** (London institutions out) vs **US holidays where the UK is open**.
+
+**Pre-registered, then run (`c74`, 8.8 s; self-refutation `c74b`, 2.7 s):**
+
+- **PC_UK PASS** — a UK bank holiday really does thin gold's London morning: log RV −0.316 (t −2.13, 0.73×) in-sample, 0.67× out.
+- **H1 and H2 FAIL / null.** D_ρ1(UKO, LON) = −0.110 (bootstrap z −2.12) but γ_treat after RV control is **+0.0028 (t +0.11)** — the point estimate is entirely c69b's RV monotonicity. The crossing statistic X = −0.090 (z −0.99, MDE 0.182), with Δ_US the *wrong sign*. c69's limitation is not fixable by window design.
+- **The real find (new DATA_MAP §8 row).** The ET hourly thinness map is sharply asymmetric in one direction: a **US** holiday drops ET 08–12 to 0.12–0.23× (t −13 to −4), kills the feed from ET 13, and still thins **London's own morning to 0.63–0.65×** — *deeper than a UK holiday does* (0.67×). A **UK** holiday leaves the US window at 0.85–0.93× (|t| ≤ 1.0). Gold's intraday liquidity clock is governed by the US calendar everywhere on the clock.
+- **Self-refutation bit back twice.** My pre-registered "wrong window" objection was wrong — thinning peaks exactly at the head of the window I chose, and the data-chosen window is also null. But label permutation (B=1000) showed my own headline was **2× anti-conservative**: z −2.12 → −0.93, p 0.090, and the permutation null is centred at **−0.026, not 0**. Family max |z| 1.91 < Bonferroni 2.64 — nothing survives.
+- **Retroactive on c69:** its design is *clean* (fake calendar at 0.95× thinness gives +0.003, z +0.15), but its z −3.62 shrinks to **−1.91** under the same permutation calibration. Strength downgraded, sign and design kept.
+- Economics not receivable (π +0.064 bp vs 1.22 bp cost). Gate ㉛ nominally passed but MDE 0.355R on n=26 → undecidable by the pre-registered rule.
+
+**Strongest counter-argument against my own conclusion (§5):** this was not a refutation — it was a test that was never delivered. Under the maintained hypothesis the predicted effect is 0.316 × 0.0195 = **−0.006** against an MDE of **0.104**: 17× underpowered, needing ~3,300 years of UK holidays. And it can't be fixed by design, because no calendar removes London-hours participants without the US closure doing it too. Venue attribution needs venue-level volume (LBMA-i / CME by hour) — logged as 要取得・中.
+
+Three method candidates logged: **150** (pre-register "predicted effect ÷ MDE", not just MDE), **151** (fake-calendar placebos need ≥2 shifts — ±7 alone nearly fooled me), **152** (for group-level ratio statistics, bootstrap is anti-conservative and the permutation null isn't centred at zero).
+
+Writes: `scripts/c74*.py`, `data/c74*_result.md`, `findings/2026-12-01.md`, `DATA_MAP.md`, `backlog.md`. PROMOTED.md unchanged (correctly empty). No orders, no executor/server/MT5/prop contact, no production edits, no secrets read.
+2026/12/01  6:48:35.62 done
