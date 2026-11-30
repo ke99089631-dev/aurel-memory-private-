@@ -1678,3 +1678,24 @@ Cycle 71 complete — ran synchronously, all numbers filled, one entry appended.
 Writes went only to `AUREL_RESEARCH/` (findings/2026-11-30.md +1 entry, backlog, DATA_MAP, cells.csv, 3 result files, 3 scripts). No scan built, no orders, nothing production touched.
 2026/11/30 12:52:13.67 done
 ========== 2026/11/30 18:30:07.17 cycle start ==========
+AURELIAN cycle72 complete — ran synchronously, all numbers filled, one findings entry appended.
+
+## What I did (探索 lane, per backlog's allocation line 20:15 → 探索)
+
+**Question picked:** backlog's top exploration candidate — *what are our walls, in the market's own vocabulary?* c71 had just made the entry price exactly recoverable from the scan cache, so the absolute levels of all 19404 trades (entry P, target wall T, stop wall S) became available for the first time. Pre-registered in the script docstring before looking at numbers; 4 scripts, 2.7 + 6.1 + 1.5 + 1.8 s, existing caches only (`refute_c4_scan_paths` + `XAU_m5_ohlc.npz`), no scan.
+
+## Results
+
+**Pre-registered main cell (round numbers × target wall) = null, FAIL.** 在 Δx −3.27 pp (t −1.02, 80%-power MDE 8.99), 外 −0.65 (t −0.16) — and the phase-offset placebo max (−4.78, t −1.48) is *larger* than the real effect. Gate ㉛ fails (在 Δμ −0.0513R).
+
+**A real identification, in/out/recent consistent:** the target wall **is the last 6 hours' extreme** 27.4% (在) / 20.6% (外) / 19.4% (recent) of the time, against 4.6/4.1/3.4% for in-range placebo levels (t 24–51). Median distance from the 1-day extreme: 0.96 → 1.38 → 1.66 risk. The **stop wall is anti-coincident** (−3.7 / −9.3 pp below placebo) — it sits inside the range. And entry prices **avoid** round numbers (6/6 negative across 3 windows × 2 grids), independently reproducing c26's occupancy deficit from the trade side.
+
+**I destroyed my own strongest-looking result.** "T/S coincide with the prior session's high/low" looked strong (在 +2.63 pp, t 8.85). Two checks killed the institutional reading: the excess is **flat in k** (sessions back), and a **pseudo-session boundary shifted 12 h** gives a *larger* excess (+3.92, t 12.62). So "prior session extreme" is retracted — what survives is "an extreme of roughly a 1-day window".
+
+**Conditioning is null everywhere** (12/12 cells |t|<1.6; 在 MDE 2.9 pp at 80% power, n_near 3088 — the tightest the level family has had). The obvious objection that near/far is really a b-split (b̄ 0.82 vs 1.23) is settled: b-decile FE and continuous q control move Δx by ≤0.22 pp. Also a clean demo of candidate 137 — raw TP-rate gap +9.36 pp is 91% geometry (q̄ gap +8.52), and OOS the sign flips.
+
+**Strongest counter-argument I recorded against myself:** the `far` group is not a "no level" control — the engine always anchors to some wall, so this is short-horizon vs older-horizon levels. My null should be read as *"horizon differences ≤2.9 pp"*, not "level identity carries no information". Decisive path named (c33/c66 twin simulator with randomized levels), not run this cycle.
+
+## Written (all under AUREL_RESEARCH)
+`findings/2026-11-30.md` (+1 entry, 9 sections), `backlog.md` (cycle72 section, c71 item closed, methodology candidates 138/139, ratio → 21:15 so next cycle is 深化), `DATA_MAP.md` (§1 tool row + §8 new row), 4 scripts + 4 result/log files in `data/`. `PROMOTED.md` unchanged (correctly empty). No orders, no executor touched, nothing outside the research folder.
+2026/11/30 18:47:15.55 done
