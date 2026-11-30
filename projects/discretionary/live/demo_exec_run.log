@@ -190,3 +190,4 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [起動] デモ執行 20秒おき（Ctrl+C / KILLファイルで停止）
 [observe・発注せず記録のみ] S-0646 SELL mid(reaccel) SL3663.599 TP3639.413
 [observe・発注せず記録のみ] S-0647 SELL outer(reaccel) SL3645.236 TP3622.755
+[observe・発注せず記録のみ] S-0648 SELL outer(reaccel) SL3640.935 TP3614.295
