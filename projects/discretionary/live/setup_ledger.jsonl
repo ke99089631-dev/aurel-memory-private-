@@ -12258,3 +12258,4 @@
 {"kind": "update", "target": "S-0650", "logged_at": "2026-12-01 09:50:10", "waiting_resolved": true, "entry": 3610.7, "entry_time": 1796085900, "entry_jst": "2026-12-01 09:45", "status": "open", "mfe_R": 0.45, "mae_R": 0.51, "hold_bars": 0}
 {"kind": "update", "target": "S-0650", "logged_at": "2026-12-01 10:05:11", "frozen": true, "status": "closed", "exit": 3614.459, "exit_reason": "SL", "R": -1.0, "mfe_R": 0.93, "mae_R": 2.39, "hold_bars": 3, "exit_time": 1796086800, "outcome": "ダマシ"}
 {"kind": "update", "target": "S-0650", "logged_at": "2026-12-01 10:05:11", "reaccel": {"retest_time": 1796085600, "retest_jst": "2026-12-01 09:40", "retest_tol": 2.09, "status": "invalid", "why": "リテスト中に終値が構造の外"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0650", "logged_at": "2026-12-01 10:09:01", "slip_src": "tick-sim L=1s", "spread_pt": 0.15, "slip_pt": 0.04, "sl_slip_pt": 1.731}
