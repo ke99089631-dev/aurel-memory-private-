@@ -12,6 +12,7 @@ $lanes = @(
   @{ name = 'serve_chart';  match = 'serve_chart\.py';      vbs = "$live\serve_chart_launch.vbs";  hb = '';                          hb_sec = 0 },
   @{ name = 'pinbar_lane';  match = 'pinbar_lane\.py';      vbs = "$live\pinbar_lane_launch.vbs";  hb = "$live\pinbar_state.json";    hb_sec = 240 },
   @{ name = 'setup15m';     match = 'setup_engine_15m\.py'; vbs = "$live\setup15m_launch.vbs";     hb = '';                          hb_sec = 0 },
+  @{ name = 'tf_lane';      match = 'tf_lane\.py';         vbs = "$live\tf_lane_launch.vbs";      hb = "$live\tf_lane_state.json";   hb_sec = 240 },
   @{ name = 'wall_watcher'; match = 'wall_watcher\.py';     vbs = 'C:\Users\user\.aurel\notify\wall_watcher_launch.vbs'; hb = ''; hb_sec = 0 }
 )
 $logDir = 'C:\Users\user\.aurel\logs'
