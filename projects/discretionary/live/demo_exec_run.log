@@ -203,3 +203,4 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [snapshot error・継続] PermissionError(13, 'アクセスが拒否されました。')
 [observe・発注せず記録のみ] S-0654 SELL mid(reaccel) SL3635.640 TP3606.918
 [observe・発注せず記録のみ] S-0656 BUY outer(reaccel) SL3635.401 TP3649.889
+[observe・発注せず記録のみ] S-0657 BUY outer(reaccel) SL3638.428 TP3657.930
