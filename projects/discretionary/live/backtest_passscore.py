@@ -32,8 +32,8 @@ import setup_engine as se
 import rules_v1
 from m5_loader import load_m5
 
-OUT_JSON = os.path.join(HERE, "backtest_tpgate_result.json")
-OUT_MD = os.path.join(HERE, "backtest_tpgate_result.md")
+OUT_JSON = os.path.join(HERE, "backtest_passscore_result.json")
+OUT_MD = os.path.join(HERE, "backtest_passscore_result.md")
 COST_SCENARIOS = {"typical": 1.0, "spike x2.75": 2.75, "stress x5": 5.0}
 IS_FRAC = 0.70
 ANNUALIZE = math.sqrt(252.0)
@@ -208,6 +208,55 @@ def gate_lane(name, rows, cm):
     return out
 
 
+
+
+# ── R-09 通過スコア（事前固定 PREREG-PASSSCORE-2026-12-01.md・帯10% / 2本・窓200本）──────
+PS_BAND_FR = 0.10
+PS_LIMIT = 2
+PS_WIN = 200
+
+
+def pass_score(fb, break_time, up, dn, mid):
+    """発火足より前の確定終値だけで計算。試行0は None(欠測)。"""
+    key = int(break_time) * 1000000000
+    i = fb.pos.get(key)
+    if i is None or up is None or dn is None or mid is None:
+        return None
+    width = float(up) - float(dn)
+    if width <= 0:
+        return None
+    a = max(0, i - PS_WIN)
+    c = fb.c[a:i]
+    if len(c) < 20:
+        return None
+    band = PS_BAND_FR * width
+    side = np.zeros(len(c), dtype=np.int8)
+    side[c > (mid + band)] = 1
+    side[c < (mid - band)] = -1
+    succ = 0; fail = 0; last = 0
+    for k in range(len(c)):
+        s = int(side[k])
+        if last != 0 and s != last:
+            ok = False
+            for j in range(k, min(k + PS_LIMIT, len(c))):
+                if side[j] == -last and dn <= c[j] <= up:
+                    ok = True; break
+                if side[j] == last:
+                    break
+                if c[j] < dn or c[j] > up:
+                    break
+            if ok:
+                succ += 1
+            else:
+                fail += 1
+        if s != 0:
+            last = s
+    tr = succ + fail
+    if tr == 0:
+        return None
+    return (succ - fail) / float(tr)
+
+
 # ── 本体 ────────────────────────────────────────────────────────────────────────
 def load_all(y0, y1, last="2026-07-01"):
     frames = []
@@ -257,7 +306,10 @@ def run(y0=2010, y1=2026, verify=True, limit=None):
     lanes = {"再加速×外壁(全部)": [], "再加速×外壁×採用(デモの型)": [], "再加速×中壁(全部)": [], "再加速×中壁×採用": [],
              "R08 外壁×よい賭け(予定TP>=1.0)": [], "R08 外壁×わるい賭け(予定TP<1.0)": [],
              "R08 外壁+中壁×よい賭け": [], "R08 外壁+中壁×わるい賭け": [],
-             "再加速×外壁+中壁×採用(今デモが撃つ型)": [], "戻り目(主レーン・参考)": [], "飛び乗り(chase・参考)": []}
+             "再加速×外壁+中壁×採用(今デモが撃つ型)": [], "戻り目(主レーン・参考)": [], "飛び乗り(chase・参考)": [],
+             "R09 外壁+中壁×通過スコア>0": [], "R09 外壁+中壁×通過スコア<=0": [],
+             "R09 外壁×通過スコア>0": [], "R09 外壁×通過スコア<=0": [],
+             "R09 中壁×通過スコア>0": [], "R09 中壁×通過スコア<=0": []}
     st_counts = {}
     for r in recs:
         ra = r.get("reaccel") or {}
@@ -271,6 +323,15 @@ def run(y0=2010, y1=2026, verify=True, limit=None):
             row = {"entry_time": int(ra["entry_time"]), "R": float(ra["R"]), "entry": float(ra["entry"]), "sl": float(ra["sl"]),
                    "jh": int(((int(ra["entry_time"]) // 3600) + 9) % 24), "year": year,
                    "tp_ratio": _ratio}
+            _ps = pass_score(fb, r["break_time"], r.get("up"), r.get("dn"), r.get("mid"))
+            row["ps"] = _ps
+            if _ps is not None:
+                _hi = _ps > 0
+                lanes["R09 外壁+中壁×通過スコア>0" if _hi else "R09 外壁+中壁×通過スコア<=0"].append(row)
+                if r["wall_kind"] == "outer":
+                    lanes["R09 外壁×通過スコア>0" if _hi else "R09 外壁×通過スコア<=0"].append(row)
+                else:
+                    lanes["R09 中壁×通過スコア>0" if _hi else "R09 中壁×通過スコア<=0"].append(row)
             if _ratio is not None:
                 _good = _ratio >= 1.0
                 lanes["R08 外壁+中壁×よい賭け" if _good else "R08 外壁+中壁×わるい賭け"].append(row)
