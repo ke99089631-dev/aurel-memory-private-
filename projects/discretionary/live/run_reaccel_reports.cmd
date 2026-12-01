@@ -30,3 +30,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem R-08 shadow - what if we skipped bets whose planned reward is smaller than the stop (2026-12-01 chairman GO). Read-only, we still fire every setup.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" tpgate_shadow.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem R-10 width lane shadow - wide box vs narrow box, forward only from 2026-12-02 (prereg PREREG-WIDTH-2026-12-01.md). Read-only, firing unchanged.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" widthlane_shadow.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
