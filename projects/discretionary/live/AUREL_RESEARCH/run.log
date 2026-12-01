@@ -1774,3 +1774,6 @@ c73 の「レンジ端に乗った壁は届きにくい」効果が 在 −0.99 
 
 書き込みは `AUREL_RESEARCH/{scripts/c75{,b,c,d}*.py, data/c75*.md, data/cells.csv, findings/2026-12-01.md, backlog.md, DATA_MAP.md}` のみ。PROMOTED.md 変更なし（正しく空）。発注・デモ発注なし、執行機/ライブサーバ/MT5/プロップ非接触、本番ファイル非編集、秘密非参照。
 2026/12/01 12:49:29.28 done
+========== 2026/12/01 18:30:03.66 cycle start ==========
+You've hit your session limit · resets 6:40pm (Asia/Tokyo)
+2026/12/01 18:30:10.69 done
