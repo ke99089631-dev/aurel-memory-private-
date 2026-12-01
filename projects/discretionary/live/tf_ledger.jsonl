@@ -176,3 +176,9 @@
 {"kind": "update", "target": "TF-0048", "logged_at": "2026-12-01 11:05:26", "mfe_R": 1.56, "mae_R": 0.25, "hold_bars": 3}
 {"kind": "update", "target": "TF-0049", "logged_at": "2026-12-01 11:05:26", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3591.01, "sl": 3604.67, "tp": 3506.04, "risk": 13.66, "entry_time": 1796090400, "entry_jst": "2026-12-01 11:00", "rr": 6.22}
 {"kind": "update", "target": "TF-0049", "logged_at": "2026-12-01 11:05:26", "mfe_R": 0.26, "mae_R": 0.24, "hold_bars": 1}
+{"kind": "update", "target": "TF-0048", "logged_at": "2026-12-01 11:10:01", "mfe_R": 1.56, "mae_R": 0.25, "hold_bars": 4}
+{"kind": "update", "target": "TF-0049", "logged_at": "2026-12-01 11:10:01", "mfe_R": 0.26, "mae_R": 0.63, "hold_bars": 1}
+{"kind": "update", "target": "TF-0048", "logged_at": "2026-12-01 11:15:06", "mfe_R": 1.56, "mae_R": 0.34, "hold_bars": 5}
+{"kind": "update", "target": "TF-0049", "logged_at": "2026-12-01 11:15:06", "mfe_R": 0.26, "mae_R": 0.68, "hold_bars": 1}
+{"kind": "update", "target": "TF-0048", "logged_at": "2026-12-01 11:20:11", "status": "closed", "exit": 3604.67, "exit_reason": "SL", "exit_time": 1796091300, "exit_jst": "2026-12-01 11:15", "hold_bars": 6, "mfe_R": 1.56, "mae_R": 1.13, "R": -1.0, "netR": -1.083}
+{"kind": "update", "target": "TF-0049", "logged_at": "2026-12-01 11:20:11", "status": "closed", "exit": 3604.67, "exit_reason": "SL", "exit_time": 1796091300, "exit_jst": "2026-12-01 11:15", "hold_bars": 2, "mfe_R": 0.26, "mae_R": 1.07, "R": -1.0, "netR": -1.041}
