@@ -12422,3 +12422,6 @@
 {"kind": "update", "target": "S-0661", "logged_at": "2026-12-02 03:15:09", "frozen": true, "mfe_R": 0.1, "mae_R": 0.21, "hold_bars": 1}
 {"kind": "update", "target": "S-0661", "logged_at": "2026-12-02 03:30:11", "frozen": true, "mfe_R": 0.1, "mae_R": 0.31, "hold_bars": 4}
 {"kind": "update", "target": "S-0661", "logged_at": "2026-12-02 03:35:06", "frozen": true, "mfe_R": 0.1, "mae_R": 0.33, "hold_bars": 5}
+{"kind": "update", "target": "S-0661", "logged_at": "2026-12-02 03:40:01", "frozen": true, "mfe_R": 0.1, "mae_R": 0.34, "hold_bars": 6}
+{"kind": "update", "target": "S-0661", "logged_at": "2026-12-02 03:45:15", "frozen": true, "mfe_R": 0.1, "mae_R": 0.46, "hold_bars": 7}
+{"kind": "update", "target": "S-0661", "logged_at": "2026-12-02 03:50:10", "frozen": true, "mfe_R": 0.1, "mae_R": 0.64, "hold_bars": 8}
