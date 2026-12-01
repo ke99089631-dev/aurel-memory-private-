@@ -32,6 +32,32 @@ def _df(bars):
 
 
 def _check_one(r):
+    """★2026-12-01 修理: 再生する前に「その保存を作ったエンジンの設定」に戻す。
+
+    15分の保存が4件とも再生できなかった原因がこれだった。15分エンジン(setup_engine_15m.py)は
+    起動時に次を差し替えている:
+        wallbox.WALL_WIN 200→67 / wallbox.BAND_WIN 48→16 / se.MID_POOL_BARS 6→2
+    ところがこの検算器は5分の既定値のまま再生していたので、
+      ・BAND_WIN が違う → 「今いる帯」が別物 → 候補の壁が変わって up がずれる
+        (保存3676.303 vs 再生3703.97)
+      ・MID_POOL_BARS が違う → 中壁の発火判定の遡り本数が変わって発火が再現しない
+    ★今は保存に WALL_WIN しか入っていないので、そこから足を判定して復元する(暫定)。
+      本筋は**保存側に BAND_WIN と MID_POOL_BARS も書くこと**(setup_engine.py・前向きのみ)。
+      「測る道具は、測った時の設定ごと保存しないと再生できない」=今日の教訓。
+    """
+    saved_ww = int(r.get("wall_win") or wallbox.WALL_WIN)
+    is15 = saved_ww <= 100
+    keep = (wallbox.WALL_WIN, wallbox.BAND_WIN, se.MID_POOL_BARS)
+    wallbox.WALL_WIN = saved_ww
+    wallbox.BAND_WIN = int(r.get("band_win") or (16 if is15 else 48))
+    se.MID_POOL_BARS = int(r.get("mid_pool_bars") or (2 if is15 else 6))
+    try:
+        return _check_one_inner(r)
+    finally:
+        wallbox.WALL_WIN, wallbox.BAND_WIN, se.MID_POOL_BARS = keep
+
+
+def _check_one_inner(r):
     """1件を再生して (壁が一致したか, 発火が一致したか, 理由) を返す。"""
     bars = r.get("bars") or []
     nw = int(r.get("n_box_win") or 0)
