@@ -1742,3 +1742,4 @@ Three method candidates logged: **150** (pre-register "predicted effect ÷ MDE",
 
 Writes: `scripts/c74*.py`, `data/c74*_result.md`, `findings/2026-12-01.md`, `DATA_MAP.md`, `backlog.md`. PROMOTED.md unchanged (correctly empty). No orders, no executor/server/MT5/prop contact, no production edits, no secrets read.
 2026/12/01  6:48:35.62 done
+========== 2026/12/01 12:30:03.46 cycle start ==========

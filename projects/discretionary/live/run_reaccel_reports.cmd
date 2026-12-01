@@ -26,3 +26,7 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem Gate A-2 replay check - do the saved inputs reproduce wall and firing one by one (2026-11-29 chairman GO)
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" box_replay_check.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+
+rem R-08 shadow - what if we skipped bets whose planned reward is smaller than the stop (2026-12-01 chairman GO). Read-only, we still fire every setup.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" tpgate_shadow.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
