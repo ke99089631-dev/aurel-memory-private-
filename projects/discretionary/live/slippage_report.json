@@ -1,32 +1,32 @@
 {
  "summary": {
-  "n": 0,
+  "n": 1,
   "entry_slip_0.3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
+   "n": 1,
+   "median": -0.04,
+   "mean": -0.04,
+   "p90": -0.04,
    "adverse_share": 0.0
   },
   "entry_slip_1": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
+   "n": 1,
+   "median": -0.09,
+   "mean": -0.09,
+   "p90": -0.09,
    "adverse_share": 0.0
   },
   "entry_slip_3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
+   "n": 1,
+   "median": -0.38,
+   "mean": -0.38,
+   "p90": -0.38,
    "adverse_share": 0.0
   },
   "entry_slip_120": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
+   "n": 1,
+   "median": -1.18,
+   "mean": -1.18,
+   "p90": -1.18,
    "adverse_share": 0.0
   },
   "sl": {
@@ -38,18 +38,34 @@
    "max": null
   },
   "tp": {
-   "n": 0,
-   "fill_ok": 0,
+   "n": 1,
+   "fill_ok": 1,
    "fill_miss": 0
   },
   "spread_at_entry": {
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.15,
+   "p90": 0.15,
+   "max": 0.15
   },
-  "open_vs_tick_abs_median": null,
+  "open_vs_tick_abs_median": 0.0,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-01 16:40:31"
+  "generated": "2026-12-01 17:10:32"
  },
- "rows": []
+ "rows": [
+  {
+   "id": "S-0656",
+   "side": "BUY",
+   "risk": 3.34900000000016,
+   "exit_reason": "TP",
+   "R": 3.326,
+   "bid0": 3638.75,
+   "spread_pt": 0.15,
+   "slip_0.3": -0.04,
+   "slip_1": -0.09,
+   "slip_3": -0.38,
+   "slip_120": -1.18,
+   "open_vs_tick": 0.0,
+   "tp_fill_ok": true
+  }
+ ]
 }
