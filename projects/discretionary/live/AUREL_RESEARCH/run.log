@@ -1794,3 +1794,30 @@ Cycle complete — one entry appended to `AUREL_RESEARCH/findings/2026-12-02.md`
 backlog・DATA_MAP（§1 道具／§8 心理的水準行／版履歴）・`data/cells.csv`（2行）を更新。読取と分析のみ、書込は AUREL_RESEARCH 配下だけ。
 2026/12/02  0:46:39.95 done
 ========== 2026/12/02  6:30:03.50 cycle start ==========
+Cycle 77 complete — ran synchronously, 87 s total of analysis, all numbers real.
+
+## What I did
+
+Per the backlog's allocation line (探索:深化 = 23:17 → **deepening**), I took the top deepening item (put c73's selection-zero estimator on the c76 `m` design to replace Manski bounds with point identification) **and** the one test the refutation lane had logged as its own strongest un-run objection: *"my placebo arms were coarser than the valley — the correct family is |Δ| ∈ [0.1, 0.6]·risk, and it has not been run."*
+
+Three scripts, all on existing caches (`refute_c4_scan_paths_2010_2026.json`, `XAU_m5_ohlc.npz`, twins bit-identical to c75/c76 — `Jf/RS/u` all True). No M5 scan, no MT5, no orders, no production edits.
+
+## Main results
+
+**Pre-registered main cell FAILS.** Extremes-family − m=0, Δμ(R\*), all twins, b×u 100-cell stratified: 在 **−0.0283R** (t −3.45, MDE 0.0230) / 外 **−0.0112R** (t −0.90, MDE 0.0347). Condition (2) fails.
+
+Two methodology candidates applied *before looking*, both paying off immediately:
+- **170** (cost gate printed first): floor = FEED_TOL/risk = 0.0281R, round-trip spread 0.1124R. The 在 effect is **1.01× the floor, 0.25× the spread** — economically dead regardless of t.
+- **167** (reachable/redundant/underpowered): 外 came out **"underpowered"** before any number was compared — that window cannot resolve the cost floor at all.
+
+**The refutation lane's "signal is localized at the target" is broken.** Its |Δ| ≥ 0.75 arms reproduce exactly (0/8 with |t| ≥ 2), but the un-run 0.1 ≤ |Δ| ≤ 0.6 band gives **7/12 arms with |t| ≥ 2** (t mean −1.80, max 3.54). The profile is asymmetric — alive out to Δ = **+0.60·risk** (−0.0190, t −2.05, Jaccard with Δ=0 only 0.061), dead by Δ = −0.30. Asymmetry A = −0.0273R, t −2.25 (SE via influence-function covariance).
+
+**Biggest result — the estimand isn't identified.** Treatment ⟺ "forward 6h extreme at target distance" has **Jaccard 0.830 (在) / 0.823 (外)**. So stratification choice decides the answer: b×u −0.0283R (t −3.45) ↔ b×fav6 −0.0119R (t −0.86). A new attribution tool (c77c) proves the drop is the **stratifier, not coverage**. The lane cannot currently answer "does price level affect the exit."
+
+Two incidental corrections: the 在 m≥2 figure of −0.0737R (first number ever above this lane's cost floor, 2.62×) is **extrapolation** — b×fav6 coverage is only 43%, and on covered rows it is −0.0160 (t −1.30). And Manski bounds were never the binding problem: selection-zero vs decided-only differ by **0.0011R** — c76 and its refutation spent most of their effort on a 0.001R question.
+
+## Written (AUREL_RESEARCH only)
+`scripts/c77{,b,c}*.py`, `data/c77{,b,c}*.md`, one findings entry appended to `findings/2026-12-02.md` (verified: exactly one `[cycle77]`), backlog block, DATA_MAP §2 tools + §8 psychological-level row rewritten. `PROMOTED.md` unchanged (correctly empty). Git confirms no writes outside the research folder.
+
+Next cycle is flagged **exploration** — the deepening side is now data-limited: the decisive test (ψ-controlled round-number-only arm) has MDE 0.0531R = 1.9× the cost floor, so it is known-undecidable until twins K=16→64 is built offline. That is now the second independent path demanding the same cache.
+2026/12/02  6:51:55.99 done
