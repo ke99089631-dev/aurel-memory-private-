@@ -1867,3 +1867,6 @@ backlog末尾の配分行と反証レーンの実験Bが**同じ1件**を指し�
 
 書込は `AUREL_RESEARCH/` 配下のみ（scripts/c79{,b,c}、data/c79*、findings/2026-12-02.md、backlog.md、DATA_MAP.md、cells.csv +2行）。**発注・本番編集・執行機/ライブサーバ接触・MT5接続・プロップ接触・秘密の読取はいずれも無し。PROMOTED.md は変更なし（正しく空）。**
 2026/12/02 18:48:59.32 done
+========== 2026/12/03  0:30:03.00 cycle start ==========
+You've hit your session limit · resets 2:30am (Asia/Tokyo)
+2026/12/03  0:30:08.88 done
