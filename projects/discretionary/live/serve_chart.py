@@ -659,6 +659,8 @@ def build_ai_stats(since_epoch=None):
             out[key] = {}
     # 再加速変種（会長型・第3レーン・会長GO 2026-09-29）: 同じ壁/TP・入り方だけ違う。コストは建玉時刻の時間帯中央値(or仮値)＋手数料。
     re_net, re_gross, re_status = [], [], {}
+    re_net_g = []                      # ★2026-12-02 会長GO: トレンド避け(R-01)＋悪い賭け抜き(R-08) をかけた側
+    _lab = _load_regime_labels()
     for r in sorted(recs, key=lambda r: int(r.get("break_time") or 0)):
         ra = r.get("reaccel") if isinstance(r.get("reaccel"), dict) else None
         if not ra:
@@ -672,13 +674,26 @@ def build_ai_stats(since_epoch=None):
                 "jst_hour": r.get("jst_hour"), "exit_reason": ra.get("exit_reason")}
         rn, _, _ = _net_R(fake, cm)
         re_net.append({"id": r["id"], "R": rn, "bt": bt, "kind": r.get("wall_kind")})
+        # 2つ避け: ブレイク時ER>=0.12 は外す(ERが無い本は撃つ=実装どおり) かつ 予定の利幅÷損切り幅 >= 1.0
+        er = (_lab.get(r["id"]) or {}).get("er")
+        if er is not None and float(er) >= 0.12:
+            continue
+        e, s_, tp = ra.get("entry"), ra.get("sl"), ra.get("tp")
+        if not (e and s_ and tp):
+            continue
+        risk = abs(float(e) - float(s_))
+        if risk <= 0 or abs(float(tp) - float(e)) / risk < 1.0:
+            continue
+        re_net_g.append({"id": r["id"], "R": rn, "bt": bt, "kind": r.get("wall_kind")})
     out["reaccel"] = _r_stats(re_net); out["reaccel_gross"] = _r_stats(re_gross)
+    out["reaccel_gated"] = _r_stats(re_net_g)
     out["reaccel_status"] = re_status
     if since_epoch:
         out["same"] = _r_stats([x for x in rows_net if x["bt"] >= since_epoch])
         out["same_gross"] = _r_stats([x for x in rows_gross if x["bt"] >= since_epoch])
         out["reaccel_same"] = _r_stats([x for x in re_net if x["bt"] >= since_epoch])
         out["reaccel_same_gross"] = _r_stats([x for x in re_gross if x["bt"] >= since_epoch])
+        out["reaccel_gated_same"] = _r_stats([x for x in re_net_g if x["bt"] >= since_epoch])
     # ★ルールセットv1(会長GO 2026-10-06・雨の日ルール): 採用側/除外側を並走(shadow)で集計。
     #   setup_engine が新規セットアップに v1 を付ける。それ以前の記録はここで同じ関数により後付け(読取時のみ・台帳は書き換えない)。
     try:
@@ -930,6 +945,26 @@ def build_setups(tick=None):
 
     chase = [r["chase"] for r in recs if (r.get("chase") or {}).get("status") == "closed"]
     reaccel = [r["reaccel"] for r in recs if (r.get("reaccel") or {}).get("status") == "closed"]
+    # ★2026-12-02 会長GO「2つを避けた設定の成績を再加速の横に置きたい」
+    #   トレンド避け(R-01・11-16採用): ブレイク時ER>=0.12 は撃たない。ERが無い本は撃つ(実装どおり)。
+    #   悪い賭けを抜く(R-08・12-01の発見・前向き判定はまだ): 予定の利幅 ÷ 損切り幅 < 1.0 は撃たない。
+    #   数字は隣と同じ土俵(gross)。コストを入れた版は日次レポート RESULTS_combo_gate.md。
+    _lab = _load_regime_labels()
+    _gated = []
+    for r in recs:
+        ra = r.get("reaccel") or {}
+        if ra.get("status") != "closed" or ra.get("R") is None:
+            continue
+        er = (_lab.get(r.get("id")) or {}).get("er")
+        if er is not None and float(er) >= 0.12:
+            continue
+        e, s_, tp = ra.get("entry"), ra.get("sl"), ra.get("tp")
+        if not (e and s_ and tp):
+            continue
+        risk = abs(float(e) - float(s_))
+        if risk <= 0 or abs(float(tp) - float(e)) / risk < 1.0:
+            continue
+        _gated.append(ra)
     linked = [s for s in recs if s.get("chairman")]
     agree = 0
     for s in linked:
@@ -947,6 +982,10 @@ def build_setups(tick=None):
         "by_zone": {z: grp([r for r in closed if r.get("zone") == z]) for z in ("本物帯", "中立", "ダマシ巣")},
         "chase": grp(chase),
         "reaccel": grp(reaccel),
+        "reaccel_gated": grp(_gated),
+        "reaccel_gated_labeled": sum(1 for r in recs
+                                     if (r.get("reaccel") or {}).get("status") == "closed"
+                                     and (_lab.get(r.get("id")) or {}).get("er") is not None),
         "reaccel_status": {k: sum(1 for r in recs if (r.get("reaccel") or {}).get("status") == k)
                            for k in ("open", "closed", "waiting", "no_retest", "no_trigger", "invalid")},
         "linked": len(linked), "agree": agree,
@@ -954,6 +993,26 @@ def build_setups(tick=None):
     }
     recs.sort(key=lambda r: int(r.get("break_time") or 0))     # 表示は時系列（IDの順ではなく）
     return {"setups": recs[-120:], "summary": summary}
+
+
+REGIME_LABELS = os.path.join(HERE, "reaccel_regime_labels.json")
+_LAB_CACHE = {"mtime": None, "data": {}}
+
+
+def _load_regime_labels():
+    """ブレイク時の24h効率比(ER)ラベル。reaccel_regime_forward.py が書く。更新時だけ読み直す。"""
+    try:
+        m = os.path.getmtime(REGIME_LABELS)
+    except OSError:
+        return {}
+    if _LAB_CACHE["mtime"] != m:
+        try:
+            with open(REGIME_LABELS, encoding="utf-8") as f:
+                _LAB_CACHE["data"] = json.load(f)
+            _LAB_CACHE["mtime"] = m
+        except Exception:
+            return _LAB_CACHE["data"]
+    return _LAB_CACHE["data"]
 
 
 PAPER_LEDGER = os.path.join(HERE, "paper_ledger.jsonl")
