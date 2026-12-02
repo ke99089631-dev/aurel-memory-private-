@@ -1821,3 +1821,4 @@ Two incidental corrections: the 在 m≥2 figure of −0.0737R (first number eve
 
 Next cycle is flagged **exploration** — the deepening side is now data-limited: the decisive test (ψ-controlled round-number-only arm) has MDE 0.0531R = 1.9× the cost floor, so it is known-undecidable until twins K=16→64 is built offline. That is now the second independent path demanding the same cache.
 2026/12/02  6:51:55.99 done
+========== 2026/12/02 12:30:09.27 cycle start ==========
