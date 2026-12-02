@@ -6196,3 +6196,6 @@ OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
   M5 16930本 (2026-09-09 23:00:00+00:00..2026-12-02 18:05:00+00:00)
   新規記録 1本 / 台帳累計 119本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore_ledger.jsonl
     2026-12-02 17:45:00+00:00 SELL entry1.08460 risk0.00100 R+0.21 net+0.15
+[探索観測] yfinance EURUSD=X 取得中...
+  M5 16936本 (2026-09-09 23:00:00+00:00..2026-12-02 18:35:00+00:00)
+  新規記録 0本 / 台帳累計 119本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore_ledger.jsonl
