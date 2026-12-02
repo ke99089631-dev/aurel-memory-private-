@@ -36,3 +36,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem Real-money view of the paper score - per-trade measured spread + commission, plus a bad-day column (2026-12-02 chairman GO). Read-only, nothing is overwritten.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" real_money_pnl.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Combined gate view - trend-avoid (R-01) plus drop-bad-bets (R-08), real-money cost (2026-12-02 chairman question). Read-only, firing unchanged.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" combo_gate_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
