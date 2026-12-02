@@ -1,31 +1,31 @@
 {
  "n_fire": 34,
- "n_closed": 32,
+ "n_closed": 33,
  "money": {
-  "total_usd": -142.1,
+  "total_usd": -161.73,
   "dd_usd": -296.66,
-  "avg_usd": -4.44
+  "avg_usd": -4.9
  },
  "R": {
-  "total_R": 5.67,
+  "total_R": 4.67,
   "dd_R": -8.51,
-  "avg_R": 0.177
+  "avg_R": 0.141
  },
  "risk_usd": {
-  "n": 32,
+  "n": 33,
   "min": 11.2,
-  "med": 28.485,
-  "mean": 33.11,
+  "med": 28.39,
+  "mean": 32.69,
   "max": 74.42,
   "spread_x": 6.6
  },
  "risk_skew": {
   "win_n": 11,
   "win_avg_risk": 24.52,
-  "los_n": 21,
-  "los_avg_risk": 37.61
+  "los_n": 22,
+  "los_avg_risk": 36.77
  },
- "counterfactual_flat_risk_usd": 187.62,
+ "counterfactual_flat_risk_usd": 152.52,
  "min_lot_floor": {
   "fires_with_new_fields": 2,
   "floored": 2,
@@ -34,7 +34,7 @@
  "design_risk_frac": 0.004,
  "design_vs_actual": {
   "design_dd_pct": 3.4,
-  "actual_dd_pct": 34.13,
-  "over_x": 10.03
+  "actual_dd_pct": 34.91,
+  "over_x": 10.26
  }
 }

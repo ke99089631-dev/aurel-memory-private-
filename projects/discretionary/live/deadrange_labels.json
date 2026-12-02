@@ -4,13 +4,13 @@
  "fake_th": 0.6,
  "streak_th": 3,
  "n_needed": 30,
- "generated": "2026-12-02 06:45",
+ "generated": "2026-12-03 06:45",
  "summary": {
   "all": {
-   "n": 462,
-   "avg_R": 0.149,
-   "sum_R": 68.77,
-   "win": 48.3,
+   "n": 471,
+   "avg_R": 0.154,
+   "sum_R": 72.74,
+   "win": 48.6,
    "max_dd_R": -15.94
   },
   "dead": {
@@ -21,10 +21,10 @@
    "max_dd_R": -9.84
   },
   "not_dead": {
-   "n": 396,
-   "avg_R": 0.153,
-   "sum_R": 60.75,
-   "win": 48.7,
+   "n": 405,
+   "avg_R": 0.16,
+   "sum_R": 64.72,
+   "win": 49.1,
    "max_dd_R": -11.72
   }
  },
@@ -4186,6 +4186,87 @@
    "dead": false,
    "R": -1.0,
    "entry_jst": "2026-12-02 05:20"
+  },
+  "S-0663": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": 2.228,
+   "entry_jst": "2026-12-02 09:10"
+  },
+  "S-0665": {
+   "version": "deadrange_v1",
+   "fake10": 0.4,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-02 11:25"
+  },
+  "S-0666": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-02 12:15"
+  },
+  "S-0667": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": 2.287,
+   "entry_jst": "2026-12-02 13:30"
+  },
+  "S-0668": {
+   "version": "deadrange_v1",
+   "fake10": 0.4,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-02 15:05"
+  },
+  "S-0669": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": 0.244,
+   "entry_jst": "2026-12-02 17:15"
+  },
+  "S-0670": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 0.905,
+   "entry_jst": "2026-12-02 17:55"
+  },
+  "S-0671": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 0.653,
+   "entry_jst": "2026-12-02 19:35"
+  },
+  "S-0673": {
+   "version": "deadrange_v1",
+   "fake10": 0.5,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 0.653,
+   "entry_jst": "2026-12-03 01:50"
   }
  }
 }

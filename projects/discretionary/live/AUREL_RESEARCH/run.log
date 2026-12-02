@@ -1871,3 +1871,36 @@ backlog末尾の配分行と反証レーンの実験Bが**同じ1件**を指し�
 You've hit your session limit · resets 2:30am (Asia/Tokyo)
 2026/12/03  0:30:08.88 done
 ========== 2026/12/03  6:30:09.44 cycle start ==========
+Cycle complete — one findings entry appended with real numbers (total compute: 11 s, no M5 scan, no MT5, read-only).
+
+## What I ran (cycle80, 深化×探索)
+
+Picked a question the lane never asked: **our R is a product, so what exactly is it a product of?** Opening the scan cache's recording rule algebraically gives an exact per-trade identity, which I then verified against the stored paths:
+
+```
+R* = x_true·(1+b) − ft      ft = FEED_TOL/risk = 0.10 USD / risk
+median |error| = 1.11e−16
+```
+
+**Barrier geometry decided from paths (not assumed):** 14.17% of 9659 SL trades never reached the nominal −1R wall, and 100% of TP trades reached b+ft. So the engine fires at −(1−ft)/+(b+ft) while paying −1/+b — **FEED_TOL 0.10 USD is a conservative cost already baked into the scan's R**. c27 assumed this q; now it's measured.
+
+## The result (null — no promotion)
+
+| window | x_true [pp] | net R | **fixed-USD overhead share** | hurdle x_req [pp] |
+|---|---|---|---|---|
+| IS 2010-20 | −1.43 (t −3.13) | −0.1031 | **71.0%** | 3.83 |
+| OOS 2021-26H1 | −1.40 (t −2.60) | −0.0958 | **64.4%** | 2.97 |
+| RECENT 2024-26H1 | −0.12 (t −0.16) | −0.0597 | **88.5%** | 2.41 |
+
+- **This family is overhead-limited, not skill-limited.** 64–89% of the net deficit is 0.26 USD/trade (spread 0.16 + FEED_TOL 0.10) = 0.073R → 0.053R. Break-even needs **+2.4pp** excess hit rate; the family delivers −0.1pp. **x_true > x_req in 0/17 years; x_true > 0 in 1/17 (2025 only).**
+- x_true reproduces c27 (−1.4/−1.4/−0.1, t −3.2/−2.6) by an independent route — the 1.4pp gap vs my first number was exactly ft/L, a **recording-convention trap** (methodology candidate 194).
+- **Geometry drift amplifies the deficit:** IS→RECENT, the x gain +0.0393R is 35% cancelled by the leverage term −0.0138R (b grew 0.9→1.6). IS→OOS the two cancel completely.
+- **OOS test:** assuming x stationary, observed geometry alone predicts R̄ within MDE (t +0.50 / +1.90) — x is indistinguishable from stationary at the year scale.
+- **Per D2:** measuring recent only, the "improvement" is **one year (2025)** — year-block permutation p 0.105 (RECENT) / 0.060 (2025 alone).
+
+## Strongest counter-argument (recorded, unresolved)
+
+"The hurdle fell 37%" rests entirely on extrapolating today's **0.16 USD** spread back to 2010. Under a fixed-**bp** convention the hurdle is flat (2.48 → 2.30pp) and overhead actually *rises* (0.0475 → 0.0509R). Direction survives, magnitude is 5× uncertain. Only FEED_TOL is genuinely fixed-USD. → This gives the existing needs-data item **XAU ask M1** a new, independent justification: it's the only way to measure whether the market's bid-ask scaled in bp or USD over 2010-2026.
+
+Writes: `scripts/c80_r_identity_and_hurdle.py`, `scripts/c80b_feedtol_overhead.py`, `data/c80_identity_overhead_result.md` + 2 logs, `findings/2026-12-03.md` (1 entry), `backlog.md`, `DATA_MAP.md` (§2/§4/§8). **PROMOTED.md unchanged — correctly empty.** Next cycle: 探索 (24:20).
+2026/12/03  6:51:51.51 done
