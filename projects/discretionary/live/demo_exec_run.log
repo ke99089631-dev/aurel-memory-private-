@@ -209,3 +209,5 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [observe・発注せず記録のみ] S-0661 SELL outer(reaccel) SL3616.877 TP3542.428
 [observe・発注せず記録のみ] S-0662 BUY outer(reaccel) SL3608.617 TP3626.080
 [observe・発注せず記録のみ] S-0663 SELL outer(reaccel) SL3603.630 TP3580.870
+[LIVE→発注] 新規発火 T2-1796174700 SELL outer_sb(touch2sb) lot0.01 SL3611.593 TP3495.764 (entry≈3587.060 wall3579.200)
+   結果 ok=True retcode=10009 deal=54639637
