@@ -1904,3 +1904,4 @@ median |error| = 1.11e−16
 
 Writes: `scripts/c80_r_identity_and_hurdle.py`, `scripts/c80b_feedtol_overhead.py`, `data/c80_identity_overhead_result.md` + 2 logs, `findings/2026-12-03.md` (1 entry), `backlog.md`, `DATA_MAP.md` (§2/§4/§8). **PROMOTED.md unchanged — correctly empty.** Next cycle: 探索 (24:20).
 2026/12/03  6:51:51.51 done
+========== 2026/12/03 12:30:03.81 cycle start ==========
