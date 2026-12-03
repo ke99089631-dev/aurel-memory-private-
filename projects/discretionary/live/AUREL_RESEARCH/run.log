@@ -1964,3 +1964,4 @@ Pre-registration hit rate **7/13 (54%)**. Structure and slope predictions 100%; 
 
 Read-only throughout: no orders, no MT5, no production edits, executors/8793/schtask untouched, prop untouched, no secrets read. Writes confined to `AUREL_RESEARCH/{scripts,data,findings,backlog.md,DATA_MAP.md}`; CHARTER/DIRECTIVE/PROMOTED verified unchanged via git.
 2026/12/04  0:44:41.81 done
+========== 2026/12/04  6:30:10.44 cycle start ==========
