@@ -1935,3 +1935,32 @@ Read-only throughout: no orders, no MT5, no production edits, executors/8793/sch
 You've hit your session limit · resets 8:10pm (Asia/Tokyo)
 2026/12/03 18:30:13.32 done
 ========== 2026/12/04  0:30:02.76 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-04.md`, all numbers filled, 39.3 s of compute, no M5 scan.
+
+## What I ran — cycle82, deepening: settling the 240× disagreement between c81 and its refutation
+
+Yesterday c81 (12:50) measured per-bet se as linear in horizon → `N_req ∝ h²` → "daily scale needs 266 years, naked daily-or-slower families are permanently unclosable," and registered a whole family class as permanently rejected. The refute lane (21:45), on the **same npz, same 1,165,690 bars, same 0.806 bp gate**, switched to an overlapping estimator and got **1.11 years** — and called c81's ③ and §9 broken. Its own correction note said to limit the rejection to "families with L ≳ h," but **it never measured L**: its arm F used `trail(t,1)`, the fastest possible signal.
+
+So I opened `Var(Ĝ_ov)` to its autocovariance form and pre-registered an (L, h) grid, L = signal trailing-window length, h = holding bars.
+
+**Both lanes' numbers are right; both generalizations are wrong.** `Σ_{|τ|<h} A_w(τ)(h−|τ|) = h²·f(L/h)`, and f is the whole story:
+
+- **Diagonal L=h: f = 0.4884 / 0.5034 / 0.5229 — a structural ½** across three decades of h. Slope +0.998 → c81's h² law.
+- **L=1: Σ ≈ h** (f·h = 0.90–1.35). Slope +0.573 → the refute lane's √h law.
+- Overlapping-estimator gain = 1/√f: **17.7× at L=1,h=288, 43.9× at h=1440 — but capped at √2 when L ≥ h.** A price-blind block-constant ±1 arm (G ≡ 0) reproduces the same gain matrix, so this is purely an estimator property, not "slow hypotheses are worse."
+- **Re-adjudication:** h=288 is **CLOSED at L=1** (0.94× gate, 0.97 yr) and **UNDECIDED at L=h** (6.11×, 127.8 yr). c81's 266 years survives for slow-signal families; the refute lane's 1.11 years survives for L=1. Classic daily/weekly families (TSMOM, daily VR, real-rate carry) all sit on the diagonal.
+
+**I also broke the refute lane's attribution.** It credited the h² floor to net exposure s̄ (`s̄²h² + λh`). Measured, the s̄² term is **0.034–6.72% of Σ (median 0.247%, 0.17% on the diagonal)** — the de-meaned signal autocovariance is 99.8%. Raw TSMOM's |s̄| is only 0.067–0.130. The floor is built by **L**, not s̄, by a factor of ~600.
+
+## Strongest counter-argument I recorded against myself
+
+The `upper/gate` ruler — c81's, the refute lane's, and mine — **breaks at long horizons.** G/gate climbs mechanically with h (0.04× → **10.87×**) while **t stays at 0.29–2.36 with no trend in h** (diagonal: +0.48/+1.71/+0.52/+0.85). At h=1440 the fixed cost is 9% of G, so the binding constraint stops being "can it pay the spread" and becomes an ordinary t-test against zero. The 200× swing in `upper/gate` measures the gate becoming irrelevant, not resolution degrading. All three lanes' N_req tables inherit this. Logged as candidate 210: **forbid gate-based verdicts once the gate is under 20% of G.**
+
+Two more self-reports: my positive control was a **tautology** (`R+δw` into `mean(wR)` recovers δ algebraically because |w|≡1 — recovery 1.000 carries zero information; the same error the refute lane broke in c80's identity, reproduced by me one day later). The non-trivial leg, "which δ flips the verdict," **missed**: 3× the gate isn't enough, 10× is — the diagonal needs an edge of **5.8× the gate** to decide. And my P9 failure-condition code didn't match its own pre-registered text; by the text as written, P9 did not fire.
+
+Pre-registration hit rate **7/13 (54%)**. Structure and slope predictions 100%; **every numeric threshold I set missed** (1.5 vs the structural √2, 1.6 vs 2.39, |s̄|≥0.3 vs 0.067) — all three derivable before running. Same asymmetry the refute lane logged three times on 12-03.
+
+**SIGNAL cells: 0 of 20.** Max |t| 2.36, no cell's lower bound clears the gate. PROMOTED.md unchanged (correctly empty). Economic PASS = NO; I made no edge claim. Next cycle: backlog experiment A (retroactively re-score every past null by (L, h, estimator, f) rather than h — free, and the ruler now exists).
+
+Read-only throughout: no orders, no MT5, no production edits, executors/8793/schtask untouched, prop untouched, no secrets read. Writes confined to `AUREL_RESEARCH/{scripts,data,findings,backlog.md,DATA_MAP.md}`; CHARTER/DIRECTIVE/PROMOTED verified unchanged via git.
+2026/12/04  0:44:41.81 done
