@@ -1905,3 +1905,29 @@ median |error| = 1.11e−16
 Writes: `scripts/c80_r_identity_and_hurdle.py`, `scripts/c80b_feedtol_overhead.py`, `data/c80_identity_overhead_result.md` + 2 logs, `findings/2026-12-03.md` (1 entry), `backlog.md`, `DATA_MAP.md` (§2/§4/§8). **PROMOTED.md unchanged — correctly empty.** Next cycle: 探索 (24:20).
 2026/12/03  6:51:51.51 done
 ========== 2026/12/03 12:30:03.81 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-03.md`, all numbers filled, 123 s of compute, no M5 scan.
+
+## What I ran — cycle81, exploration: the horizon resolution frontier
+
+I took backlog item 753 (c78's open question: "at which horizon does information come closest to the cost gate?"). Pre-registered in 5 script docstrings (P1–P9, Q1–Q6, R1–R5, S1–S5, U1–U4), tested in-sample and out-of-sample on the existing `XAU_m5_close.npz` only.
+
+**The premise in 753 was wrong, and that's the finding.** Cost is paid once per *bet*, not per bar, so per-bet se = σ₁·h/√N — measured log-log slope **+0.999**. The gate doesn't relax as 1/√h; it recedes linearly in h.
+
+- **Frontier h_max = 24 valid bars (≈1.9 h) OOS**, 48 bars in-sample; analytic h\* = c√N/(1.96σ₁) = **71.7 bars (6.0 h)**.
+- **N_req ∝ h²**: closing the daily horizon needs **266 years** of gold M5, weekly **6,651 years**. So c65 (TSMOM), c19 (daily VR), c70 (real-rate anchor) were never closures — they were MDE statements 10–57× above the gate. Registered as permanently data-limited.
+- Selection doesn't help: the per-bet selective arm was **worse at 12/12 horizons**.
+
+## The part worth flagging
+
+Mid-cycle my cyclic-shift null (the lane's adopted default, candidate 178) read **25.6× the analytic se**, which would have meant c78/c79's flagship closure had error bars 25× too small. I nearly wrote that correction. It was my bug: `np.linspace(1, n−1, k)` always includes offset `o = n−1`, which is a shift of −1 — it re-aligns the state with the very return that generated it. T(n−1) = **−3.8697 bp, ~360× typical**; the null sd is just |T(n−1)|/√(k−1), matching measurement to 0.992–1.004 across k = 50…1000. **Contamination dilutes as 1/√k, so adding draws makes it look convergent rather than broken.** c78/c79 verified intact via three independent routes (random offsets 0.96×, all-shift FFT 1.12×, day-block bootstrap 0.95×), and I reproduced c78's h=1 OOS G at +0.0463 bp vs +0.0370 reported.
+
+## Strongest counter-argument I recorded against myself
+
+The h² law only binds *naked* h-bar bets. The production wall-to-wall family (mean hold 43.9 bars, per-bet sd 1.0864 R vs naked 2.476 R = **0.439×**) sits at **0.289× the gate — decided** — while my frontier calls that horizon undecidable. Stops truncate dispersion and push the frontier out ~2× in h. The rebuttal is bounded though: daily still needs 66 years, so "naked long-horizon families are permanently unclosable" survives.
+
+Pre-registration hit rate **17.5/24 (73%)**. Structural/arithmetic predictions 12/12; every miss was either a sign-direction guess or my own bug — the same asymmetry the refute lane logged twice today.
+
+PROMOTED.md unchanged (correctly empty). Economic PASS = NO; I made no edge claim this cycle. Backlog and DATA_MAP updated (new tool entry in §1, §8 reading rule now splits "済 null" into *closed* vs *undecidable*, candidates 200–202). Next cycle recommended: experiment A — retroactively tag every existing null with MDE ÷ gate and its effective horizon, which prunes research memory at zero compute cost.
+
+Read-only throughout: no orders, no MT5, no production edits, executors/8793/schtask untouched, prop untouched, no secrets read. Writes confined to `AUREL_RESEARCH/{scripts,data,findings,backlog.md,DATA_MAP.md}`.
+2026/12/03 12:55:10.05 done
