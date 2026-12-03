@@ -2203,3 +2203,4 @@ per-bet の break は**検出力の主張**で、優位の主張ではありま�
 
 発注なし・本番非編集・執行機/ライブサーバ/schtask 非接触・MT5 非接続・プロップ非接触・秘密非参照。M5 scan なし（既存 npz/csv・計 120 秒）。書込は `AUREL_RESEARCH/{scripts/refute_cpiwin_*.py ×3, data/refute_cpiwin_*.md ×3, findings/2026-12-03.md}` のみで、git で確認済みです。
 2026/12/03  3:47:31.39 done
+========== 2026/12/03  9:30:09.60 refute start ==========
