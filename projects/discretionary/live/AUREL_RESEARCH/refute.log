@@ -2244,3 +2244,4 @@ D2 の扱い: A1 は IS で t −3.32 ですが、**17年プールを棄却の�
 
 発注なし・本番非編集・執行機/ライブサーバ8793/schtask 非接触・MT5 非接続・プロップ非接触・秘密非参照・M5 scan なし（既存 json/npz・計130秒）。書込は `AUREL_RESEARCH/{scripts/refute_c80_*.py ×3, data/refute_c80_*_run.log ×3, findings/2026-12-03.md}` のみで、`git status` で PROMOTED/backlog/DATA_MAP/CHARTER 無変更を確認済みです。
 2026/12/03  9:55:03.76 done
+========== 2026/12/03 15:30:13.18 refute start ==========
