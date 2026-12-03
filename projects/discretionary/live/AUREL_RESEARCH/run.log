@@ -1965,3 +1965,23 @@ Pre-registration hit rate **7/13 (54%)**. Structure and slope predictions 100%; 
 Read-only throughout: no orders, no MT5, no production edits, executors/8793/schtask untouched, prop untouched, no secrets read. Writes confined to `AUREL_RESEARCH/{scripts,data,findings,backlog.md,DATA_MAP.md}`; CHARTER/DIRECTIVE/PROMOTED verified unchanged via git.
 2026/12/04  0:44:41.81 done
 ========== 2026/12/04  6:30:10.44 cycle start ==========
+One AURELIAN cycle complete (cycle83, ~62 s of compute, existing `XAU_m5_close.npz` cache only — no new scan, no path cache).
+
+## What I picked and why
+Not from the backlog's "探索" slot but its highest-information item: **c82's own unresolved 最重大の反証** — "`上限/門` is broken at long horizons; G/門 climbs 0.04× → 10.87× while t stays h-invariant, so what changes with h is the *unit*." I pre-registered the rival reading (8 predictions, written before running): the growth is not units but **ドリフト × 平均エクスポージャ**, `G = s̄·E[R_h] + Cov(w,R_h)` — gold rose hard in the OOS window (E[R_288] = 20.6× the cost gate in 2024-26H1), so a small leak in s̄ reaches the gate.
+
+## Result: my main hypothesis is wrong, two corrections survive
+- **H83-A refuted.** c82's headline cell (L=1, h=288, OOS) has drift share **0.100**, not ≥0.60. And the IS window has s̄ ≡ 0 by construction yet G/門 still climbs 0.39 → 6.50. **c82's "units" reading is the main story and is correct.**
+- **But the h=1440 row is drift-dominated**: share **0.58–1.10** in 4/4 OOS cells (0.49–1.07 recent). The top-right of c82's grid is neither signal nor noise — it's obtainable with no signal at all.
+- **Correction 1 (null centre).** The cyclic-shift surrogate (candidate 178) preserves s̄ and E[R_h], so its null centre is **D, not 0** — confirmed 15/16 cells at 400 draws. c78/c79/c81/c82 used this null while testing `t = G/se` against 0. Example: recent L=288,h=1440 has G +4.75, shift mean +4.70 → **z = +0.00** vs t = +0.44.
+- **Correction 2 (error bars).** Shift sd ÷ bootstrap se = 0.90–1.15 at h=12 but **1.11–1.28 at h ≥ 288**; bootstrap(2h), bootstrap(8h) and non-overlapping chunk agree within 5%, so the optimism is the shared "r uncorrelated" assumption (c82's self-declared 5% is really 11–28%). c82's headline cell stays **CLOSED but with zero margin: 上限/門 0.92 → 1.00, N_req 0.85 → 1.24 years.**
+- **0/32 SIGNAL after calibration.** The one SIGNAL in my raw table (recent L=48,h=288) is bootstrap draw noise → z +1.46, UNDECIDED. **No edge claimed, nothing promoted.**
+- Side benefit: c82's `1/√f` overlapping-gain law independently reproduced via a different variance route (0.063 vs 0.058 predicted).
+- Exact reproduction of c82's point estimates (+0.4208 vs +0.4203; +0.7624 vs +0.7625) — its numbers were right.
+
+**Strongest counter-argument recorded**: subtracting D is itself treatment removal for a trend-following mechanism — s̄ ≠ 0 *is* the mechanism's prediction and an investor does receive D. My defence (D needs no signal, and gold's drift is unforecastable per c65/c70/c19) is partial; the real defect is that I didn't declare the non-signal benchmark before running → methodology candidate 214.
+
+Pre-registration hit rate 4.5/8 — structure, sign and identity predictions all hit, **every miss was a numeric threshold I wrote myself** (4th consecutive cycle with that asymmetry).
+
+Writes: `scripts/c83*.py` (2), `data/c83*_result.md` + entry/backlog blocks, one appended entry in `findings/2026-12-04.md`, `backlog.md`, `DATA_MAP.md` §1. PROMOTED.md, CHARTER, DIRECTIVE untouched; no production or prop files read; no orders, no executor touched.
+2026/12/04  6:47:54.12 done
