@@ -285,3 +285,4 @@
 {"kind": "update", "target": "TF-0078", "logged_at": "2026-12-03 16:10:31", "status": "no_resume"}
 {"id": "TF-0080", "kind": "tf", "tf": 5, "logged_at": "2026-12-03 19:00:30", "btime": 1796291700, "bjst": "2026-12-03 18:55", "dir": 1, "side": "BUY", "wall": 3690.9, "width": 70.38, "zone": "中立", "status": "break"}
 {"id": "TF-0081", "kind": "tf", "tf": 15, "logged_at": "2026-12-03 19:00:30", "btime": 1796291100, "bjst": "2026-12-03 18:45", "dir": 1, "side": "BUY", "wall": 3690.45, "width": 71.82, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0081", "logged_at": "2026-12-03 19:50:22", "status": "no_retest"}
