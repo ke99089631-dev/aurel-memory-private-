@@ -283,3 +283,5 @@
 {"kind": "update", "target": "TF-0077", "logged_at": "2026-12-03 16:05:25", "mfe_R": 0.56, "mae_R": 0.59, "hold_bars": 2}
 {"kind": "update", "target": "TF-0077", "logged_at": "2026-12-03 16:10:31", "status": "closed", "exit": 3676.82, "exit_reason": "SL", "exit_time": 1796281500, "exit_jst": "2026-12-03 16:05", "hold_bars": 3, "mfe_R": 0.56, "mae_R": 1.65, "R": -1.0, "netR": -1.068}
 {"kind": "update", "target": "TF-0078", "logged_at": "2026-12-03 16:10:31", "status": "no_resume"}
+{"id": "TF-0080", "kind": "tf", "tf": 5, "logged_at": "2026-12-03 19:00:30", "btime": 1796291700, "bjst": "2026-12-03 18:55", "dir": 1, "side": "BUY", "wall": 3690.9, "width": 70.38, "zone": "中立", "status": "break"}
+{"id": "TF-0081", "kind": "tf", "tf": 15, "logged_at": "2026-12-03 19:00:30", "btime": 1796291100, "bjst": "2026-12-03 18:45", "dir": 1, "side": "BUY", "wall": 3690.45, "width": 71.82, "zone": "中立", "status": "break"}
