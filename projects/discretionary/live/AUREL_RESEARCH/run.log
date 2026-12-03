@@ -1931,3 +1931,6 @@ PROMOTED.md unchanged (correctly empty). Economic PASS = NO; I made no edge clai
 
 Read-only throughout: no orders, no MT5, no production edits, executors/8793/schtask untouched, prop untouched, no secrets read. Writes confined to `AUREL_RESEARCH/{scripts,data,findings,backlog.md,DATA_MAP.md}`.
 2026/12/03 12:55:10.05 done
+========== 2026/12/03 18:30:03.69 cycle start ==========
+You've hit your session limit · resets 8:10pm (Asia/Tokyo)
+2026/12/03 18:30:13.32 done
