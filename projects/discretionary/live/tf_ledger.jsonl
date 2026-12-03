@@ -262,3 +262,6 @@
 {"kind": "update", "target": "TF-0073", "logged_at": "2026-12-03 10:35:28", "status": "retest", "rtime": 1795535100, "rjst": "2026-11-25 00:45", "rlo": 3566.94, "rhi": 3588.75}
 {"kind": "update", "target": "TF-0073", "logged_at": "2026-12-03 10:35:28", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3567.67, "sl": 3588.95, "tp": 3475.62, "risk": 21.28, "entry_time": 1795536900, "entry_jst": "2026-11-25 01:15", "rr": 4.33}
 {"kind": "update", "target": "TF-0073", "logged_at": "2026-12-03 10:35:28", "status": "closed", "exit": 3475.62, "exit_reason": "TP", "exit_time": 1795613400, "exit_jst": "2026-11-25 22:30", "hold_bars": 82, "mfe_R": 4.61, "mae_R": 0.35, "R": 4.326, "netR": 4.299}
+{"id": "TF-0074", "kind": "tf", "tf": 5, "logged_at": "2026-12-03 11:10:06", "btime": 1795535700, "bjst": "2026-11-25 00:55", "dir": -1, "side": "SELL", "wall": 3571.84, "width": 109.4, "zone": "ダマシ巣", "status": "break"}
+{"kind": "update", "target": "TF-0074", "logged_at": "2026-12-03 11:10:06", "status": "retest", "rtime": 1795536000, "rjst": "2026-11-25 01:00", "rlo": 3563.88, "rhi": 3570.97}
+{"kind": "update", "target": "TF-0074", "logged_at": "2026-12-03 11:10:06", "status": "skip_risk", "entry": 3569.17, "sl": 3571.17, "tp": 3462.44, "risk": 2.0, "entry_time": 1795536600, "entry_jst": "2026-11-25 01:10", "rr": 53.37}
