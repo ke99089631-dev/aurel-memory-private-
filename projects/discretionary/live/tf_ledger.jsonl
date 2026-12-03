@@ -268,3 +268,13 @@
 {"id": "TF-0075", "kind": "tf", "tf": 15, "logged_at": "2026-12-03 15:35:17", "btime": 1795552200, "bjst": "2026-11-25 05:30", "dir": -1, "side": "SELL", "wall": 3549.52, "width": 128.75, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0075", "logged_at": "2026-12-03 15:35:17", "status": "retest", "rtime": 1795553100, "rjst": "2026-11-25 05:45", "rlo": 3546.73, "rhi": 3557.34}
 {"kind": "update", "target": "TF-0075", "logged_at": "2026-12-03 15:35:17", "status": "no_resume"}
+{"id": "TF-0076", "kind": "tf", "tf": 5, "logged_at": "2026-12-03 15:45:01", "btime": 1795552200, "bjst": "2026-11-25 05:30", "dir": -1, "side": "SELL", "wall": 3549.52, "width": 128.75, "zone": "中立", "status": "break"}
+{"id": "TF-0077", "kind": "tf", "tf": 5, "logged_at": "2026-12-03 15:45:01", "btime": 1796280000, "bjst": "2026-12-03 15:40", "dir": 1, "side": "BUY", "wall": 3679.83, "width": 86.49, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0076", "logged_at": "2026-12-03 15:45:01", "status": "retest", "rtime": 1795552500, "rjst": "2026-11-25 05:35", "rlo": 3546.73, "rhi": 3550.51}
+{"kind": "update", "target": "TF-0076", "logged_at": "2026-12-03 15:45:01", "status": "skip_risk", "entry": 3548.74, "sl": 3550.71, "tp": 3420.77, "risk": 1.97, "entry_time": 1795553100, "entry_jst": "2026-11-25 05:45", "rr": 64.96}
+{"id": "TF-0078", "kind": "tf", "tf": 15, "logged_at": "2026-12-03 15:45:01", "btime": 1796279400, "bjst": "2026-12-03 15:30", "dir": 1, "side": "BUY", "wall": 3679.83, "width": 86.49, "zone": "中立", "status": "break"}
+{"id": "TF-0079", "kind": "tf", "tf": 5, "logged_at": "2026-12-03 15:50:08", "btime": 1795552500, "bjst": "2026-11-25 05:35", "dir": -1, "side": "SELL", "wall": 3549.31, "width": 128.96, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0077", "logged_at": "2026-12-03 15:50:08", "status": "retest", "rtime": 1796280300, "rjst": "2026-12-03 15:45", "rlo": 3677.02, "rhi": 3690.45}
+{"kind": "update", "target": "TF-0079", "logged_at": "2026-12-03 15:50:08", "status": "retest", "rtime": 1795552800, "rjst": "2026-11-25 05:40", "rlo": 3547.86, "rhi": 3552.06}
+{"kind": "update", "target": "TF-0079", "logged_at": "2026-12-03 15:50:08", "status": "no_resume"}
+{"kind": "update", "target": "TF-0078", "logged_at": "2026-12-03 15:50:08", "status": "retest", "rtime": 1796280300, "rjst": "2026-12-03 15:45", "rlo": 3677.02, "rhi": 3690.45}

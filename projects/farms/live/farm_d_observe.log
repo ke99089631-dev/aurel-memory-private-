@@ -4285,3 +4285,7 @@ MemoryError
 [探索観測] yfinance BTC-USD 取得中...
   M5 17068本 (2026-10-05 00:00:00+00:00..2026-12-03 06:15:00+00:00)
   新規記録 0本 / 台帳累計 132本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
+[探索観測] yfinance BTC-USD 取得中...
+  M5 17074本 (2026-10-05 00:00:00+00:00..2026-12-03 06:45:00+00:00)
+  新規記録 1本 / 台帳累計 133本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
+    2026-12-03 06:30:00+00:00 SELL entry57279.80 risk1103.63 R+0.32 net+0.31
