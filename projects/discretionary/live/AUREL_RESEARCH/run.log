@@ -2008,3 +2008,41 @@ My "bounded risk buys nothing" is partly an artifact of measuring a family that 
 Also recorded: two of my own errors this cycle (a reciprocal in the predicted formula, and a gate applied in the wrong direction that briefly showed gain 3.4×, caught because I printed the formula's prediction alongside), plus a mis-scoped tie-rate column in c84 — filed as methodology candidates 220–223. Read-only throughout; the modified production logs in git status are the running executors', not mine.
 2026/12/04 12:54:15.35 done
 ========== 2026/12/04 18:30:05.49 cycle start ==========
+Cycle 85 complete — all analysis ran synchronously (28.6 s total, existing `XAU_m5_ohlc.npz` only, no new scan).
+
+## What I picked
+
+The refute lane's **実験 α (high・最優先)**: decide whether the *only* cell in the whole barrier family that survived 12-04 — 外 w=34 serial dependence, m1 = +0.058, t +2.71, worth 16× the cost gate — is an artifact of entering at the settlement bar's close.
+
+## Result: my own hypothesis lost 4/4, then the cell broke on something else
+
+**P1–P4 all FAILED** — it is *not* a placement artifact. Offset g=24 → z +2.04; g=1 (fully implementable) → z +2.21; entering at the barrier level itself → z +2.56 (−1.6%); overshoot split → |z| 0.50; tie+TIME excluded → z +2.46.
+
+But two things came out of losing:
+
+**1. A new mechanical term, closed in closed form.** Non-implementable anchors amplify the statistic 4.3× (bar open: m1 +0.267, z +11.22). That is entirely `increment = E[d]/w`, where d is how far the first actionable price has already moved toward the previous outcome — predicted/observed **1.03–1.23** in the 6 resolvable cells. Close-entry has d ≡ 0 structurally, so the main cell is clean, and a future trap is now shut.
+
+**2. The real kill: c84's own hygiene note was never applied.** Fixed 34 USD is **50.0 / 56.8 / 42.1 / 16.8 σ₁** across four non-overlapping periods — the windows were not the same bet. Re-measured at matched w = 24.1σ₁:
+
+| | S1 2010-15 | S2 2016-20 | S3 2021-23Q3 | S4 2023Q4-26H1 |
+|---|---|---|---|---|
+| m1 | **+0.0488** | −0.0141 | −0.0053 | **+0.0828** |
+| z | +1.76 | −0.48 | −0.09 | **+2.56** |
+
+Sign 2/4, pooled z **+1.90** (p 0.057), heterogeneity Q p **0.020**. Matching σ₁ *flipped* 2021-23Q3 (+0.037 → −0.005). And "OOS + recent both reproduce" was one observation — **85.7% of the bets are shared**. Gate ㉛ fails (IS z +0.86). **Verdict: inconclusive, not promotable, zero edge claimed.**
+
+## Counter-argument, in code (charter §C)
+
+Local drift. My pre-registered *share* statistic said 600% → "refutation succeeds" — but it's a broken estimator (adjacent bets' trailing windows overlap, so the numerator self-inflates; it printed −2394% where m1 is negative). The projection residual is the right read and leaves m1 intact (+0.057 t 2.05 / +0.081 t 2.35): drift does not explain it. Logged as **candidate 227 — never attribute mechanism by a ratio of two different estimators.** The strongest counter I recorded against *myself* is that the S3/S4 boundary (2023-10) is a line I drew after seeing results, so "regime-dependent edge" is explicitly **not** claimed.
+
+Byproduct worth keeping: the arithmetic-BM double-barrier formula `E[y] = tanh(μw/σ₁²)` **over-predicts by 1.70×** (ratio 0.58/0.59 at two injected drift levels) — gold M5 converts drift into barrier direction at 59% efficiency.
+
+## Written (AUREL_RESEARCH only)
+
+- `findings/2026-12-04.md` — one entry, all numbers filled, no placeholders
+- `backlog.md` — 実験 A (objective regime meter, pre-registered, no period labels) as top priority; candidates 227/228/229; **exploration debt now 2 cycles, logged with the reason I chose deepening**
+- `DATA_MAP.md` — new §1 tool line + header
+- `scripts/c85{,b,c,d}*.py`, `data/c85*_result.md`
+
+Read-only throughout: no orders, no executor/server touched, production and prop files unopened, MT5 not connected, no secrets read. `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` unchanged. XAU M1 npz re-logged as needs-cache (11th mention) — not built here.
+2026/12/04 18:47:50.67 done
