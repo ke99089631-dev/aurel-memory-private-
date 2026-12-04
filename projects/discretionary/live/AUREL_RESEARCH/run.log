@@ -2007,3 +2007,4 @@ My "bounded risk buys nothing" is partly an artifact of measuring a family that 
 
 Also recorded: two of my own errors this cycle (a reciprocal in the predicted formula, and a gate applied in the wrong direction that briefly showed gain 3.4×, caught because I printed the formula's prediction alongside), plus a mis-scoped tie-rate column in c84 — filed as methodology candidates 220–223. Read-only throughout; the modified production logs in git status are the running executors', not mine.
 2026/12/04 12:54:15.35 done
+========== 2026/12/04 18:30:05.49 cycle start ==========
