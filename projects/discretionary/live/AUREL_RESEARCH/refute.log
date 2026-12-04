@@ -2326,3 +2326,4 @@ You've hit your session limit · resets 8:10pm (Asia/Tokyo)
 
 発注なし・本番非編集・執行機/8793/schtask 非接触・MT5 非接続・プロップ非接触・秘密非参照・M5 scan なし（既存 npz のみ・計75.4秒）。書込は `AUREL_RESEARCH/{scripts/refute_c82_{a,b}_*.py, data/refute_c82_*, findings/2026-12-04.md}` のみで、**PROMOTED.md は変更なし（正しく空）**、CHARTER/DIRECTIVE/backlog/DATA_MAP も `git diff` で無変更を確認済みです。
 2026/12/04  3:50:04.84 done
+========== 2026/12/04  9:30:04.86 refute start ==========
