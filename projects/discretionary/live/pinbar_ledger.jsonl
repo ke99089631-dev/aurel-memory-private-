@@ -219,3 +219,6 @@
 {"id": "P-0036", "kind": "pin", "lane": "pinbar", "logged_at": "2026-12-05 01:20:29", "pin_time": 1796400900, "pin_jst": "2026-12-05 01:15", "side_num": 1, "side": "SELL", "wall": 3770.49, "width": 139.8, "votes": 0, "votes_lab": "票0", "wick_ext": 3759.85, "body_edge": 3754.92, "beyond": false, "zone": "ダマシ巣", "jst_hour": 1, "status": "waiting"}
 {"kind": "update", "target": "P-0036", "logged_at": "2026-12-05 01:35:15", "status": "open", "spread_pt": 0.16, "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "confirm_time": 1796401500, "confirm_jst": "2026-12-05 01:25", "entry_time": 1796401800, "entry_jst": "2026-12-05 01:30", "entry": 3752.81, "sl": 3760.05, "tp": 3651.66, "risk": 7.24, "rr": 13.97}
 {"kind": "update", "target": "P-0036", "logged_at": "2026-12-05 01:35:15", "mfe_R": 0.57, "mae_R": 0.34, "hold_bars": 1}
+{"kind": "update", "target": "P-0036", "logged_at": "2026-12-05 01:40:20", "mfe_R": 0.57, "mae_R": 0.34, "hold_bars": 2}
+{"kind": "update", "target": "P-0036", "logged_at": "2026-12-05 01:45:25", "mfe_R": 0.57, "mae_R": 0.34, "hold_bars": 3}
+{"kind": "update", "target": "P-0036", "logged_at": "2026-12-05 01:50:31", "status": "closed", "exit": 3760.05, "exit_reason": "SL", "exit_time": 1796402700, "exit_jst": "2026-12-05 01:45", "hold_bars": 4, "mfe_R": 0.57, "mae_R": 1.8, "R": -1.0, "netR": -1.077}
