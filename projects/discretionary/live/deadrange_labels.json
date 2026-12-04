@@ -4,27 +4,27 @@
  "fake_th": 0.6,
  "streak_th": 3,
  "n_needed": 30,
- "generated": "2026-12-04 06:45",
+ "generated": "2026-12-05 06:45",
  "summary": {
   "all": {
-   "n": 479,
-   "avg_R": 0.143,
-   "sum_R": 68.3,
-   "win": 48.2,
+   "n": 487,
+   "avg_R": 0.145,
+   "sum_R": 70.45,
+   "win": 48.3,
    "max_dd_R": -15.94
   },
   "dead": {
-   "n": 66,
-   "avg_R": 0.122,
-   "sum_R": 8.02,
-   "win": 45.5,
+   "n": 67,
+   "avg_R": 0.135,
+   "sum_R": 9.04,
+   "win": 46.3,
    "max_dd_R": -9.84
   },
   "not_dead": {
-   "n": 413,
+   "n": 420,
    "avg_R": 0.146,
-   "sum_R": 60.28,
-   "win": 48.7,
+   "sum_R": 61.41,
+   "win": 48.6,
    "max_dd_R": -11.72
   }
  },
@@ -4339,6 +4339,78 @@
    "dead": false,
    "R": -1.0,
    "entry_jst": "2026-12-03 16:45"
+  },
+  "S-0684": {
+   "version": "deadrange_v1",
+   "fake10": 0.6,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-03 20:10"
+  },
+  "S-0685": {
+   "version": "deadrange_v1",
+   "fake10": 0.6,
+   "fake_n": 10,
+   "streak": 3,
+   "dead": true,
+   "R": 1.022,
+   "entry_jst": "2026-12-04 11:50"
+  },
+  "S-0686": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 2.859,
+   "entry_jst": "2026-12-04 13:05"
+  },
+  "S-0687": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 1.939,
+   "entry_jst": "2026-12-04 13:45"
+  },
+  "S-0688": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 0.33,
+   "entry_jst": "2026-12-04 16:20"
+  },
+  "S-0689": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-04 17:00"
+  },
+  "S-0690": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-04 18:05"
+  },
+  "S-0691": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-04 20:30"
   }
  }
 }
