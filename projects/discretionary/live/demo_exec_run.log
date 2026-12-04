@@ -234,3 +234,4 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [skip] S-0685 SELL（発火が古い>180s・バックフィル防止・分かってから314s・足の時刻から614s）
 [observe・発注せず記録のみ] S-0686 SELL outer(reaccel) SL3703.576 TP3647.248
 [skip] S-0687 SELL（発火が古い>180s・バックフィル防止・分かってから3614s・足の時刻から3914s）
+[observe・発注せず記録のみ] S-0688 SELL outer(reaccel) SL3645.260 TP3636.880
