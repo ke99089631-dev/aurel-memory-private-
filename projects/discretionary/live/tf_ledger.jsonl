@@ -394,3 +394,6 @@
 {"kind": "update", "target": "TF-0096", "logged_at": "2026-12-04 17:20:13", "mfe_R": 1.82, "mae_R": 0.77, "hold_bars": 13}
 {"kind": "update", "target": "TF-0099", "logged_at": "2026-12-04 17:20:13", "status": "no_resume"}
 {"kind": "update", "target": "TF-0096", "logged_at": "2026-12-04 17:25:18", "status": "closed", "exit": 3644.66, "exit_reason": "SL", "exit_time": 1796372400, "exit_jst": "2026-12-04 17:20", "hold_bars": 14, "mfe_R": 1.82, "mae_R": 1.36, "R": -1.0, "netR": -1.113}
+{"id": "TF-0100", "kind": "tf", "tf": 5, "logged_at": "2026-12-04 20:50:20", "btime": 1795660500, "bjst": "2026-11-26 11:35", "dir": 1, "side": "BUY", "wall": 3598.26, "width": 171.63, "zone": "本物帯", "status": "break"}
+{"kind": "update", "target": "TF-0100", "logged_at": "2026-12-04 20:50:20", "status": "retest", "rtime": 1795660800, "rjst": "2026-11-26 11:40", "rlo": 3598.25, "rhi": 3607.2}
+{"kind": "update", "target": "TF-0100", "logged_at": "2026-12-04 20:50:20", "status": "no_resume"}
