@@ -414,3 +414,4 @@
 {"kind": "update", "target": "TF-0104", "logged_at": "2026-12-05 04:25:29", "mfe_R": 0.84, "mae_R": 0.0, "hold_bars": 1}
 {"kind": "update", "target": "TF-0104", "logged_at": "2026-12-05 04:30:04", "mfe_R": 0.93, "mae_R": 0.67, "hold_bars": 2}
 {"kind": "update", "target": "TF-0104", "logged_at": "2026-12-05 04:35:10", "status": "closed", "exit": 3781.12, "exit_reason": "SL", "exit_time": 1796412600, "exit_jst": "2026-12-05 04:30", "hold_bars": 3, "mfe_R": 0.93, "mae_R": 2.06, "R": -1.0, "netR": -1.128}
+{"kind": "update", "target": "TF-0105", "logged_at": "2026-12-05 04:50:25", "status": "skip_risk", "entry": 3783.72, "sl": 3782.14, "tp": 3915.99, "risk": 1.58, "entry_time": 1796413500, "entry_jst": "2026-12-05 04:45", "rr": 83.72}
