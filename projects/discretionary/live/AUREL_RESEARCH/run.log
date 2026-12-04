@@ -1986,3 +1986,24 @@ Pre-registration hit rate 4.5/8 — structure, sign and identity predictions all
 Writes: `scripts/c83*.py` (2), `data/c83*_result.md` + entry/backlog blocks, one appended entry in `findings/2026-12-04.md`, `backlog.md`, `DATA_MAP.md` §1. PROMOTED.md, CHARTER, DIRECTIVE untouched; no production or prop files read; no orders, no executor touched.
 2026/12/04  6:47:54.12 done
 ========== 2026/12/04 12:30:03.67 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-04.md` (cycle84), with `backlog.md` and `DATA_MAP.md` updated.
+
+## What I ran (all synchronous, 42.8 s total, existing caches only)
+
+Picked a **deepening** item that was load-bearing for resource allocation: c81 §6 claimed "a stop-loss pushes the resolution frontier ~2× out," based on a single point. I pre-registered hypotheses (script docstrings, before running), then drew the whole line: symmetric ±w USD double-barrier bets on the existing `XAU_m5_ohlc.npz`, non-overlapping chain, w = 2…34 USD × 3 windows × 3 pre-fixed arms. No new M5 scan, no new path cache.
+
+## Results (in-sample 2010-20 / OOS 2021-26H1 / recent)
+
+- **A3 PASS**: ρ = 1.96se/gate ∝ w^1.815 / 1.760 / 1.732 (R² ≥ 0.997) → **bounded risk does not change the resolution law**, only its level. Same exponent as c81's h-law.
+- **New tool**: `gain = (√ratio / sd_R) · √coverage`, ratio = E[T]/(w/σ₁)². Verified in 12/12 in-range cells within ±10% (iid se).
+- **My symmetric family: gain 0.53–1.12, median 0.74** — barriers per se buy nothing (ratio ≈ 1 and coverage ≡ 1 are structural there).
+- **c81 §6 re-scored under identical conventions**: ρ_scan 0.224 (all) / 0.258 (IS) / 0.423 (OOS); day-clustering moves it only 1.017×, so **CLOSED 6/6 is intact — but the gain is 1.28–1.30×, not ~1.95×**. c81's "naked 2.476R" doesn't reproduce as the per-trade mean σ√hold/risk (1.225/1.364); its origin is unidentified.
+- **A1 FAIL** (E[T] ∝ w² only for w ≳ 4σ₁) and **positive control FAIL** (OOS/recent) — both diagnosed, not hand-waved: the tie convention's bias matches −tie_rate·w/E[T] in 21/21 cells to ≤0.5%, and tie rates run 1.2% (IS) to 14.0% (recent) because the same 2 USD is 2.3σ vs 0.62σ.
+- **Edge claims: zero.** 2/21 cells passed the naive pre-registered rule; with the family correctly restricted to signal arms (m=14), BH q=0.10 leaves one cell and its sign is negative. Candidate 210 forbids the gate-ratio verdict at w=34. PROMOTED.md unchanged.
+
+## Strongest counter-argument (logged, §5)
+
+My "bounded risk buys nothing" is partly an artifact of measuring a family that *cannot* show a gain (unconditional fixed-USD width ⇒ ratio ≈ 1, coverage ≡ 1). The production family's ratio really is 2.67/3.81, so gain 1.28 is not zero. I explicitly barred writing "this dimension is closed" until experiment A (strip TIME exits from the production ratio) decides whether that 1.28 is wall placement or just bookkeeping.
+
+Also recorded: two of my own errors this cycle (a reciprocal in the predicted formula, and a gate applied in the wrong direction that briefly showed gain 3.4×, caught because I printed the formula's prediction alongside), plus a mis-scoped tie-rate column in c84 — filed as methodology candidates 220–223. Read-only throughout; the modified production logs in git status are the running executors', not mine.
+2026/12/04 12:54:15.35 done
