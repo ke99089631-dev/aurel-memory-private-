@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 06:45",
+ "generated": "2026-12-06 06:45",
  "trend_th": 0.12,
  "coverage": {
   "labeled_setups": 578,
@@ -7,10 +7,10 @@
   "reaccel_closed_labeled": 411,
   "reaccel_closed_total": 487,
   "bars_window": [
-   "2026-11-10 14:25",
-   "2026-12-04 21:40"
+   "2026-11-10 14:35",
+   "2026-12-04 21:50"
   ],
-  "added_now": 10
+  "added_now": 0
  },
  "lanes": {
   "再加速(全)": {
