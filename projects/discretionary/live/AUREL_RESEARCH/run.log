@@ -2047,3 +2047,23 @@ Byproduct worth keeping: the arithmetic-BM double-barrier formula `E[y] = tanh(�
 Read-only throughout: no orders, no executor/server touched, production and prop files unopened, MT5 not connected, no secrets read. `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` unchanged. XAU M1 npz re-logged as needs-cache (11th mention) — not built here.
 2026/12/04 18:47:50.67 done
 ========== 2026/12/07  0:30:03.54 cycle start ==========
+Cycle complete. Summary:
+
+## cycle86 (exploration) — a new dimension opened and closed in 8 seconds of compute
+
+**Picked**: the backlog recorded a 2-cycle *exploration debt*, so I audited the 40 rows of the source map (DATA_MAP §8) and found a dimension with no row at all: **relative value / pairs (statistical arbitrage)** — all 85 prior cycles were single-asset directional or geometric. Our only economically meaningful pair is US100/US500 (overlapping constituents), both already cached as M5 npz.
+
+**Pre-registered** (script docstring is the record of truth): the log ratio `dy = Δln P100 − Δln P500` in bp, in-sample 2014-20 → true OOS 2021-26H1, sign table fixed in-sample, cost gate measured *before* the verdict from the US100 spread cache.
+
+**Result — null, and specifically CLOSED, not underpowered:**
+- Mean reversion in the ratio is **real**: ρ1(dy) −3.89% in-sample (t −4.91), −1.61% OOS (t −3.23), an order of magnitude larger than either leg alone (−0.13%, −0.43%). True OOS per-bet **G = +0.0446 bp, t +7.35**, surrogate z +8.36.
+- It is **3.5% of the cheapest possible gate** (95% upper 0.0564 bp vs c_lb 1.634 bp = one leg's round trip, with US500's spread generously set to zero). MDE is 1.0% of the gate, so resolution is two orders finer than the hurdle — this closes rather than fails to decide. Stretching the horizon doesn't help: h=6 gives +0.0417, the signal does not accumulate.
+- **Most generalizable finding**: hedging the common factor (variance −71–79%, se 0.55× the single leg) buys **precision, not mean** — the pair's G *loses* to the cheaper one-leg bet (+0.0472). Since per-bet verdicts are `G ≥ c`, not `t ≥ 2`, hedging raises t without moving the decision. That's a reading-hygiene correction for the whole c78-onward per-bet family.
+- Skip-one-bar collapses the signal to 19% (5.6% recently) and it's *larger* at night than in cash hours → microstructure, not arbitrage. The 4-term covariance decomposition is honest about its limits: all four components are below MDE out-of-sample while the total is t −3.2, so the mechanism is **not identified**.
+
+**Strongest counter-argument logged**: my gate measures a spread-*paying* taker. The only participant who could structurally harvest 5-min relative value is the limit-order side that *earns* the spread, and its P&L (receipt − adverse selection) is unmeasurable without a book. So the claim is scoped to "closed for a taker at our cost structure", not "no edge in the relative-value dimension".
+
+**Self-reported bug**: the first run had the per-bet target misaligned (`yv[sel]` instead of `yv[sel+1]`), producing in-sample G = −1.96 bp at t −78. It was caught only by the identity "in-sample G must be positive by construction" — day-clustered t, the positive control (ratio 0.996) and the surrogate null all waved it through. Logged as methodology candidate 231.
+
+Writes: `findings/2026-12-07.md` (one entry), `backlog.md`, `DATA_MAP.md` (new §8 row + §6b tool entry), `scripts/c86*.py`, `data/c86*`. PROMOTED.md unchanged — zero edge claims. No orders, no production or prop files touched, no executor or server disturbed. Exploration:deepening now 26:24; debt down to one cycle. Next cycle's cheapest high-value test is logged: **H-A, the "0.04 bp floor"** — four different dimensions (gold self-pattern +0.0371, US500 self +0.0388, pair +0.0446, US500 single-leg +0.0472) landed within ±20% of each other, which would mean the 5-min ceiling is a property of the grid rather than of what you bet on.
+2026/12/07  0:43:07.48 done
