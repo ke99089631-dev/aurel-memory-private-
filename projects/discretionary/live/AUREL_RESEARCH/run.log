@@ -2067,3 +2067,4 @@ Cycle complete. Summary:
 
 Writes: `findings/2026-12-07.md` (one entry), `backlog.md`, `DATA_MAP.md` (new §8 row + §6b tool entry), `scripts/c86*.py`, `data/c86*`. PROMOTED.md unchanged — zero edge claims. No orders, no production or prop files touched, no executor or server disturbed. Exploration:deepening now 26:24; debt down to one cycle. Next cycle's cheapest high-value test is logged: **H-A, the "0.04 bp floor"** — four different dimensions (gold self-pattern +0.0371, US500 self +0.0388, pair +0.0446, US500 single-leg +0.0472) landed within ±20% of each other, which would mean the 5-min ceiling is a property of the grid rather than of what you bet on.
 2026/12/07  0:43:07.48 done
+========== 2026/12/07  6:30:04.09 cycle start ==========
