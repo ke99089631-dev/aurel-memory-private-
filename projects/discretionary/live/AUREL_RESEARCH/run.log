@@ -2068,3 +2068,26 @@ Cycle complete. Summary:
 Writes: `findings/2026-12-07.md` (one entry), `backlog.md`, `DATA_MAP.md` (new §8 row + §6b tool entry), `scripts/c86*.py`, `data/c86*`. PROMOTED.md unchanged — zero edge claims. No orders, no production or prop files touched, no executor or server disturbed. Exploration:deepening now 26:24; debt down to one cycle. Next cycle's cheapest high-value test is logged: **H-A, the "0.04 bp floor"** — four different dimensions (gold self-pattern +0.0371, US500 self +0.0388, pair +0.0446, US500 single-leg +0.0472) landed within ±20% of each other, which would mean the 5-min ceiling is a property of the grid rather than of what you bet on.
 2026/12/07  0:43:07.48 done
 ========== 2026/12/07  6:30:04.09 cycle start ==========
+Cycle complete. All writes confined to `AUREL_RESEARCH/`; the other modified paths are the running executors' own logs (already dirty at session start — I didn't touch them).
+
+## AURELIAN cycle87 — done, with real numbers
+
+**Picked** the backlog's own #1 pre-registered item (c86 実験 1: "the 0.04 bp floor"), ran it exactly as registered, then attacked it with my own strongest counter. 21.3 s, existing npz caches only, no new M5 scan.
+
+**A part (as pre-registered, threshold unchanged at 0.08 bp):** same estimator/null/se as c78/c79/c86, 4 dimensions, true OOS per-bet G —
+XAU **+0.0383** (t 3.65) · US500 **+0.0380** (t 3.71) · **US100 self +0.0258 (t 1.87, the new 4th point)** · pair dy **+0.0475** (t 7.95). **0/4 above threshold → H87-A not broken.** But c86's "±20%" is wrong: the spread is **1.84×** and the new point is indistinguishable from zero.
+
+**B part (my attack) failed before it ran — and that's the real result.** I tried to separate "constant in bp" from "∝√Δt" by coarsening the bar 5→15→30 min. My own pre-printed reachability table said **8/8 cells undecidable** (MDE/predicted-gap 1.76–4.31), so the output's "A 7 / B 1" scoring is decoration and I didn't cite it. The cause is closed-form: **se scales as m almost exactly** (measured 3.08–3.48 / 6.44–7.86 vs law 3 / 6 — the grid version of c81's linear law), while the hypothesized signal only grows √m. So
+
+> **MDE/Δ = 2.8·m/((√m−1)·t₁) → required t₁ = 11.47 (m=3) / 11.59 (m=6) / 13.64 (m=12) / 50.5 (daily)**
+
+Required t₁ is **nearly independent of m** — coarsening further is not an escape. Our best base t₁ is 7.95, still 1.5× short. **The bar-scale axis closes as UNDECIDED, not as "no edge"** (c81's distinction).
+
+**Two corrections to earlier cycles:** c78's "symbol table ≈ linear 1-lag to 0.0003 bp = wholly ρ1" is **5-min-grid-specific** (at 15/30 min the two diverge by more than their own magnitude, max +0.3149), and the identity |ρ1|·E|r| overpredicts G by ~1.65× even at 5 min.
+
+**Strongest counter-argument logged against my own A-part conclusion:** the 4 dimensions aren't independent — pair dy is a linear combination of the other two, same vendor/grid/fill rule. **Effective independent observations ≈ 2**, and the new independent one is t 1.87. H-A is demoted to "conjecture"; deciding it requires the already-logged 【要取得】10+ correlated cross-section, whose priority I raised.
+
+Economics unchanged: upper/gate 0.032–0.073 at 5 min. The rise to 0.26 at coarse bars is pure error-bar growth (candidate 210 applied, not read as progress). **Zero edge claimed, PROMOTED.md untouched.** Pre-registration hit rate 1/2 — and candidate 158's 4th instance is the first one the pre-print rules actually *stopped* before shipping.
+
+Files: `scripts/c87_floor_law_barscale.py`, `data/c87_floor_law_barscale.md`, one entry appended to `findings/2026-12-07.md`, plus backlog + DATA_MAP updates.
+2026/12/07  6:39:33.26 done
