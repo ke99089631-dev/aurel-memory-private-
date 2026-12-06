@@ -39,3 +39,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem Combined gate view - trend-avoid (R-01) plus drop-bad-bets (R-08), real-money cost (2026-12-02 chairman question). Read-only, firing unchanged.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" combo_gate_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Gate watchdog - prints the R-01 trend-gate and R-08 bad-bet milestones every day and emits the verdict the moment a gate is reached (2026-12-06 chairman GO on the reworded R-01 exit). Read-only, firing unchanged.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" gate_status.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
