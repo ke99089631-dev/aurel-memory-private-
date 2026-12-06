@@ -2046,3 +2046,4 @@ Byproduct worth keeping: the arithmetic-BM double-barrier formula `E[y] = tanh(Î
 
 Read-only throughout: no orders, no executor/server touched, production and prop files unopened, MT5 not connected, no secrets read. `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` unchanged. XAU M1 npz re-logged as needs-cache (11th mention) â€” not built here.
 2026/12/04 18:47:50.67 done
+========== 2026/12/07  0:30:03.54 cycle start ==========
