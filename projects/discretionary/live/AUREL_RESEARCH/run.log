@@ -2115,3 +2115,27 @@ backlog cycle85 実験 A（**4 サイクル持ち越し**）＝ barrier 族の�
 書込は `AUREL_RESEARCH/{scripts 4, data 5, findings, backlog, DATA_MAP}` のみ。CHARTER・DIRECTIVE・PROMOTED は無変更、執行機・8793・本番・プロップ・秘密には触れていません。
 2026/12/07 12:48:17.72 done
 ========== 2026/12/07 18:30:04.50 cycle start ==========
+Cycle complete. All 8 artifacts on disk; the 18:37 auto-sync already committed the first three.
+
+## AURELIAN cycle 89 — done, with real numbers
+
+**Item picked:** the refute lane's single registered recommendation from cycle 88 — a 1-bit cross-sectional replication of the barrier-chain family statistic. Pre-registered in the script docstring before running, including my own predicted outcome.
+
+**The blocker I hit and did not hide:** the recommendation assumed an OHLC-touch barrier, but `US500/US100_m5_close.npz` are **close-only**. Rather than log "needs cache" and stop, I unified the barrier definition to *close-cross* across all three symbols and measured the definitional gap on gold, where both versions exist. 61.4 s total, existing npz only, zero new M5 scans.
+
+**Result = null, verdict R4 (mixed), no promotion.** Family-wise p on the 12-point `w/σ₁` grid: XAU 0.035 (at w=40), US500 0.680, US100 0.030 (at w=6). The two rejections sit at **opposite ends of the grid, with opposite signs at w=6** (−2.97 vs +3.06) — so neither "family property" nor "gold-specific" survives.
+
+Three things that are worth more than the verdict:
+
+1. **Power was 0.98–0.995** — the lane's first adequately powered barrier test. My pre-run prediction of "R3, underpowered" was **wrong**, and the reason is diagnostic: c87/c88 had generalised "barrier families are always sample-limited" when the real constraint was *one symbol, one definition*.
+
+2. **Statistically significant and gate-crossing regions can be disjoint on the w axis.** US100's only significant cell (w=6) has m1/gate = 0.40× — economically dead; the cells that *do* clear the gate (w=20/24.1, 1.91×) have step-down adjusted p = 0.380 — unregistrable. Gold alone has both at the same w. More power cannot promote such a family.
+
+3. **New dimensionless tool:** the fixed gate is exactly `(spread/σ₁)/k`, price level and symbol cancelling. Measured: XAU 0.235, US100 0.292, US500 0.406 — gold is the cheapest venue, by identity rather than by assumption.
+
+**Strongest counter-argument (pre-registered as H89-R, and it won):** US100's rejection margin is `max|t| 3.06 − floor 2.92 = 0.14`, while the *median* cell-level definitional gap measured on gold is 0.28 (2.58 at w=6). Applying the median perturbation moves FW p from 0.030 to 0.095 — the rejection vanishes, and **US100 has no OHLC so it cannot be tested**. The definitional bridge passed at the family statistic (0.99) but fails at exactly the cell carrying the rejection.
+
+I also broke my own intermediate claim: c89b said "the equity arm is economically closed"; c89c's full grid showed US100 crosses the gate at 1.81×/1.91×. Closure holds for **US500 only**, and even that is conditional — its spread is unmeasured, with breakeven at **1.240 bp**, which raised a previously "low priority" acquisition to decision-relevant.
+
+Appended exactly one findings entry (4 research entries today, zero placeholders), plus backlog and DATA_MAP updates (§4 venue-cost tool, §6b close-only scope rule, running summary). `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` verified unchanged. Read-only throughout: no orders, no executor or server touched, production and prop files unread, MT5 not connected.
+2026/12/07 18:47:35.76 done
