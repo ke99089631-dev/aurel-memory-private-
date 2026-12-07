@@ -2562,3 +2562,4 @@ c87 は A vs B を**足の粗さ軸**で 8/8 判定不能として閉じまし�
 
 安全: 読取り・分析のみ、発注なし、執行機/8793/schtask 不触、本番ファイルとプロップ未読、秘密非参照、MT5 非接続、外部通信なし。書込は `AUREL_RESEARCH/{scripts 4 本, data 5 本, findings}` のみで、CHARTER/DIRECTIVE/PROMOTED/backlog/DATA_MAP は `git diff` で**無変更を確認済み**。既存 npz のみ・新規 M5 scan ゼロ・計 **199.5 s**。
 2026/12/07 21:55:54.88 done
+========== 2026/12/08  3:30:02.92 refute start ==========
