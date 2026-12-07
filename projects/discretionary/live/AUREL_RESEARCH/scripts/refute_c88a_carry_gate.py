@@ -267,23 +267,24 @@ say("## 4. ★A3: t を最大にする w は、経済（carry 込み）を最大
 say("")
 say("m_day = 0.0082 %/日 固定。年率 Sharpe = 純 m1 × sqrt(賭け/年) / sd(x)。")
 say("")
-say("| w/σ₁ | n | **gross t** | 定額門 | carry 門 | 総門 | 純 m1 [R] | sd(x) | 賭け/年 | **純 USD/年** | **年率 Sharpe** |")
-say("|---|---|---|---|---|---|---|---|---|---|---|")
+say("| w/σ₁ | n | gross m1 | **gross t**（コスト前） | 定額門 | carry 門 | 総門 | 純 m1 [R] | 純 t | sd(x) | 賭け/年 | **純 USD/年** | **年率 Sharpe** |")
+say("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 ECO = {}
 for wsig in WGRID:
     b = B[wsig]
     Y = b["Y"]; x = Y[1:] * Y[:-1]
     yrs = float(b["TSE"].max() - b["TSE"].min()) / (365.25 * 86400)
-    g0 = net_stats(b, 0.0)
+    se_g = se_day(x, b["DAY"][1:])
+    t_gross = float(x.mean() / se_g)
     r = net_stats(b, 0.0082)
     sd = float(x.std(ddof=1))
     per_yr = len(x) / yrs
     usd = r["net"] * float(np.median(b["WB"])) * per_yr
     shp = r["net"] * sqrt(per_yr) / sd if sd > 0 else float("nan")
-    ECO[wsig] = dict(t=g0["t"], shp=shp, usd=usd, net=r["net"])
-    say("| %.1f | %d | **%+.2f** | %.5f | %.5f | %.5f | %+.5f | %.3f | %.0f | **%+.0f** | **%+.3f** |"
-        % (wsig, len(x), g0["t"], r["gs"], r["gc"], r["gs"] + r["gc"], r["net"],
-           sd, per_yr, usd, shp))
+    ECO[wsig] = dict(t=t_gross, shp=shp, usd=usd, net=r["net"])
+    say("| %.1f | %d | %+.5f | **%+.2f** | %.5f | %.5f | %.5f | %+.5f | %+.2f | %.3f | %.0f | **%+.0f** | **%+.3f** |"
+        % (wsig, len(x), float(x.mean()), t_gross, r["gs"], r["gc"], r["gs"] + r["gc"],
+           r["net"], r["t"], sd, per_yr, usd, shp))
 say("")
 w_t = max(WGRID, key=lambda k: ECO[k]["t"])
 w_s = max(WGRID, key=lambda k: ECO[k]["shp"])
@@ -307,6 +308,11 @@ say("2. **K の端数切り捨ては攻撃を弱める側**（暦日平均 %.2f 
 say("3. **m_day は会長の口座の実値ではない**（プロップ/口座は不読）。本表は**パラメータ走査と収支分岐点**であり、")
 say("   「実際に赤字」とは主張しない。主張は「門の定義に項が欠けている」ことだけ。")
 say("4. **c88 の統計判定（UNDECIDED）は動かない**。A はコストの話であり検出力の話ではない。")
+say("5. **A3 の Sharpe 比較は打切りに汚染されている**: w/σ₁=48 の sd(x) = %.3f は TIME 決着（|y|<1）が"
+    % float((B[48.0]["Y"][1:] * B[48.0]["Y"][:-1]).std(ddof=1)))
+say("   %.1f%% を占めるため縮んでいる。**分散が小さいのは優位でなく hmax=1440 の強制決済規則の産物**。"
+    % (100 * (B[48.0]["KD"] == 0).mean()))
+say("   よって A3「非破壊」は**打切りに有利な方向のバイアスがかかった上での非破壊**＝私の攻撃の負けを過大評価しない。")
 say("")
 say("経過 **%.1f s**" % (time.time() - T0))
 with open(OUT, "w", encoding="utf-8") as f:
