@@ -260,7 +260,7 @@ for w_, wm in (("在", isv), ("外", osv)):
     Qv = float((w2 * (ms - pm) ** 2).sum())
     tu = tau_upper_fix(ms, ses); span = float(ms.max() - ms.min())
     real[w_] = (ms, ses)
-    say("| %s | 3 | %.5f | %.2f | 2 | **%.5f** | %.2f× |" % (w_, span, Qv, len(ms) - 1 and 2, tu, tu / span))
+    say("| %s | 3 | %.5f | %.2f | 2 | **%.5f** | %.2f× |" % (w_, span, Qv, tu, tu / span))
 say("")
 say("> 外は Q 0.18（非有意）でも τ 上側限界が実測幅と同程度＝**「平坦」の証拠ではない**（候補 236 の通り）。")
 say("")
