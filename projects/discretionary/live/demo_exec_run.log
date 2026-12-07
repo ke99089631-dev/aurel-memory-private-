@@ -250,3 +250,6 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [observe・touch2sb の枠(同時2本)が埋まり撃たず] T2-1796602500 BUY SL3756.395 TP3977.787
 [observe・発注せず記録のみ] S-0695 BUY outer(reaccel) SL3800.939 TP3841.973
 [observe・touch2sb の枠(同時2本)が埋まり撃たず] T2-1796603700 BUY SL3757.541 TP3980.950
+[observe・発注せず記録のみ] S-0696 SELL mid(reaccel) SL3798.739 TP3761.475
+[observe・発注せず記録のみ] S-0697 SELL mid(reaccel) SL3786.468 TP3761.475
+[observe・発注せず記録のみ] S-0698 SELL outer(reaccel) SL3764.541 TP3733.325

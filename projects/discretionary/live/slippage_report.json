@@ -1,45 +1,45 @@
 {
  "summary": {
-  "n": 1,
+  "n": 2,
   "entry_slip_0.3": {
-   "n": 1,
-   "median": 0.23,
-   "mean": 0.23,
-   "p90": 0.23,
-   "adverse_share": 100.0
+   "n": 2,
+   "median": 0.55,
+   "mean": 0.07,
+   "p90": 0.55,
+   "adverse_share": 50.0
   },
   "entry_slip_1": {
-   "n": 1,
-   "median": 0.22,
-   "mean": 0.22,
-   "p90": 0.22,
-   "adverse_share": 100.0
+   "n": 2,
+   "median": 0.1,
+   "mean": -0.285,
+   "p90": 0.1,
+   "adverse_share": 50.0
   },
   "entry_slip_3": {
-   "n": 1,
-   "median": 0.98,
-   "mean": 0.98,
-   "p90": 0.98,
-   "adverse_share": 100.0
+   "n": 2,
+   "median": 1.25,
+   "mean": 0.475,
+   "p90": 1.25,
+   "adverse_share": 50.0
   },
   "entry_slip_120": {
-   "n": 1,
-   "median": 0.44,
-   "mean": 0.44,
-   "p90": 0.44,
-   "adverse_share": 100.0
+   "n": 2,
+   "median": 2.95,
+   "mean": 0.805,
+   "p90": 2.95,
+   "adverse_share": 50.0
   },
   "sl": {
-   "n": 1,
-   "measured": 1,
+   "n": 0,
+   "measured": 0,
    "not_triggered_on_tick": 0,
-   "median": 0.279,
-   "p90": 0.279,
-   "max": 0.279
+   "median": null,
+   "p90": null,
+   "max": null
   },
   "tp": {
-   "n": 0,
-   "fill_ok": 0,
+   "n": 2,
+   "fill_ok": 2,
    "fill_miss": 0
   },
   "spread_at_entry": {
@@ -49,23 +49,38 @@
   },
   "open_vs_tick_abs_median": 0.0,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-07 10:24:06"
+  "generated": "2026-12-07 10:54:17"
  },
  "rows": [
   {
-   "id": "S-0695",
-   "side": "BUY",
-   "risk": 7.321000000000367,
-   "exit_reason": "SL",
-   "R": -1.0,
-   "bid0": 3808.26,
+   "id": "S-0696",
+   "side": "SELL",
+   "risk": 32.17900000000009,
+   "exit_reason": "TP",
+   "R": 0.158,
+   "bid0": 3766.56,
    "spread_pt": 0.15,
-   "slip_0.3": 0.23,
-   "slip_1": 0.22,
-   "slip_3": 0.98,
-   "slip_120": 0.44,
+   "slip_0.3": 0.55,
+   "slip_1": 0.1,
+   "slip_3": 1.25,
+   "slip_120": -1.34,
    "open_vs_tick": 0.0,
-   "sl_slip": 0.279
+   "tp_fill_ok": true
+  },
+  {
+   "id": "S-0697",
+   "side": "SELL",
+   "risk": 8.947999999999865,
+   "exit_reason": "TP",
+   "R": 1.793,
+   "bid0": 3777.52,
+   "spread_pt": 0.15,
+   "slip_0.3": -0.41,
+   "slip_1": -0.67,
+   "slip_3": -0.3,
+   "slip_120": 2.95,
+   "open_vs_tick": 0.0,
+   "tp_fill_ok": true
   }
  ]
 }
