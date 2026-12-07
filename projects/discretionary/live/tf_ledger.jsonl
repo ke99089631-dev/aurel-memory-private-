@@ -461,3 +461,4 @@
 {"kind": "update", "target": "TF-0113", "logged_at": "2026-12-07 09:50:24", "status": "no_resume"}
 {"kind": "update", "target": "TF-0109", "logged_at": "2026-12-07 09:50:24", "mfe_R": 1.23, "mae_R": 0.26, "hold_bars": 4}
 {"kind": "update", "target": "TF-0114", "logged_at": "2026-12-07 09:50:24", "status": "no_resume"}
+{"kind": "update", "target": "TF-0109", "logged_at": "2026-12-07 10:00:05", "status": "closed", "exit": 3798.77, "exit_reason": "SL", "exit_time": 1796604300, "exit_jst": "2026-12-07 09:45", "hold_bars": 4, "mfe_R": 1.23, "mae_R": 1.64, "R": -1.0, "netR": -1.051}
