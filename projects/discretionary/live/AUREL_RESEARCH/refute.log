@@ -2455,3 +2455,4 @@ You've hit your session limit · resets 8:10pm (Asia/Tokyo)
 
 安全: 読取り・分析のみ、発注なし、執行機/8793/schtask 不触、本番とプロップ未読、秘密非参照、MT5 非接続。書込は `AUREL_RESEARCH/{scripts 5本, data 8本, findings}` のみで、CHARTER/DIRECTIVE/PROMOTED/backlog/DATA_MAP は `git diff` で無変更を確認済み。既存キャッシュのみ・計 161 s。
 2026/12/07  3:58:21.63 done
+========== 2026/12/07  9:30:12.73 refute start ==========
