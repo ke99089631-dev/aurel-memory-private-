@@ -40392,3 +40392,12 @@ RuntimeError: MT5Farm initialize失敗: (-6, 'Terminal: Authorization failed')
 [紙双子・新規] cid1796658900 SELL entry26587.35
 [発注OK] SELL lot0.10 SL26845.30 TP26019.19 ret=10009 | 1Rの値段25.8$ (予算3.16$ の8.17倍・最小ロットの床)
 [終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高789.67 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高789.67 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高789.67 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[終了]
