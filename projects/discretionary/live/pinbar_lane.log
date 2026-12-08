@@ -7072,3 +7072,4 @@ sync err: <urlopen error [WinError 10061] 対象のコンピューターによ�
 sync err: <urlopen error [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。>
 sync err: <urlopen error [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。>
 sync err: <urlopen error [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。>
+sync err: HTTP Error 500: Internal Server Error
