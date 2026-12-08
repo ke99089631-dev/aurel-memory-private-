@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-08 06:45",
+ "generated": "2026-12-09 06:45",
  "rule": "R-05 (2026-11-17 会長GO)",
  "metric": "紙・再加速 正味R(コックピットと同じ)",
- "n_closed": 498,
+ "n_closed": 504,
  "g1_chop_avg": {
-  "n": 166,
+  "n": 172,
   "n_needed": 100,
-  "avg_R": 0.11,
+  "avg_R": 0.114,
   "unlabeled": 0,
   "hit": false,
   "state": "本数到達・平均R≥0=無事"
  },
  "g2_drawdown": {
-  "cum_R": 51.63,
+  "cum_R": 52.98,
   "peak_R": 57.79,
-  "dd_now": -6.16,
+  "dd_now": -4.81,
   "limit": -15.0,
   "hit": false,
-  "state": "想定内(-6.2R / 線-15R)"
+  "state": "想定内(-4.8R / 線-15R)"
  },
  "g3_big_share": {
   "n": 100,
@@ -28,15 +28,15 @@
   "state": "健在(11%)"
  },
  "g4_cusum": {
-  "n": 56,
+  "n": 62,
   "since": "2026-11-28",
   "k": 0.052,
   "h": 80.0,
-  "S": 7.16,
-  "S_max": 7.16,
+  "S": 6.13,
+  "S_max": 8.28,
   "fired_at": null,
   "hit": false,
-  "state": "遅れ7.2 / 線80(前向き56本)"
+  "state": "遅れ6.1 / 線80(前向き62本)"
  },
  "any_hit": false,
  "action": "触れたら『合わない』の検討(サイズ縮小/休止・会長GO)。レシピは変えない。"
