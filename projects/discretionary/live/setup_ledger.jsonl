@@ -13494,3 +13494,4 @@
 {"kind": "update", "target": "S-0713", "logged_at": "2026-12-08 20:35:19", "frozen": true, "mfe_R": 0.23, "mae_R": 0.87, "hold_bars": 2}
 {"kind": "update", "target": "S-0713", "logged_at": "2026-12-08 20:40:14", "frozen": true, "status": "closed", "exit": 3781.491, "exit_reason": "SL", "R": -1.0, "mfe_R": 0.23, "mae_R": 1.62, "hold_bars": 3, "exit_time": 1796729700, "outcome": "ダマシ"}
 {"kind": "update", "target": "S-0713", "logged_at": "2026-12-08 20:40:14", "reaccel": {"retest_time": 1796728500, "retest_jst": "2026-12-08 20:15", "retest_tol": 0.97, "status": "invalid", "why": "リテスト中に終値が構造の外"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0713", "logged_at": "2026-12-08 21:04:16", "slip_src": "tick-sim L=1s", "spread_pt": 0.16, "slip_pt": -0.24, "sl_slip_pt": 0.071}
