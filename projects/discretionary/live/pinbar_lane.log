@@ -7073,3 +7073,5 @@ sync err: <urlopen error [WinError 10061] 対象のコンピューターによ�
 sync err: <urlopen error [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。>
 sync err: <urlopen error [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。>
 sync err: HTTP Error 500: Internal Server Error
+23:40:22 +1 新規 / 0 状態変化 / 決着25/30 勝率8% 平均net-0.518 合計-12.94
+23:50:01 +0 新規 / 1 状態変化 / 決着25/30 勝率8% 平均net-0.518 合計-12.94
