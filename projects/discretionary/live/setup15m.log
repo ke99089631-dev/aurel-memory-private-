@@ -8117,3 +8117,5 @@
 [15m] sync err: <urlopen error [WinError 10061] 対象のコンピューターによって拒否されたため、接続できませんでした。>
 18:45:16 [15m] +0 新規 / 1 更新
 19:00:01 [15m] +0 新規 / 1 更新
+19:15:18 [15m] +0 新規 / 2 更新
+[15m] sync err: HTTP Error 500: Internal Server Error
