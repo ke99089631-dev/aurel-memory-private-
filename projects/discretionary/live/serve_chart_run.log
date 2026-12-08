@@ -801,3 +801,15 @@ Traceback (most recent call last):
     self._sock.sendall(b)
 ConnectionResetError: [WinError 10054] 既存の接続はリモート ホストに強制的に切断されました。
 ----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 56433)
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 706, in process_request
+    t.start()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 992, in start
+RuntimeError: can't start new thread
+----------------------------------------
+Exception ignored in thread started by: <bound method Thread._bootstrap of <Thread(Thread-180596 (process_request_thread), initial daemon)>>
+MemoryError: 
