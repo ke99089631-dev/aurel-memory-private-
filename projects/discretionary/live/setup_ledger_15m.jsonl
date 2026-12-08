@@ -2155,3 +2155,4 @@
 {"kind": "update", "target": "S-0248", "logged_at": "2026-12-09 00:00:02", "waiting_resolved": true, "entry": 3778.7, "entry_time": 1796741100, "entry_jst": "2026-12-08 23:45", "status": "invalid"}
 {"kind": "update", "target": "S-0247", "logged_at": "2026-12-09 00:15:18", "waiting_resolved": true, "entry": 3786.58, "entry_time": 1796742000, "entry_jst": "2026-12-09 00:00", "status": "open", "mfe_R": 0.24, "mae_R": 0.5, "hold_bars": 0}
 {"kind": "update", "target": "S-0248", "logged_at": "2026-12-09 00:15:18", "reaccel": {"retest_time": 1796740200, "retest_jst": "2026-12-08 23:30", "retest_tol": 0.94, "status": "invalid", "why": "リテスト中に終値が構造の外"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0247", "logged_at": "2026-12-09 00:30:05", "frozen": true, "mfe_R": 0.24, "mae_R": 0.67, "hold_bars": 1}
