@@ -5016,3 +5016,19 @@ OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
 [探索観測] yfinance BTC-USD 取得中...
   M5 17086本 (2026-10-10 00:00:00+00:00..2026-12-08 07:45:00+00:00)
   新規記録 0本 / 台帳累計 138本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
+[探索観測] yfinance BTC-USD 取得中...
+
+1 Failed download:
+['BTC-USD']: AttributeError("'Response' object has no attribute 'get'")
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore.py", line 117, in <module>
+    main()
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore.py", line 112, in main
+    run_live_observe(); return
+    ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore.py", line 93, in run_live_observe
+    m5 = fetch_live_m5()
+         ^^^^^^^^^^^^^^^
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore.py", line 80, in fetch_live_m5
+    raise RuntimeError("yfinance %s 取得0件" % LIVE_TICKER)
+RuntimeError: yfinance BTC-USD 取得0件
