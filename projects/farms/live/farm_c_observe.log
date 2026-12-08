@@ -7043,3 +7043,6 @@ RuntimeError: yfinance EURUSD=X 取得0件
 [探索観測] yfinance EURUSD=X 取得中...
   M5 16888本 (2026-09-15 23:00:00+00:00..2026-12-08 14:35:00+00:00)
   新規記録 0本 / 台帳累計 124本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore_ledger.jsonl
+[探索観測] yfinance EURUSD=X 取得中...
+  M5 16894本 (2026-09-15 23:00:00+00:00..2026-12-08 15:05:00+00:00)
+  新規記録 0本 / 台帳累計 124本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore_ledger.jsonl
