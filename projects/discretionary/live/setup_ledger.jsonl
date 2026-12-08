@@ -13522,3 +13522,4 @@
 {"kind": "update", "target": "S-0715", "logged_at": "2026-12-08 22:40:13", "waiting_resolved": true, "entry": 3759.62, "entry_time": 1796736900, "entry_jst": "2026-12-08 22:35", "status": "closed", "mfe_R": 0.09, "mae_R": 1.36, "hold_bars": 0, "exit": 3765.317, "exit_reason": "SL", "R": -1.0, "exit_time": 1796736900, "outcome": "ダマシ"}
 {"kind": "update", "target": "S-0715", "logged_at": "2026-12-08 22:40:13", "chase": {"entry": 3759.82, "status": "closed", "exit_reason": "SL", "R": -1.0, "mfe_R": 0.5, "mae_R": 1.37}, "chase_frozen": true}
 {"kind": "update", "target": "S-0715", "logged_at": "2026-12-08 22:45:06", "reaccel": {"retest_time": 1796736600, "retest_jst": "2026-12-08 22:30", "retest_tol": 1.14, "status": "invalid", "why": "リテスト中に終値が構造の外"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0715", "logged_at": "2026-12-08 23:04:56", "slip_src": "tick-sim L=1s", "spread_pt": 0.16, "slip_pt": 0.54, "sl_slip_pt": 0.023}
