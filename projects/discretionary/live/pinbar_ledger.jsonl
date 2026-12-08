@@ -312,3 +312,4 @@
 {"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 06:55:05", "mfe_R": 1.04, "mae_R": 0.56, "hold_bars": 86}
 {"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 08:00:04", "mfe_R": 1.04, "mae_R": 0.56, "hold_bars": 87}
 {"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 08:05:11", "mfe_R": 1.04, "mae_R": 0.56, "hold_bars": 88}
+{"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 08:10:16", "status": "closed", "exit": 3754.637, "exit_reason": "TP", "exit_time": 1796771100, "exit_jst": "2026-12-09 08:05", "hold_bars": 89, "mfe_R": 1.16, "mae_R": 0.56, "R": 1.052, "netR": 1.028}
