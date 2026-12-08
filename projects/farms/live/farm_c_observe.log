@@ -7017,3 +7017,6 @@ Traceback (most recent call last):
   File "C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore.py", line 73, in fetch_live_m5
     raise RuntimeError("yfinance %s 取得0件" % LIVE_TICKER)
 RuntimeError: yfinance EURUSD=X 取得0件
+[探索観測] yfinance EURUSD=X 取得中...
+  M5 16852本 (2026-09-15 23:00:00+00:00..2026-12-08 11:35:00+00:00)
+  新規記録 0本 / 台帳累計 122本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore_ledger.jsonl

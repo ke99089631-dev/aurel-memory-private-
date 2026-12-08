@@ -5032,3 +5032,6 @@ Traceback (most recent call last):
   File "C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore.py", line 80, in fetch_live_m5
     raise RuntimeError("yfinance %s 取得0件" % LIVE_TICKER)
 RuntimeError: yfinance BTC-USD 取得0件
+[探索観測] yfinance BTC-USD 取得中...
+  M5 17132本 (2026-10-10 00:00:00+00:00..2026-12-08 11:35:00+00:00)
+  新規記録 0本 / 台帳累計 138本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl

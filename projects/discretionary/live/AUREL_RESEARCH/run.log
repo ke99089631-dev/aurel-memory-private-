@@ -2211,3 +2211,4 @@ DIRECTIVE/backlog の**第一候補 H90-E**（c90「門ゼロ残余 < 0」を ba
 
 書込は `AUREL_RESEARCH/{scripts 3, data 10, findings, backlog, DATA_MAP}` のみ。`git status` で本番ファイルの変更は執行機由来のログ（demo_positions / spread_log）だけ＝私は読取りのみ、発注・MT5 接続・プロップ参照なしです。
 2026/12/08 12:55:41.46 done
+========== 2026/12/08 20:35:07.65 cycle start ==========
