@@ -7001,3 +7001,19 @@ OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
 [探索観測] yfinance EURUSD=X 取得中...
   M5 16810本 (2026-09-15 23:00:00+00:00..2026-12-08 08:05:00+00:00)
   新規記録 0本 / 台帳累計 122本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore_ledger.jsonl
+[探索観測] yfinance EURUSD=X 取得中...
+
+1 Failed download:
+['EURUSD=X']: AttributeError("'Response' object has no attribute 'get'")
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore.py", line 110, in <module>
+    main()
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore.py", line 105, in main
+    run_live_observe(); return
+    ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore.py", line 86, in run_live_observe
+    m5 = fetch_live_m5()
+         ^^^^^^^^^^^^^^^
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_c_eur_explore.py", line 73, in fetch_live_m5
+    raise RuntimeError("yfinance %s 取得0件" % LIVE_TICKER)
+RuntimeError: yfinance EURUSD=X 取得0件
