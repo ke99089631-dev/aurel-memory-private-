@@ -2613,3 +2613,4 @@ c87 は A vs B を**足の粗さ軸**で 8/8 判定不能として閉じまし�
 **どの破壊も実運用に上げる方向には一切動きません。** 読取り・分析のみ、発注なし、執行機/8793/schtask 不触、本番ファイルとプロップ未読、秘密非参照、MT5 非接続、外部通信なし。書込は `AUREL_RESEARCH/{scripts 4, data 9, findings}` のみで、CHARTER/DIRECTIVE/PROMOTED/backlog/DATA_MAP は `git diff` で**無変更を確認済み**。既存 npz のみ・新規 M5 scan ゼロ・計 **41.8 s**。
 2026/12/08  9:53:01.44 done
 ========== 2026/12/08 15:30:11.60 refute start ==========
+2026/12/08 15:52:30.23 done
