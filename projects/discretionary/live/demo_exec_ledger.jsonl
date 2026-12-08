@@ -121,3 +121,4 @@
 {"kind": "observe", "sid": "S-0714", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3777.66, "tp": 3762.799, "entry_ref": 3772.97, "logged_at": "2026-12-08 21:35:32"}
 {"kind": "observe", "sid": "S-0716", "side": "BUY", "wall_kind": "mid", "mode": "reaccel", "sl": 3769.218, "tp": 3786.733, "entry_ref": 3778.55, "logged_at": "2026-12-08 23:25:23"}
 {"kind": "observe", "sid": "S-0722", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3775.648, "tp": 3765.588, "entry_ref": 3769.48, "logged_at": "2026-12-09 02:00:18"}
+{"kind": "observe", "sid": "S-0723", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3775.977, "tp": 3759.026, "entry_ref": 3771.34, "logged_at": "2026-12-09 03:00:27"}
