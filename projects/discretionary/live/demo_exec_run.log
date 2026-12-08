@@ -266,3 +266,4 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [observe・発注せず記録のみ] S-0711 BUY mid(reaccel) SL3784.014 TP3794.385
 [loop error・継続] OSError(22, 'Invalid argument')
 [observe・発注せず記録のみ] S-0714 SELL outer(reaccel) SL3777.660 TP3762.799
+[observe・発注せず記録のみ] S-0716 BUY mid(reaccel) SL3769.218 TP3786.733
