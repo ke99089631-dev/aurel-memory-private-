@@ -813,3 +813,4 @@ RuntimeError: can't start new thread
 ----------------------------------------
 Exception ignored in thread started by: <bound method Thread._bootstrap of <Thread(Thread-180596 (process_request_thread), initial daemon)>>
 MemoryError: 
+壁→壁 ライブチャート on http://100.73.107.61:8793/ (/api/data?n=1500, /api/tick)
