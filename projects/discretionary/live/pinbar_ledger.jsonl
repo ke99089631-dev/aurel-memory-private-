@@ -234,3 +234,6 @@
 {"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 00:25:03", "mfe_R": 0.32, "mae_R": 0.56, "hold_bars": 8}
 {"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 00:30:08", "mfe_R": 0.32, "mae_R": 0.56, "hold_bars": 9}
 {"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 00:35:13", "mfe_R": 0.41, "mae_R": 0.56, "hold_bars": 10}
+{"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 00:40:18", "mfe_R": 0.44, "mae_R": 0.56, "hold_bars": 11}
+{"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 00:45:23", "mfe_R": 0.44, "mae_R": 0.56, "hold_bars": 12}
+{"kind": "update", "target": "P-0037", "logged_at": "2026-12-09 00:50:29", "mfe_R": 0.44, "mae_R": 0.56, "hold_bars": 13}

@@ -2213,3 +2213,29 @@ DIRECTIVE/backlog の**第一候補 H90-E**（c90「門ゼロ残余 < 0」を ba
 2026/12/08 12:55:41.46 done
 ========== 2026/12/08 20:35:07.65 cycle start ==========
 ========== 2026/12/09  0:30:02.37 cycle start ==========
+Cycle complete — one findings entry, fully numeric, written in this turn. Total compute **15.2 s** across 3 scripts, existing caches only, zero new M5 scans.
+
+## What I picked and why
+Both lanes' top-priority item pointed at the same question: **H92-C** — "is there a time-subset with negative conditional mean anywhere in our *other* conditionings?" (c92 §8 exp 1 / refute_c92e §6 exp 2). Pre-registered in the script docstring before running: 27 conditioning cells × 3 horizons × 3 symbols = **243 cells**, multiplicity and Holm threshold declared up front.
+
+## Result: null, but the framework I inherited was wrong
+**The cost side of c92's universal bound was mis-specified in two places.** The exact, sample-free identity is
+
+`d = −2·P(A)·E[y|A] − E[gf·1{flip}]`  ⇒  `d>0 ⟺ E[y|A] < −thr(A)`, `thr(A) = E[gf·1{flip}]/(2·P(A))`
+
+verified **486/486 cells at 1e-9**. c92's shorthand "gate/2" dropped both the `P(A)` and the turnover factor; measured `thr/gf` spans **0.014–1.054 (75×)**. And c92 charged the full round-trip gate *every bet* — median `P(flip)` is **0.140**, so cost per decision was overcharged ~**7.2×**.
+
+**New structural fact (arithmetic, not sample):** a gate gets cheaper from *persistence*, never from *narrowness*. For an isolated subset `P(flip)=2P(A)` exactly, so the width penalty and the turnover discount cancel and `thr = gf` — confirmed empirically (DOW × h=288: ρ = 1.000/1.000/1.000 on all three symbols).
+
+**The verdict didn't move anyway.** With the 7.2×-cheaper correct accounting: OOS cells with d>0 = **17/243** (null expectation ≤122), cells surviving the centred family permutation test = **0/243**. US500/US100 **R2 CLOSED**, XAU **R3 UNDECIDED**. No promotion candidate; PROMOTED.md untouched.
+
+## Strongest counter-argument (run as code, §5)
+Not closure — a **9% shortfall**. The drift-neutral statistic beats cost in **34–39 of 81** cells per symbol, and the best |z| reaches **75–91% of the family floor** (US500 +2.74 vs floor 3.01). All three symbols got near the floor and none crossed it. Holm-adjusted p 0.343–0.364. So the scope wording is "edges below ~3× the cost floor remain undetectable," not "no edge exists."
+
+## Five pre-registration errors of my own, fixed in-cycle with code
+Two of them **destroyed my own readings** against conditions I'd declared before running: my "calendar ⇒ ρ≈1, regime ⇒ ρ≪1" taxonomy (ρ median 0.683 < 0.8), and its rescue "ρ is set by persistence÷horizon" (h-range 0.357 < family-range 0.928). What survived is only the arithmetic bound plus the fact that **ρ cannot be predicted — it has to be printed**. The other three: the identity declared with `E[gf]·P(flip)` (49/486 match, missing `Cov(gf,1{flip})`), an uncentred family null (FW p ≡ 1.000, i.e. the test said nothing — candidate 258 already existed and I failed to apply it), and ε_escape taken as a 243-cell family min.
+
+One byproduct worth keeping: **centring the circular-shift null and drift-neutralising are algebraically the same operation** for subset rules (1.11e-16) — candidates 258 and 268 were one candidate.
+
+Updated: `findings/2026-12-09.md`, `backlog.md` (6 new methodology candidates 275–280), `DATA_MAP.md` (gate now mapped as a 3-axis design variable; new 0.0 s reusable cache). Exploration:deepening now **29:29** — one cycle of exploration debt, flagged as next cycle's experiment 3. Read-only throughout; executors, live server, production files and prop untouched.
+2026/12/09  0:48:47.00 done
