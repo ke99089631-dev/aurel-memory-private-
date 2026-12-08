@@ -4629,3 +4629,31 @@ OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
 新規0 / 累計42 → C:\Users\user\.aurel\memory\projects\farms\live\farm_a2_sl050_forward_ledger.jsonl
 [畑A' SL0.50観測] NQ=F取得...
 新規0 / 累計42 → C:\Users\user\.aurel\memory\projects\farms\live\farm_a2_sl050_forward_ledger.jsonl
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\farms\live\farm_a2_sl050_forward.py", line 18, in <module>
+    import pandas as pd
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\__init__.py", line 58, in <module>
+    from pandas.core.api import (
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\api.py", line 46, in <module>
+    from pandas.core.groupby import (
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\groupby\__init__.py", line 1, in <module>
+    from pandas.core.groupby.generic import (
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\groupby\generic.py", line 64, in <module>
+    from pandas.core.frame import DataFrame
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\frame.py", line 154, in <module>
+    from pandas.core.generic import NDFrame
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\generic.py", line 145, in <module>
+    from pandas.core import (
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\indexing.py", line 74, in <module>
+    from pandas.core.indexes.api import (
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\indexes\api.py", line 19, in <module>
+    from pandas.core.indexes.base import (
+  File "C:\Users\user\ImperialFlow\venv\Lib\site-packages\pandas\core\indexes\base.py", line 191, in <module>
+    from pandas.core.strings.accessor import StringMethods
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1124, in get_code
+  File "<frozen importlib._bootstrap_external>", line 753, in _compile_bytecode
+MemoryError
