@@ -2160,3 +2160,4 @@
 {"kind": "update", "target": "S-0247", "logged_at": "2026-12-09 02:00:20", "frozen": true, "mfe_R": 0.24, "mae_R": 0.94, "hold_bars": 7}
 {"kind": "update", "target": "S-0247", "logged_at": "2026-12-09 03:45:17", "frozen": true, "mfe_R": 0.24, "mae_R": 0.95, "hold_bars": 14}
 {"kind": "update", "target": "S-0247", "logged_at": "2026-12-09 04:00:04", "frozen": true, "mfe_R": 0.24, "mae_R": 0.97, "hold_bars": 15}
+{"kind": "update", "target": "S-0247", "logged_at": "2026-12-09 04:15:20", "frozen": true, "status": "closed", "exit": 3766.415, "exit_reason": "SL", "R": -1.0, "mfe_R": 0.24, "mae_R": 1.05, "hold_bars": 16, "exit_time": 1796756400, "outcome": "ダマシ"}
