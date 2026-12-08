@@ -115,3 +115,4 @@
 {"kind": "observe", "sid": "S-0703", "side": "BUY", "wall_kind": "outer", "mode": "reaccel", "sl": 3783.661, "tp": 3807.167, "entry_ref": 3794.0, "logged_at": "2026-12-07 17:35:25"}
 {"kind": "observe", "sid": "S-0706", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3760.565, "tp": 3735.115, "entry_ref": 3752.07, "logged_at": "2026-12-07 23:15:15"}
 {"kind": "observe", "sid": "S-0708", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3764.271, "tp": 3744.707, "entry_ref": 3755.52, "logged_at": "2026-12-08 01:15:32"}
+{"kind": "close", "sid": "T2-1796598000", "ticket": 61309370, "reason": "TIME", "bars": 288, "side": "BUY", "entry": 3789.95, "exit_ref": 3782.21, "profit_before": -7.74, "retcode": 10009, "exit": 3782.21, "ok": true, "logged_at": "2026-12-08 09:05:06"}
