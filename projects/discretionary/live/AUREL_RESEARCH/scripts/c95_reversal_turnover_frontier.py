@@ -481,6 +481,37 @@ say(u"- 予想 ④（H94-A 破壊条件 = ρ 21.6 倍低下点で 外 \\|t_net\\
 say(u"- 予想 ⑤（max_grid A < Roll 含意往復）: %s"
     % ("**的中**" if all(max(c["A"] for k, c in ALL[nm].items() if k[2] == "oos") < ROLL_IMPLIED[nm] for nm in NAMES) else "**外れ**"))
 say()
+
+# ------------------------------------------------- 事後診断（smoke 後に追加・主判定ではない）
+say(u"## 事後診断 D（**smoke 4 セルを見た後に追加**・主判定 R1/R2/R3 と P5 は改変していない）")
+say()
+say(u"smoke で予想 ③/⑤ が外れた原因の診断 = **A は方向ドリフトを通過させる**（mean(s)≠0 × E[Δ]≠0）。")
+say(u"c92 の d は受動ロングを基準にして同じ穴を塞いでいた。ここでは A の代わりに")
+say(u"**A_dm = A − E[Δ]·E[s]** を使った slack_dm = A_dm/S − ρ_eff を併記する（候補 260/268 のドリフト 1 次除去）。")
+say()
+say(u"| 銘柄 | 窓 | max slack_dm | その (m,K) | その t_info | 全セルで slack_dm<0 | max A_dm [USD] | Roll 含意往復 | A_dm/Roll |")
+say(u"|---|---|---|---|---|---|---|---|---|")
+for nm in NAMES:
+    for tag in ("ins", "oos"):
+        cs = [(k, c) for k, c in ALL[nm].items() if k[2] == tag]
+        for k, c in cs:
+            c["slack_dm"] = c["gdm"] / c["S"] - c["pflip"]
+        b = max(cs, key=lambda kc: kc[1]["slack_dm"])
+        admax = max(c["gdm"] for _, c in cs)
+        say(u"| %s | %s | %+.4f | (%d,%d) | %+.2f | %s | %+.5f | %.5f | %.3f× |"
+            % (nm, tag, b[1]["slack_dm"], b[0][0], b[0][1], b[1]["t_info"],
+               "yes" if all(c["slack_dm"] < 0 for _, c in cs) else "**no**",
+               admax, ROLL_IMPLIED[nm], admax / ROLL_IMPLIED[nm]))
+say()
+say(u"| 銘柄 | 窓 | slack_dm>0 ∧ t_info>=2 のセル数 | slack_dm>0 ∧ t_net>=2 | **D 判定** |")
+say(u"|---|---|---|---|---|")
+for nm in NAMES:
+    for tag in ("ins", "oos"):
+        cs = [c for k, c in ALL[nm].items() if k[2] == tag]
+        a = sum(1 for c in cs if c["slack_dm"] > 0 and c["t_info"] >= 2.0)
+        b = sum(1 for c in cs if c["slack_dm"] > 0 and c["t_net"] >= 2.0)
+        say(u"| %s | %s | %d | %d | %s |" % (nm, tag, a, b, "情報も収支も無し" if a == 0 and b == 0 else "要追検"))
+say()
 say(u"所要 %.1f s" % (time.time() - T0))
 
 with open(OUT, "w", encoding="utf-8") as f:
