@@ -2669,3 +2669,4 @@ c87 は A vs B を**足の粗さ軸**で 8/8 判定不能として閉じまし�
 
 **どの破壊も実運用に上げる方向には一切動きません。** 読取り・分析のみ、発注なし、執行機/8793/schtask 不触、本番ファイルとプロップ未読、秘密非参照、MT5 非接続、外部通信なし。既存 npz + CSV + JSON のみ・新規 M5 scan ゼロ・計 **13.7 s**。書込は `AUREL_RESEARCH/{scripts 2, data 5, findings}` のみで、CHARTER/DIRECTIVE/**PROMOTED**/backlog/DATA_MAP は `git status` で無変更を確認済（c93 の `c93_subset_hunt_result.md` は import 副作用で再生成されたため `git checkout` で復元＝タイムスタンプ以外バイト一致でした）。
 2026/12/09  3:46:18.39 done
+========== 2026/12/09  9:30:03.18 refute start ==========
