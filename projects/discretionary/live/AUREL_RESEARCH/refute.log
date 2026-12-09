@@ -2726,3 +2726,4 @@ Reported. `findings/2026-12-09.md` に `[REFUTE] cycle95` を追記（**`PROMOTE
 
 **優位の主張ゼロ・昇格候補なし・実運用方向への動きゼロ。** 発注/デモ発注なし、執行機（demo_exec/fert/farm）・8793・schtask 不触、MT5 非接続、本番は**読取りのみ**、プロップ未読、秘密非参照、外部通信なし。既存 npz＋JSON＋本番ログ読取りのみ・**新規 M5 scan ゼロ・計 83.7 s**。書込は `AUREL_RESEARCH/{scripts 3, data 4, findings}` のみ（作業中に既存 15 分毎 auto-sync cron が私のファイルを commit しましたが、私の操作ではありません）。
 2026/12/09 15:53:54.86 done
+========== 2026/12/09 21:30:03.32 refute start ==========
