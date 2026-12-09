@@ -2700,3 +2700,4 @@ c87 は A vs B を**足の粗さ軸**で 8/8 判定不能として閉じまし�
 
 **優位の主張ゼロ・昇格候補なし・実運用方向への動きゼロ。** 読取りと分析のみ、発注なし、執行機/8793/schtask 不触、本番ファイルとプロップ未読、秘密非参照、MT5 非接続、外部通信なし。既存 npz + CSV + JSON のみ・新規 M5 scan ゼロ・計 **89.5 s**。書込は `AUREL_RESEARCH/{scripts 2, data 4, findings}` のみで、CHARTER/DIRECTIVE/**PROMOTED**/backlog/DATA_MAP と c94 の本体・結果は `git diff` で無変更を確認済みです（作業中に既存の 15 分毎 auto-sync cron が `refute_c94a_*` を commit しましたが、私の操作ではありません）。
 2026/12/09  9:47:02.46 done
+========== 2026/12/09 15:30:03.46 refute start ==========
