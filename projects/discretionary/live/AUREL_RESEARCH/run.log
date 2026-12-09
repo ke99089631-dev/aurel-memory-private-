@@ -2270,3 +2270,4 @@ Updated: `findings/2026-12-09.md`, `backlog.md` (6 new methodology candidates 27
 
 記録: `findings/2026-12-09.md`（1 エントリ追記）・`backlog.md`・`DATA_MAP.md`・`data/c94_persistence_axis_result.md`・`data/c94b_window_transfer_result.md`・キャッシュ `data/c94_cells_*.json`（後処理 0.0 s ＝ K 軸と窓間移動の問いは今後 scan 不要）。
 2026/12/09  6:44:48.91 done
+========== 2026/12/09 12:30:02.96 cycle start ==========
