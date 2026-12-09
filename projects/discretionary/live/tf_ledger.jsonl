@@ -558,3 +558,4 @@
 {"kind": "update", "target": "TF-0140", "logged_at": "2026-12-10 06:45:11", "mfe_R": 0.36, "mae_R": 0.97, "hold_bars": 2}
 {"kind": "update", "target": "TF-0139", "logged_at": "2026-12-10 06:50:16", "mfe_R": 0.59, "mae_R": 0.97, "hold_bars": 11}
 {"kind": "update", "target": "TF-0140", "logged_at": "2026-12-10 06:50:16", "mfe_R": 0.42, "mae_R": 0.97, "hold_bars": 3}
+{"kind": "update", "target": "TF-0139", "logged_at": "2026-12-10 06:55:22", "mfe_R": 0.59, "mae_R": 0.97, "hold_bars": 12}
