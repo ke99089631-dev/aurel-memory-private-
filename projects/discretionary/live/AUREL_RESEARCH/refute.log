@@ -2753,3 +2753,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 
 **優位の主張ゼロ・昇格候補なし・実運用方向への動きゼロ。** 読取りと分析のみ、発注/デモ発注なし、執行機（demo_exec/fert/farm）・serve_chart 8793・schtask に不触、MT5 非接続、本番ファイルとプロップ（g4_）は未読、秘密は非参照、外部通信なし。既存 npz 2 本の後処理のみ・**新規 M5 scan ゼロ**・計 292.8 s。書込は `AUREL_RESEARCH/{scripts 2, data 5, findings}` のみで、CHARTER/DIRECTIVE/**PROMOTED**/backlog/DATA_MAP は無変更を確認済み（作業中に既存 15 分毎 auto-sync cron が私のファイルを commit しましたが、私の操作ではありません）。
 2026/12/09 21:53:26.46 done
+========== 2026/12/10  3:30:02.17 refute start ==========
