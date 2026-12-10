@@ -2410,3 +2410,4 @@ Pre-registration hit **8/12** (down from 5/6 last cycle — because the misses a
 
 **Zero edge claims, no promotion candidate, `PROMOTED.md` untouched.** Read-only throughout: no orders, no executor/server/schtask contact, no MT5, production files and prop read-only, no secrets. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, 1 findings entry, backlog + DATA_MAP appends). Exploration:deepening is now 31:34 — exploration debt back to 3, so the next cycle should be an exploration one (the registered ★next, H100-F, is meta and doesn't repay it).
 2026/12/10 18:58:04.44 done
+========== 2026/12/11  0:30:03.02 cycle start ==========
