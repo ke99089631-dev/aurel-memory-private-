@@ -702,3 +702,15 @@
 {"id": "TF-0153", "kind": "tf", "tf": 15, "logged_at": "2026-12-11 08:35:13", "btime": 1796945400, "bjst": "2026-12-11 08:30", "dir": -1, "side": "SELL", "wall": 3681.58, "width": 163.78, "zone": "本物帯", "status": "break"}
 {"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 08:35:13", "mfe_R": 4.99, "mae_R": 0.42, "hold_bars": 13}
 {"kind": "update", "target": "TF-0149", "logged_at": "2026-12-11 08:35:13", "mfe_R": 1.32, "mae_R": 0.38, "hold_bars": 5}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 08:40:18", "mfe_R": 9.83, "mae_R": 0.56, "hold_bars": 42}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 08:40:18", "mfe_R": 9.7, "mae_R": 0.81, "hold_bars": 33}
+{"kind": "update", "target": "TF-0152", "logged_at": "2026-12-11 08:40:18", "status": "retest", "rtime": 1796945700, "rjst": "2026-12-11 08:35", "rlo": 3675.64, "rhi": 3680.44}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 08:45:23", "mfe_R": 9.83, "mae_R": 0.56, "hold_bars": 43}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 08:45:23", "mfe_R": 9.7, "mae_R": 0.81, "hold_bars": 34}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 08:50:28", "mfe_R": 11.05, "mae_R": 0.56, "hold_bars": 44}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 08:50:28", "mfe_R": 11.27, "mae_R": 0.81, "hold_bars": 35}
+{"kind": "update", "target": "TF-0152", "logged_at": "2026-12-11 08:50:28", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3672.3, "sl": 3680.64, "tp": 3517.8, "risk": 8.34, "entry_time": 1796946300, "entry_jst": "2026-12-11 08:45", "rr": 18.53}
+{"kind": "update", "target": "TF-0152", "logged_at": "2026-12-11 08:50:28", "mfe_R": 0.7, "mae_R": 0.33, "hold_bars": 1}
+{"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 08:50:28", "mfe_R": 5.66, "mae_R": 0.42, "hold_bars": 14}
+{"kind": "update", "target": "TF-0149", "logged_at": "2026-12-11 08:50:28", "mfe_R": 1.76, "mae_R": 0.38, "hold_bars": 6}
+{"kind": "update", "target": "TF-0153", "logged_at": "2026-12-11 08:50:28", "status": "retest", "rtime": 1796946300, "rjst": "2026-12-11 08:45", "rlo": 3666.47, "rhi": 3675.04}
