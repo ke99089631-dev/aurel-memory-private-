@@ -1,5 +1,5 @@
 {
- "n_fire": 41,
+ "n_fire": 43,
  "n_closed": 40,
  "money": {
   "total_usd": -212.54,
@@ -27,8 +27,8 @@
  },
  "counterfactual_flat_risk_usd": 55.35,
  "min_lot_floor": {
-  "fires_with_new_fields": 9,
-  "floored": 9,
+  "fires_with_new_fields": 11,
+  "floored": 11,
   "note": "新しい列は2026-11-28以降の発注にだけ入る。それ以前は幅×ロットから再現。"
  },
  "design_risk_frac": 0.004,

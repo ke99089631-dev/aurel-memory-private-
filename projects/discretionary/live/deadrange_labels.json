@@ -4,12 +4,12 @@
  "fake_th": 0.6,
  "streak_th": 3,
  "n_needed": 30,
- "generated": "2026-12-10 06:45",
+ "generated": "2026-12-11 06:45",
  "summary": {
   "all": {
-   "n": 515,
-   "avg_R": 0.132,
-   "sum_R": 68.19,
+   "n": 523,
+   "avg_R": 0.14,
+   "sum_R": 72.97,
    "win": 47.6,
    "max_dd_R": -15.94
   },
@@ -21,11 +21,11 @@
    "max_dd_R": -9.84
   },
   "not_dead": {
-   "n": 443,
-   "avg_R": 0.118,
-   "sum_R": 52.31,
-   "win": 47.4,
-   "max_dd_R": -12.41
+   "n": 451,
+   "avg_R": 0.127,
+   "sum_R": 57.09,
+   "win": 47.5,
+   "max_dd_R": -15.08
   }
  },
  "labels": {
@@ -4663,6 +4663,78 @@
    "dead": true,
    "R": 1.738,
    "entry_jst": "2026-12-10 05:25"
+  },
+  "S-0744": {
+   "version": "deadrange_v1",
+   "fake10": 0.9,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-10 11:45"
+  },
+  "S-0745": {
+   "version": "deadrange_v1",
+   "fake10": 0.9,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-10 12:40"
+  },
+  "S-0746": {
+   "version": "deadrange_v1",
+   "fake10": 0.9,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": 1.327,
+   "entry_jst": "2026-12-10 19:55"
+  },
+  "S-0747": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-10 20:30"
+  },
+  "S-0748": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-10 22:40"
+  },
+  "S-0749": {
+   "version": "deadrange_v1",
+   "fake10": 0.9,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": 2.631,
+   "entry_jst": "2026-12-10 23:55"
+  },
+  "S-0750": {
+   "version": "deadrange_v1",
+   "fake10": 0.9,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 0.486,
+   "entry_jst": "2026-12-11 00:15"
+  },
+  "S-0751": {
+   "version": "deadrange_v1",
+   "fake10": 0.9,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 4.333,
+   "entry_jst": "2026-12-11 00:50"
   }
  }
 }

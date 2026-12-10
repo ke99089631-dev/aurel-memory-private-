@@ -2440,3 +2440,23 @@ ATR14 = (ΣTR)/14 = A · φ      A=活動足あたり振幅 / φ=活動率(TR>0 
 次サイクル第一候補は **H101-E**：活動率に実構造を持つ指数（夜 0.45 → 現物 0.69）で「活動時間」と「ブレイク」を分離 ── 既存データで走り、金では不可能な分離が指数では可能です（2018+ 限定）。
 2026/12/11  0:53:12.53 done
 ========== 2026/12/11  6:30:04.26 cycle start ==========
+Cycle 102 complete. One findings entry appended, all numbers filled, 60.0 s total compute, all foreground.
+
+**Picked:** H101-E — the #1 backlog candidate, and the settlement condition cycle101 wrote for its own most-severe counter-argument. Pre-registered in `data/c102_prereg.md` before running.
+
+**What happened (in order):**
+
+1. **The plan's premise was false.** H101-E assumed indices have real activity structure (night 0.45 vs US cash 0.69). They don't: US500/US100 M5 activity in 2018+ is **0.90–0.99 at every weekday hour**, with the only exceptions being the CME settlement break (h21 = 0.08). Same pathology as gold. The cycle101 DATA_MAP line that motivated the experiment **hadn't filtered weekends** — measured weekday/weekend-inclusive ratio = **0.713–0.714 = 5/7 in all six cells**. Route (b) for settling cycle101 is closed.
+
+2. **Pre-registered identification gate FAILED** (top-4h concentration 84.8–97.9% ≥ 80%), so I did not issue a closure at the 70-min horizon. Separately, cycle101's "99.5% concentration" turned out to be the wrong statistic: gold's actual within-(year×hour) variance share is **0.40–0.45**, so the index advantage is only **3.3–4.0×**, not an order of magnitude.
+
+3. **The real result — I attacked my own strongest counter-argument in code and it won, then found it doesn't generalize.** The counter was: "β_φ≈0 is arithmetic — a 70-minute dilution can't move a 1-day container." Matching the horizons gives the Clark/Mandelbrot random-walk-in-activity-time point prediction (b_A = 1, b_φ = 0.5·b_A). Day range, 3 markets × 2 windows: **b_A = 0.97–1.09, ratio = 0.46–0.63.** Counter confirmed.
+
+4. **But the wall width doesn't follow.** Same bars, same regression, Y = log(risk/price): ratio **0.053 / 0.115 / 0.127 / 0.069**, 95% upper ≤ 0.155. Horizon sweep 6h/1d/3d: wall 0.182/0.069/0.112 vs range 0.439/0.449/0.465. Counter-argument v2 (wall lookback is longer) refuted. **The market's container diffuses in activity time; the detected wall doesn't count steps.**
+
+**Net for cycle101:** its conclusion survives and is stronger (the only serious artifact explanation is now dead); its *generality* ("subordination closed") was wrong and I downgraded it to "object-limited" in the backlog.
+
+Two corrections recorded as methodology candidates — 304: don't pre-register identification via a proxy when the direct measurement is in the same run; 305: in a decomposition regression the null sits at the *other* coefficient, not at 0 (the year-permutation placebo landed at b_A = 0.29–0.53, so β_φ≈0 is at maximum distance from the null, not "no effect").
+
+Pre-registration hit rate 3/5; both misses were my own assumptions about market structure. No edge claim, no R/win-rate numbers, no promotion candidate — `PROMOTED.md` unchanged. New most-severe counter-argument registered (wall *age* confound), needing a cache field AUREL main must build offline. Read-only throughout; writes only under `AUREL_RESEARCH/`.
+2026/12/11  6:48:12.19 done
