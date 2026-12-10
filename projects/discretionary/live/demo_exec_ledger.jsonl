@@ -139,3 +139,4 @@
 {"kind": "live", "sid": "T2-1796857500", "side": "BUY", "lot": 0.01, "mode": "touch2sb", "wall_kind": "outer_sb", "v1_keep": null, "sl": 3784.17, "tp": 3900.919, "entry_ref": 3818.36, "retcode": 10009, "deal": 55261981, "order": 61644572, "fill_price": 3819.47, "ok": true, "logged_at": "2026-12-10 08:10:03"}
 {"kind": "observe", "sid": "S-0744", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3787.609, "tp": 3742.615, "entry_ref": 3773.04, "logged_at": "2026-12-10 11:50:04"}
 {"kind": "observe", "sid": "S-0745", "side": "BUY", "wall_kind": "mid", "mode": "reaccel", "sl": 3766.906, "tp": 3844.105, "entry_ref": 3788.47, "logged_at": "2026-12-10 12:45:15"}
+{"kind": "observe", "sid": "S-0746", "side": "BUY", "wall_kind": "mid", "mode": "reaccel", "sl": 3770.305, "tp": 3786.418, "entry_ref": 3777.23, "logged_at": "2026-12-10 20:00:08"}
