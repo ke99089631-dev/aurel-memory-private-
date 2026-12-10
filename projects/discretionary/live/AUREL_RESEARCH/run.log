@@ -2386,3 +2386,27 @@ Cycle 99 complete — one full exploration cycle, run synchronously, 23.1 s of c
 Pre-registration hit 5/6 (missed P6: variance up-share is ~0.50 even for equities). Methodology 299 is the transferable lesson: **multiplicity correction does not protect against an under-specified control** — a Bonferroni-surviving positive was manufactured by linear-only control. No edge claimed, no promotion candidate, `PROMOTED.md` unchanged, exploration:deepening now 31:33 (debt 3 → 2). Writes confined to `AUREL_RESEARCH/`; executors, live server, production ledgers and prop untouched; no MT5, no network.
 2026/12/10 12:50:32.14 done
 ========== 2026/12/10 18:30:04.77 cycle start ==========
+Cycle complete — one real, fully-numeric findings entry appended.
+
+## cycle100 (深化): the band [0.2, 0.6] was never one constant
+
+I took the refute lane's ★#1 handoff: pin down c37's wall-width volatility elasticity η, because at 0.2–0.6 (a factor of 3) every "gate" verdict in this lane was auto-generating "undecidable". Four scripts, **131.5 s total, all synchronous, zero new scans** (existing path cache + a rolling ATR14 over the existing OHLC npz + read-only ledger).
+
+**My own main hypothesis died first.** H100-A said the fixed-USD floor (`MIN_SL_W=3.0`) left-censoring explained most of the drift. Three ways it failed: the floor isn't low-vol selective (stick 0.321 in vol decile 1 → 0.198 in decile 9), Tobit lifts the early slope only **+0.0295** (pre-registered ≥0.05), and **the pre-registered primary spec didn't exist** — no τ gives a floor-free common support in all windows.
+
+**But the floor became measurable by running it forwards.** Imposing the cache's 3.0 USD floor on the floorless live family: η **+0.5894 → +0.4334** ⇒ `dη/d(stick) = −0.528`. That attributes the floor **15.7%** of the drift, not a majority.
+
+**The dominant channel is curvature**: log risk is convex in log ATR (η2 **+0.1547**), median ATR moved 1.07 → 1.54 → 2.68 USD, and local η tracks it (+0.253 → +0.368 → +0.538) = 52.5%/73.1% of the drift. Within the *same absolute* vol band, η has not moved in 16 years (pooled diff +0.064, z +1.46; Cochran Q 7.06, n.s.).
+
+**Genuine out-of-sample**: the live shadow ledger (609 setups, 68 days, floorless, never used for this) gives η_ATR **+0.5894** [0.374, 0.801] vs **+0.6955** for the cache cut to the live ATR band — z **−0.96**, consistent. It only disagrees with the 16-year pool (z +2.03). The pool was the error.
+
+**Deliverable**: the number that belongs in the gate is **+0.5068 [0.302, 0.729]** (live, operating point), not 0.294 (16y pool) or 0.198 (2010-17). Putting 0.2 in the gate meant using a constant from a low-ATR, floor-saturated regime the engine has never traded. Consequently **c99's "elasticity 0.2 ⇒ closed" is withdrawn → "undecidable"**, which is exactly what the refute lane demanded on procedural grounds and is now justified numerically.
+
+**Strongest counter-argument (logged)**: the live replication cannot separate "no floor" from "high ATR" — both hold simultaneously in that sample, and live's MDE (0.310) is 4–9× the floor channel I attributed. So §1-4 confirms only that both families agree *at a shared operating point*. The band's *identity* narrowed; its *width* (0.427) did not.
+
+Also caught a reusable trap: `known <= entry_time` prevents lookahead but not staleness — it silently stamped all 556 live trades with the 2026-07-01 daily row and printed "usable 556/556". Found it only because the variance collapse crashed the bootstrap.
+
+Pre-registration hit **8/12** (down from 5/6 last cycle — because the misses are my own mechanism being rejected, which is the healthy kind).
+
+**Zero edge claims, no promotion candidate, `PROMOTED.md` untouched.** Read-only throughout: no orders, no executor/server/schtask contact, no MT5, production files and prop read-only, no secrets. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, 1 findings entry, backlog + DATA_MAP appends). Exploration:deepening is now 31:34 — exploration debt back to 3, so the next cycle should be an exploration one (the registered ★next, H100-F, is meta and doesn't repay it).
+2026/12/10 18:58:04.44 done
