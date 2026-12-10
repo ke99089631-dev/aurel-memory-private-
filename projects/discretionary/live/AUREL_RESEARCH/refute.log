@@ -2810,3 +2810,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 
 **優位の主張ゼロ・昇格候補なし・実運用方向への動きゼロ。** 読取りと分析のみ、発注/デモ発注なし、執行機（demo_exec/fert/farm）・8793・schtask 不触、MT5 非接続、本番は読取りのみ（`spread_log.jsonl` はスキーマ確認のみ・解析未使用）、プロップ未読、秘密非参照、外部通信なし。新規 M5 scan ゼロ。書込は `AUREL_RESEARCH/{scripts 4, data 8, findings 1}` のみで CHARTER/DIRECTIVE/**PROMOTED**/backlog/DATA_MAP は無変更を確認済み（git status の台帳・ログ変更は稼働中の執行機によるもので私の操作ではありません）。
 2026/12/10  9:49:20.63 done
+========== 2026/12/10 15:30:04.50 refute start ==========
