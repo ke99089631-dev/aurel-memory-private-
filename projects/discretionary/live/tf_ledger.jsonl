@@ -585,3 +585,13 @@
 {"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 04:35:21", "mfe_R": 1.46, "mae_R": 0.56, "hold_bars": 5}
 {"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 04:35:21", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3707.12, "sl": 3714.3, "tp": 3575.48, "risk": 7.18, "entry_time": 1796931000, "entry_jst": "2026-12-11 04:30", "rr": 18.33}
 {"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 04:35:21", "mfe_R": 0.36, "mae_R": 0.37, "hold_bars": 1}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 04:40:26", "mfe_R": 1.6, "mae_R": 0.56, "hold_bars": 6}
+{"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 04:40:26", "mfe_R": 0.44, "mae_R": 0.42, "hold_bars": 1}
+{"id": "TF-0146", "kind": "tf", "tf": 5, "logged_at": "2026-12-11 04:45:01", "btime": 1796931600, "bjst": "2026-12-11 04:40", "dir": -1, "side": "SELL", "wall": 3703.23, "width": 150.93, "zone": "ダマシ巣", "status": "break"}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 04:45:01", "mfe_R": 3.72, "mae_R": 0.56, "hold_bars": 7}
+{"id": "TF-0147", "kind": "tf", "tf": 15, "logged_at": "2026-12-11 04:45:01", "btime": 1796931000, "bjst": "2026-12-11 04:30", "dir": -1, "side": "SELL", "wall": 3703.23, "width": 150.93, "zone": "ダマシ巣", "status": "break"}
+{"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 04:45:01", "mfe_R": 1.61, "mae_R": 0.42, "hold_bars": 1}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 04:50:07", "mfe_R": 3.72, "mae_R": 0.56, "hold_bars": 8}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 04:50:07", "status": "retest", "rtime": 1796931900, "rjst": "2026-12-11 04:45", "rlo": 3698.67, "rhi": 3703.95}
+{"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 04:50:07", "mfe_R": 1.61, "mae_R": 0.42, "hold_bars": 2}
+{"kind": "update", "target": "TF-0147", "logged_at": "2026-12-11 04:50:07", "status": "retest", "rtime": 1796931900, "rjst": "2026-12-11 04:45", "rlo": 3698.67, "rhi": 3703.95}
