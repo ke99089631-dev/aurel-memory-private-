@@ -5312,3 +5312,7 @@ RuntimeError: yfinance BTC-USD 取得0件
 [探索観測] yfinance BTC-USD 取得中...
   M5 17098本 (2026-10-12 00:00:00+00:00..2026-12-10 08:45:00+00:00)
   新規記録 0本 / 台帳累計 142本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
+[探索観測] yfinance BTC-USD 取得中...
+  M5 17104本 (2026-10-12 00:00:00+00:00..2026-12-10 09:15:00+00:00)
+  新規記録 1本 / 台帳累計 143本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_d_btc_explore_ledger.jsonl
+    2026-12-10 09:15:00+00:00 SELL entry47606.87 risk1182.17 R-0.01 net-0.02
