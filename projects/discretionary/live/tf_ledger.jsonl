@@ -571,3 +571,5 @@
 {"id": "TF-0143", "kind": "tf", "tf": 15, "logged_at": "2026-12-11 02:30:11", "btime": 1796922900, "bjst": "2026-12-11 02:15", "dir": -1, "side": "SELL", "wall": 3717.88, "width": 136.28, "zone": "ダマシ巣", "status": "break"}
 {"kind": "update", "target": "TF-0142", "logged_at": "2026-12-11 02:35:17", "status": "retest", "rtime": 1796923800, "rjst": "2026-12-11 02:30", "rlo": 3715.56, "rhi": 3723.1}
 {"kind": "update", "target": "TF-0143", "logged_at": "2026-12-11 02:35:17", "status": "retest", "rtime": 1796923800, "rjst": "2026-12-11 02:30", "rlo": 3715.56, "rhi": 3723.1}
+{"kind": "update", "target": "TF-0142", "logged_at": "2026-12-11 02:50:11", "status": "no_resume"}
+{"kind": "update", "target": "TF-0143", "logged_at": "2026-12-11 02:50:11", "status": "no_resume"}
