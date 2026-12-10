@@ -2855,3 +2855,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 
 発注・デモ発注なし、本番ファイルは読取のみ（`setup_engine.py` を読んだのが今回の決め手）、書き込みは `AUREL_RESEARCH/` 配下のみ、`PROMOTED.md` 無変更です。
 2026/12/10 21:52:18.40 done
+========== 2026/12/11  3:30:02.39 refute start ==========
