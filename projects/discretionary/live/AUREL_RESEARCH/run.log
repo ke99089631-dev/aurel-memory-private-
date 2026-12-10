@@ -2385,3 +2385,4 @@ Cycle 99 complete — one full exploration cycle, run synchronously, 23.1 s of c
 
 Pre-registration hit 5/6 (missed P6: variance up-share is ~0.50 even for equities). Methodology 299 is the transferable lesson: **multiplicity correction does not protect against an under-specified control** — a Bonferroni-surviving positive was manufactured by linear-only control. No edge claimed, no promotion candidate, `PROMOTED.md` unchanged, exploration:deepening now 31:33 (debt 3 → 2). Writes confined to `AUREL_RESEARCH/`; executors, live server, production ledgers and prop untouched; no MT5, no network.
 2026/12/10 12:50:32.14 done
+========== 2026/12/10 18:30:04.77 cycle start ==========
