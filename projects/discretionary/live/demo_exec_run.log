@@ -294,3 +294,4 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [observe・発注せず記録のみ] S-0749 SELL outer(reaccel) SL3782.700 TP3747.408
 [observe・発注せず記録のみ] S-0750 SELL outer(reaccel) SL3772.408 TP3743.596
 [observe・発注せず記録のみ] S-0751 SELL outer(reaccel) SL3757.588 TP3699.843
+[observe・発注せず記録のみ] S-0752 SELL outer(reaccel) SL3724.206 TP3639.667
