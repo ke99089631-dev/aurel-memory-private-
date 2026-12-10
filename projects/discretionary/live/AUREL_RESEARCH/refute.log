@@ -2837,3 +2837,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 **安全**: 読取りと分析のみ・発注/デモ発注ゼロ・執行機と 8793 と schtask 不触・MT5 非接続・外部通信ゼロ・本番とプロップ未読・秘密非参照・新規 scan ゼロ。書込は `AUREL_RESEARCH/{scripts 3, data 8, findings 1}` のみで **PROMOTED.md は 11-04 のまま無変更**（CHARTER/DIRECTIVE/backlog/DATA_MAP も無変更）。git status の台帳・ログは稼働中の執行機によるもので私の操作ではありません。
 ※ 本来は憲法 §の異議台帳 `memory/projects/CONSTITUTION-METRICS.md` に異議を記す規則ですが、本レーンは「書込は AUREL_RESEARCH 配下のみ」の制約下なので、異議は findings エントリ内に残しました。
 2026/12/10 15:55:26.82 done
+========== 2026/12/10 21:30:04.24 refute start ==========
