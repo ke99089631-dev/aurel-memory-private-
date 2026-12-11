@@ -2461,3 +2461,33 @@ Two corrections recorded as methodology candidates — 304: don't pre-register i
 Pre-registration hit rate 3/5; both misses were my own assumptions about market structure. No edge claim, no R/win-rate numbers, no promotion candidate — `PROMOTED.md` unchanged. New most-severe counter-argument registered (wall *age* confound), needing a cache field AUREL main must build offline. Read-only throughout; writes only under `AUREL_RESEARCH/`.
 2026/12/11  6:48:12.19 done
 ========== 2026/12/11 12:30:03.00 cycle start ==========
+Cycle complete — one entry appended, all numbers real.
+
+## cycle103: 「R は単位ではない」— 過去には正しく、今は死んでいる
+
+**選んだ問い** — [REFUTE] cycle102 §3 が残した決着条件（「比は 0.002 以内で再現できたが `b_A` は 2.06 倍外れた」）。100 サイクル以上 `b_φ/b_A` の**比**を見てきたが、`b_A` は nuisance ではなく **`risk` = R の分母のボラ弾性**＝定規そのものの伸縮率。事前固定 6 本（P1–P6）＋ 恒等式 `e[span_R] ≡ e[span_px] − e[risk]` を先に宣言。
+
+**実測（3 スクリプト・299 秒・全部同期前景）**
+
+| | IS 2010-17 | OOS | 近年 | ライブ 2026/10-11（実足172本） |
+|---|---|---|---|---|
+| gap = e[span_px]−e[risk]（年×時刻FE） | **+0.456** | +0.293 | +0.153 | **−0.413** [−0.840,−0.005] |
+| floor-pinned share | 0.27–0.32 | — | 2025 **0.114** → 2026 **0.018** | 0.035 |
+
+`e[span_px]` FE は17年 **+0.55〜+0.89 で不変** ／ `e[risk]` FE だけが **+0.14〜+0.38 → 2025 +0.646 → 2026 +0.836 → ライブ +0.866（1.0 を含む）**。Pearson(floor share, gap) = **+0.804 (p=0.0001)**、価格三分位で gap +0.456/+0.415/+0.205。
+
+**判定** — H103 の一般形は**棄却**。cache era 限定では生存（gap +0.29〜+0.46、12セル全CI>0）。死因は市場ではなく `MIN_SL_W = 3.0 USD` が金の 1,200→4,700 で実質退役したこと。
+
+**自己破壊 2 本**（これが本サイクルの実質）
+- プール 16y の `e[span_px] = +0.994 [+0.954,+1.033]`（Clark/Mandelbrot の 1.0 ど真ん中）は **FE で +0.165 に崩落＝構成効果だった**。log V のセル内分散シェアは 0.33–0.57 なので、c101/c102 のプール係数も 43–67% が構成効果の疑い → H103-A を次サイクル第一候補に。
+- ポストホックの「entry 隣接窓は汚染」説は FE で順序が逆転 → 撤回。
+- P6 プラセボは**私の設計ミスで落ちた**（群内置換は群平均を保存：偽 +0.453 > 真 +0.212）。正しい版は +0.0001。cycle101 が自分で登記した罠に同じ形で落ちたので規則化（候補308）。
+
+**最重大反証（登記）** — 「床の退役」と呼ぶ資格はまだ無い。事前固定の分離カット Z3 は MISS（+0.288）、床 pin 行を全除去しても gap +0.335 残り、私は「床の近傍効果」という事後補助仮説を足している。2025-26 レジーム説と分離不能。決着は既存 needs cache `c97-X` に要件 (e)（価格比例 0.25% 版）を追加して AUREL main がオフラインで構築。
+
+**運用への払い出しはゼロ** — R をボラで割り戻しても年次平均 R の sd は −0.6%（事前固定は −20% 要求）。定規の伸縮と「優位のレジーム依存」は別物。**R の主張ゼロ・昇格候補なし・PROMOTED.md 無変更。**
+
+事前固定の的中 **1/6**（外れ6本中3本は市場の思い込みではなく自分の spec／カット／プラセボ設計の欠陥）。`c103` 単体が 281.9 秒で3分目安を 1.7 分超過、原因は Tobit ブートストラップで結果も信用できず — 次サイクルは点推定のみ、と backlog に自己記録。
+
+書込は `AUREL_RESEARCH/{scripts 3, data 7, findings, backlog, DATA_MAP}` のみ（DATA_MAP に新 §R「定規の地図」）。本番は `setup_ledger.jsonl` の読み取りのみ、新規 scan ゼロ、発注ゼロ、執行機・8793 に不触。
+2026/12/11 12:58:07.74 done
