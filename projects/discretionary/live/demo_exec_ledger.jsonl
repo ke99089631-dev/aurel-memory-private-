@@ -152,3 +152,4 @@
 {"kind": "observe", "sid": "T2-1796955300", "side": "SELL", "wall_kind": "outer_sb", "mode": "touch2sb", "lane_open": 2, "sl": 3712.97, "tp": 3504.288, "entry_ref": 3657.31, "why": "touch2sb の同時2本の枠が埋まり", "logged_at": "2026-12-11 11:20:08"}
 {"kind": "observe", "sid": "S-0753", "side": "BUY", "wall_kind": "outer", "mode": "reaccel", "sl": 3708.163, "tp": 3810.964, "entry_ref": 3729.86, "logged_at": "2026-12-11 20:35:22"}
 {"kind": "observe", "sid": "S-0755", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3722.355, "tp": 3711.992, "entry_ref": 3714.4, "logged_at": "2026-12-11 23:15:11"}
+{"kind": "observe", "sid": "S-0757", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3716.221, "tp": 3681.234, "entry_ref": 3692.78, "logged_at": "2026-12-12 00:00:17"}
