@@ -23,6 +23,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import numpy as np
 import pandas as pd
+# ★2026-12-11 会長GO: 足の鮮度の門（古い足では何も記録せず、欠測として data_gap_log.jsonl に残す）
+try:
+    import data_fresh
+    _FRESH = data_fresh.guard("tf_compare")
+except Exception:
+    _FRESH = None
 
 API = "http://100.73.107.61:8793/api/data?n=2000"
 LEDGER = os.path.join(HERE, "tf_ledger.jsonl")
@@ -56,6 +62,8 @@ def _zone(epoch):
 def _fetch_5m():
     with urllib.request.urlopen(API, timeout=25) as r:
         d = json.loads(r.read().decode("utf-8"))
+    if _FRESH is not None and not _FRESH.check(d):
+        return None                        # 古い足＝このサイクルは何も記録しない
     bars = d.get("bars", [])
     if len(bars) < 320:
         return None

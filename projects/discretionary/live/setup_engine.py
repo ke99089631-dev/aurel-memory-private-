@@ -25,6 +25,12 @@ import pandas as pd
 import wallbox
 from wallbox import pool_width, SL_PAD_FR
 import touch2sb_engine        # ★本命レシピ(素の高安箱・保ち2回・会長フィルタ)=デモ発火用の独立エンジン
+# ★2026-12-11 会長GO: 足の鮮度の門。source=hist(古いキャッシュ)や遅れた足では何も記録せず、欠測として残す。
+try:
+    import data_fresh
+    _FRESH = data_fresh.guard("reaccel_5m")
+except Exception:
+    _FRESH = None
 
 API = "http://100.73.107.61:8793/api/data?n=2000"   # サーバは Tailscale IP のみ bind
 TICK_API = "http://100.73.107.61:8793/api/tick"
@@ -101,6 +107,8 @@ def _fetch_bars(n_bars=None):
     url = API if not n_bars else API.split("?")[0] + "?n=%d" % int(n_bars)
     with urllib.request.urlopen(url, timeout=25) as r:
         d = json.loads(r.read().decode("utf-8"))
+    if _FRESH is not None and not _FRESH.check(d):
+        return None                       # 古い足＝このサイクルは何も記録しない（欠測は data_gap_log.jsonl）
     bars = d.get("bars", [])
     if len(bars) < 2:
         return None

@@ -42,3 +42,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem Gate watchdog - prints the R-01 trend-gate and R-08 bad-bet milestones every day and emits the verdict the moment a gate is reached (2026-12-06 chairman GO on the reworded R-01 exit). Read-only, firing unchanged.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" gate_status.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Data freshness gaps - minutes when the engines refused to act on stale bars (2026-12-11 chairman GO). Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" data_gap_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1

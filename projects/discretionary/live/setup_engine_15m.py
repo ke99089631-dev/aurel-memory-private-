@@ -35,12 +35,21 @@ wallbox.BAND_WIN = 16
 
 INTERVAL = 30
 
+# ★2026-12-11 会長GO: 足の鮮度の門（5分の門とは別勘定にして、15分車線の欠測率を独立に数える）
+try:
+    import data_fresh
+    _FRESH15 = data_fresh.guard("reaccel_15m")
+except Exception:
+    _FRESH15 = None
+
 
 def _fetch_bars_15m(n_bars=None):
     """/api/data の5分足を15分に束ねて返す（se._fetch_bars と同じ形: dtインデックス・OHLC）。形成中の15分足は落とす。"""
     url = se.API if not n_bars else se.API.split("?")[0] + "?n=%d" % int(n_bars)
     with urllib.request.urlopen(url, timeout=25) as r:
         d = json.loads(r.read().decode("utf-8"))
+    if _FRESH15 is not None and not _FRESH15.check(d):
+        return None                       # ★2026-12-11 会長GO: 古い足では何も記録しない（欠測は data_gap_log.jsonl）
     bars = d.get("bars", [])
     if len(bars) < 40:
         return None
