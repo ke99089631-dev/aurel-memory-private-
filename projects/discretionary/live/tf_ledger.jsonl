@@ -913,3 +913,15 @@
 {"id": "TF-0160", "kind": "tf", "tf": 15, "logged_at": "2026-12-11 13:05:22", "btime": 1796961600, "bjst": "2026-12-11 13:00", "dir": -1, "side": "SELL", "wall": 3642.49, "width": 188.97, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 13:05:22", "mfe_R": 9.07, "mae_R": 0.42, "hold_bars": 31}
 {"kind": "update", "target": "TF-0149", "logged_at": "2026-12-11 13:05:22", "mfe_R": 4.0, "mae_R": 0.38, "hold_bars": 23}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 13:10:28", "mfe_R": 17.34, "mae_R": 0.56, "hold_bars": 96}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 13:10:28", "mfe_R": 19.4, "mae_R": 0.81, "hold_bars": 87}
+{"kind": "update", "target": "TF-0159", "logged_at": "2026-12-11 13:10:28", "status": "retest", "rtime": 1796961900, "rjst": "2026-12-11 13:05", "rlo": 3641.51, "rhi": 3644.22}
+{"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 13:10:28", "mfe_R": 9.14, "mae_R": 0.42, "hold_bars": 31}
+{"kind": "update", "target": "TF-0149", "logged_at": "2026-12-11 13:10:28", "mfe_R": 4.04, "mae_R": 0.38, "hold_bars": 23}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 13:15:04", "mfe_R": 17.34, "mae_R": 0.56, "hold_bars": 97}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 13:15:04", "mfe_R": 19.4, "mae_R": 0.81, "hold_bars": 88}
+{"kind": "update", "target": "TF-0144", "logged_at": "2026-12-11 13:20:10", "mfe_R": 17.34, "mae_R": 0.56, "hold_bars": 98}
+{"kind": "update", "target": "TF-0146", "logged_at": "2026-12-11 13:20:10", "mfe_R": 19.4, "mae_R": 0.81, "hold_bars": 89}
+{"kind": "update", "target": "TF-0145", "logged_at": "2026-12-11 13:20:10", "mfe_R": 9.14, "mae_R": 0.42, "hold_bars": 32}
+{"kind": "update", "target": "TF-0149", "logged_at": "2026-12-11 13:20:10", "mfe_R": 4.04, "mae_R": 0.38, "hold_bars": 24}
+{"kind": "update", "target": "TF-0160", "logged_at": "2026-12-11 13:20:10", "status": "retest", "rtime": 1796962500, "rjst": "2026-12-11 13:15", "rlo": 3646.23, "rhi": 3649.4}
