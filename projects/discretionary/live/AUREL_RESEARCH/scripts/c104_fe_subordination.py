@@ -74,8 +74,8 @@ def build(sym, Lw=L, gap=GAP):
         hi = lo = c
         step = np.abs(np.r_[0.0, np.diff(c)])
     act = (step > 0).astype(float)
-    dow_bar = ((ts // 86400 + 4) % 7).astype(np.int64)        # 0=Mon .. 5=Sat 6=Sun
-    wknd = ((dow_bar >= 5)).astype(float)
+    dow_bar = ((ts // 86400 + 4) % 7).astype(np.int64)        # 0=Sun,1=Mon .. 5=Fri,6=Sat
+    wknd = ((dow_bar == 0) | (dow_bar == 6)).astype(float)   # 0=Sun .. 6=Sat (epoch day0=Thu)
     S = roll_sum(step, Lw); N = roll_sum(act, Lw); WK = roll_sum(wknd, Lw)
     pos = np.arange(Ww + 2, len(c), STEP)
     t = ts[pos]
@@ -137,7 +137,7 @@ for sym in SYMS:
         P(f"| {sym} | {w} | {r['n']:,} | {r['days']:,} | {r['med_phi']:.3f} | {d['LPH'][m].std():.4f} | "
           f"**{vs:.3f}** | {r['wknd_share']:.3f} | {r['med_phi_w']:.3f} | {r['med_phi_c']:.3f} |")
 P("")
-P("| market | flat-bar share by weekday (Mon..Sun) |")
+P("| market | flat-bar share by weekday (Sun,Mon,Tue,Wed,Thu,Fri,Sat) |")
 P("|---|---|")
 for sym in SYMS:
     d = DAT[sym]
