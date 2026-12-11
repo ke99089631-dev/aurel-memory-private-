@@ -260,8 +260,8 @@ P("## 3. Baseline (vol-free) and placebo P6")
 P("")
 Xp = np.log(price[good])[:, None]
 sp = SPANS[12][good]; ok = np.isfinite(sp) & (sp > 0)
-b_risk = fit(np.log(risk[good]), Xp, day[good], B=120)
-b_sR = fit(np.log(sp[ok] / risk[good][ok]), Xp[ok], day[good][ok], B=120)
+b_risk = fit(np.log(risk[good]), Xp, day[good], B=120, k=0)
+b_sR = fit(np.log(sp[ok] / risk[good][ok]), Xp[ok], day[good][ok], B=120, k=0)
 P(f"- BASELINE X = log(price) only: e_price[risk] = {b_risk['e']:+.3f} [{b_risk['lo']:+.3f},{b_risk['hi']:+.3f}], "
   f"e_price[span_R] = {b_sR['e']:+.3f} [{b_sR['lo']:+.3f},{b_sR['hi']:+.3f}]  "
   "(a pure level story predicts e_price[risk] ~ 1 and e_price[span_R] ~ 0)")
@@ -279,26 +279,62 @@ P(f"- PLACEBO (log V permuted within year x jh): e[risk] = {pl_risk['e']:+.3f} "
   f"[{pl_sR['lo']:+.3f},{pl_sR['hi']:+.3f}]")
 P("")
 
+# ------------------------------------------------- 3b. POST-HOC (P1 missed on the primary spec)
+P("### 3b. POST-HOC diagnostic (declared post-hoc: P1 missed on the pre-registered primary spec)")
+P("")
+P("P1 wanted e[span_px] ~ 1 and got +0.34 with the 15 bars ENDING AT entry, but +0.65 with the same")
+P("15 bars ending at entry-15 and +0.99 with 274 bars. If the retest entry condition selects on the")
+P("bars immediately before entry, the adjacent window is a contaminated vol reading and the")
+P("contamination must DECAY with the gap. Sweep the gap, 15-bar window, 16y, nothing else changed.")
+P("")
+P("| gap (bars before entry) | sd(log V) | e[risk] | e[span_px K=12] | e[span_R K=12] | corr(logV, log span_px) |")
+P("|---|---|---|---|---|---|")
+gapsweep = {}
+sp12 = SPANS[12]
+for g in (0, 3, 6, 15, 30, 60, 120):
+    Vg = vol(15, g); mg = np.isfinite(Vg) & (Vg > 0) & np.isfinite(sp12) & (sp12 > 0)
+    Xg = np.column_stack([np.log(Vg[mg]), np.log(price[mg])])
+    fr = fit(np.log(risk[mg]), Xg, day[mg], B=100)
+    fp = fit(np.log(sp12[mg]), Xg, day[mg], B=100)
+    fs = fit(np.log(sp12[mg] / risk[mg]), Xg, day[mg], B=100)
+    cc2 = float(np.corrcoef(np.log(Vg[mg]), np.log(sp12[mg]))[0, 1])
+    gapsweep[g] = dict(sd=float(np.log(Vg[mg]).std()), risk=fr, span_px=fp, span_R=fs, corr=cc2)
+    P(f"| {g} | {np.log(Vg[mg]).std():.4f} | {fr['e']:+.3f} | **{fp['e']:+.3f}** [{fp['lo']:+.3f},{fp['hi']:+.3f}] | "
+      f"{fs['e']:+.3f} | {cc2:+.3f} |")
+P("")
+P("- Tobit convergence flags (section 1): " + ", ".join(
+    f"{s.split(' ')[0]}/{w.split(' ')[0]}={res1[(s,w)]['risk_tobit'].get('conv')}" for (s, w) in res1))
+P("")
+
 # ----------------------------------------------------------------- 4. operational P5
 P("## 4. P5 (operational) - is the ruler what makes the edge look regime dependent?")
 P("")
-e_hat = res1[key]["span_R_K12"]["e"] if key in res1 else 0.7
-medV = float(np.median(V[good]))
-P(f"using e_hat = e[span_R] (16y, primary spec) = {e_hat:+.3f}; deflator = (V/median V)^e_hat, median V = {medV:.3f}")
-P("")
-P("| year | n | mean R | mean R' (vol-deflated) | median V |")
-P("|---|---|---|---|---|")
-yrs = sorted(set(yr[good].tolist())); mR, mRd, rows4 = [], [], {}
-for y in yrs:
-    m = good & (yr == y)
-    if m.sum() < 80: continue
-    a = float(Rr[m].mean()); d_ = float((Rr[m] / (V[m] / medV) ** e_hat).mean())
-    mR.append(a); mRd.append(d_); rows4[int(y)] = dict(n=int(m.sum()), meanR=a, meanRd=d_, medV=float(np.median(V[m])))
-    P(f"| {y} | {int(m.sum()):,} | {a:+.4f} | {d_:+.4f} | {np.median(V[m]):.3f} |")
-sd0, sd1 = float(np.std(mR, ddof=1)), float(np.std(mRd, ddof=1))
-P("")
-P(f"- **between-year sd of mean R: {sd0:.4f} -> {sd1:.4f} after vol-deflation "
-  f"({(sd1/sd0-1)*100:+.1f}%)**. P5 needed <= -20%.")
+rows4 = {}; sdtab = {}
+for spn in (pk_primary := "V15 @entry (primary, overlaps wall)"), "V274 @entry-15 (c102 spec)":
+    Vd = SPECS[spn]; gd = np.isfinite(Vd) & (Vd > 0)
+    e_hat = res1[(spn, "16y pooled")]["span_R_K12"]["e"]
+    medV = float(np.median(Vd[gd]))
+    P(f"### deflator from spec `{spn}`: e_hat = {e_hat:+.3f}, median V = {medV:.3f}")
+    P("")
+    P("| year | n | mean R | mean R' (vol-deflated) | median V |")
+    P("|---|---|---|---|---|")
+    mR, mRd = [], []
+    for y in sorted(set(yr[gd].tolist())):
+        m = gd & (yr == y)
+        if m.sum() < 80: continue
+        a = float(Rr[m].mean()); d_ = float((Rr[m] / (Vd[m] / medV) ** e_hat).mean())
+        mR.append(a); mRd.append(d_)
+        rows4.setdefault(spn, {})[int(y)] = dict(n=int(m.sum()), meanR=a, meanRd=d_, medV=float(np.median(Vd[m])))
+        P(f"| {y} | {int(m.sum()):,} | {a:+.4f} | {d_:+.4f} | {np.median(Vd[m]):.3f} |")
+    s0, s1 = float(np.std(mR, ddof=1)), float(np.std(mRd, ddof=1))
+    sdtab[spn] = dict(e_hat=e_hat, sd0=s0, sd1=s1, ratio=s1 / s0)
+    P("")
+    P(f"- **between-year sd of mean R: {s0:.4f} -> {s1:.4f} after vol-deflation "
+      f"({(s1/s0-1)*100:+.1f}%)**. P5 needed <= -20%.")
+    P("")
+sd0 = sdtab[pk_primary]["sd0"]; sd1 = sdtab[pk_primary]["sd1"]
+V = SPECS[pk_primary]; good = np.isfinite(V) & (V > 0)
+e_hat = sdtab[pk_primary]["e_hat"]; medV = sdtab[pk_primary]["sd0"]
 # also: does mean R itself load on vol? (recent window only, CHARTER D2)
 P("")
 P("| window | vol quintile | n | mean R | mean span_R(K=12) |")
@@ -437,6 +473,16 @@ for nm, v in (("P1 e[span_px] in [0.8,1.2] all windows", g1), ("P2 e[risk] < 0.6
 P("")
 P(f"**pre-registration hit rate = {sum(grade.values())}/6**")
 P("")
+P("Secondary grading on the V274 spec (NOT the pre-registered primary - reported for honesty, not")
+P("claimed as a hit):")
+sk = "V274 @entry-15 (c102 spec)"
+s1_ = all(0.80 <= res1[(sk, w)]["span_px_K12"]["e"] <= 1.20 for w in WINS if (sk, w) in res1)
+s2_ = all(res1[(sk, w)]["risk_ols"]["e"] < 0.60 for w in WINS if (sk, w) in res1)
+s3_ = all(res1[(sk, w)]["span_R_K12"]["e"] >= 0.30 and res1[(sk, w)]["span_R_K12"]["lo"] > 0
+          for w in WINS if (sk, w) in res1)
+for nm, v in (("P1 on V274", s1_), ("P2 on V274", s2_), ("P3 on V274", s3_)):
+    grade[nm] = bool(v); P(f"- {'HIT ' if v else 'MISS'}  {nm}")
+P("")
 P(f"runtime {time.time()-T0:.1f}s")
 
 J = dict(meta=dict(n=n, B=B, floor=FLOOR, runtime_s=round(time.time() - T0, 1),
@@ -444,8 +490,8 @@ J = dict(meta=dict(n=n, B=B, floor=FLOOR, runtime_s=round(time.time() - T0, 1),
          split={f"{s} || {w}": v for (s, w), v in res1.items()},
          censoring=res2, baseline=dict(risk=b_risk, span_R=b_sR),
          placebo=dict(risk=pl_risk, span_R=pl_sR),
-         operational=dict(e_hat=e_hat, medV=medV, years=rows4, sd_meanR=sd0, sd_meanRd=sd1,
-                          ratio=sd1 / sd0, volq=q5),
+         operational=dict(bySpec=sdtab, years=rows4, volq=q5),
+         gapsweep=gapsweep,
          live=dict(n=len(LV), truebar=live_val, tol_risk=lf_risk, tol_span_px=lf_spanpx,
                    tol_span_R=lf_spanR, cache_truncated_control=cf),
          grading=grade)
