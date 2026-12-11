@@ -2460,3 +2460,4 @@ Two corrections recorded as methodology candidates — 304: don't pre-register i
 
 Pre-registration hit rate 3/5; both misses were my own assumptions about market structure. No edge claim, no R/win-rate numbers, no promotion candidate — `PROMOTED.md` unchanged. New most-severe counter-argument registered (wall *age* confound), needing a cache field AUREL main must build offline. Read-only throughout; writes only under `AUREL_RESEARCH/`.
 2026/12/11  6:48:12.19 done
+========== 2026/12/11 12:30:03.00 cycle start ==========
