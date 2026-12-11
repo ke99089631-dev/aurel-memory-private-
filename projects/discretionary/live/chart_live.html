@@ -459,7 +459,7 @@ function updatePaper(){
       if((q.m15.rea_open||0)||(q.m5.rea_open||0)) h+='　<span style="color:#8b949e">再加速 建玉中: 5分'+(q.m5.rea_open||0)+'・15分'+(q.m15.rea_open||0)+'</span><br>';
     }
     const last=setups.filter(x=>x.status==='closed'||x.status==='open').slice(-5).reverse();
-    if(last.length){ h+='<span style="color:#8b949e">直近:</span><br>';
+    if(last.length){ h+='<span style="color:#8b949e">直近:（参考・採点外）</span><br>';
       for(const t of last){ const c=t.exit_reason==='TP'?'#56d364':(t.exit_reason==='SL'?'#f85149':'#8b949e');
         const res=t.status==='open'?('建玉中 '+(t.live_r!=null?fmtR(t.live_r):'')):(t.outcome||'')+' '+(t.R!=null?fmtR(t.R):'');
         h+='　'+t.id+' '+(t.side==='BUY'?'買':'売')+(t.wall_kind==='mid'?'(青)':'(黄)')
