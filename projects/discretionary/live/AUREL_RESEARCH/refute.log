@@ -2877,3 +2877,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 
 読取りと分析のみ・発注/デモ発注ゼロ・執行機と 8793 と schtask 不触・MT5 非接続・本番とプロップ未読。書込は `AUREL_RESEARCH/{scripts 4, data 6, findings 1}` のみ、**`PROMOTED.md` は 11-04 のまま無変更**（git diff で確認済み）。
 2026/12/11  3:55:56.72 done
+========== 2026/12/11  9:30:04.69 refute start ==========
