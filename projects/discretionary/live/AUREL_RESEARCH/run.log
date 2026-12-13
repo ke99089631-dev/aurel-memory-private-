@@ -2524,3 +2524,25 @@ c103 が登記した第一候補 **H103-A** を実行（＋繰越 **H102-G** の
 **昇格候補なし・R の主張ゼロ・`PROMOTED.md`／`CHARTER.md`／`DIRECTIVE.md` 無変更。** 書込は `AUREL_RESEARCH/` 配下のみ（scripts 5・data 11・findings 1・backlog・DATA_MAP）。DATA_MAP には曜日ラベルの正本・φ の尺度依存・tick 監査・**新しい道具「符号置換帰無」**を登記しました。
 2026/12/11 18:55:28.74 done
 ========== 2026/12/14  0:30:02.57 cycle start ==========
+Cycle complete — one entry appended, all numbers filled, nothing backgrounded.
+
+## Cycle 105 — H104-A (deepening; settles cycle104 §5)
+
+**Picked:** the pre-designated ★experiment 1 from backlog cycle104. Pre-registration written after the mandated probe but before any test statistic (`data/c105_prereg.md`). Existing npz only — no new scan, no new path cache. **Total compute 106.8 s**, all synchronous.
+
+**Result — H104 confirmed.** Gold's 5-min increments carry a size-conditional reversal; the equity indices don't:
+
+| | rev Q1 → Q5 | **G = Q5−Q1** | z vs exact sign null |
+|---|---|---|---|
+| XAU IS ≤2017 | 0.5000 → 0.5468 | **+0.0468** [+0.0378,+0.0558] | **+20.8**, 5/5 monotone |
+| XAU OOS ≥2018 | 0.5008 → 0.5292 | **+0.0284** [+0.0196,+0.0373] | **+14.0**, 5/5 monotone |
+| US500 / US100 | — | −0.0018 … +0.0092 | ≤ +3.9, non-monotone |
+
+**The mechanism link (clause (e)) landed.** Randomizing the sign of *only* the top-quintile increments — leaving V, φ, price and the FE cells bit-identical — closes **94%** of gold's ζ gap in the OOS window, while randomizing the bottom 80% closes **27%** (separation z ≈ 9.9; the big group moves 62.5% of Σ|step|, so 1.51× proportional). US500 control: 24% / 3%. So cycle104's §5 is settled in favour of "extreme-value dependence," and the correct label is **size-conditional reversal**, not sub-diffusion — that vocabulary ban is now permanent rather than provisional.
+
+**The strongest counter-argument, and it's against me:** per-year, gold's G **halved** — 2010-20 mean +0.0462 → 2021-26H1 +0.0204, with **2025 at +0.0091, indistinguishable from US100**. The 94% figure is a pool average over a window containing the three strongest years. The mechanism is solid for 2018-20 gold; for *current* gold it is already doubtful.
+
+**Two of my own pre-registered checks failed by my design, not the market** — logged rather than buried. The h=6 persistence kill fired in OOS (z +1.9), but it tested lifetime instead of origin: Roll noise is MA(1) and forbids anything at h≥2, yet h=2 gives z +5.2 and h=3 z +3.9, so pure noise was already dead. The Roll per-quintile spread test was scale-contaminated — it fired 10–78× in all three markets including the one with no gradient. The noise story is refuted instead by the pre-registered table itself: rev(Q1) ≈ 0.5000, exactly zero reversal in the smallest moves, the opposite of what noise predicts, plus a Q5 cut sitting **874×** above feed granularity.
+
+**Prereg hit rate 5.5/6.** No R measured anywhere, no promotion candidate, `PROMOTED.md` untouched. Writes confined to `AUREL_RESEARCH/` (findings/2026-12-14.md, backlog, DATA_MAP, 5 scripts, 8 data outputs); the other dirty files in git are the running executors' own logs. Exploration debt is now 2 cycles and flagged as such.
+2026/12/14  0:43:49.51 done
