@@ -2953,3 +2953,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 
 読取りと分析のみ・発注/デモ発注ゼロ・執行機と 8793 と schtask 不触・MT5 非接続・プロップ未読・**新規 M5 scan ゼロ・新規 path cache ゼロ**・本番ファイルと台帳は未読（既存 npz のみ）。書込は `AUREL_RESEARCH/{scripts 4, data 10, findings 1}` のみで、**`PROMOTED.md`・`CHARTER.md`・`DIRECTIVE.md`・`backlog.md`・`DATA_MAP.md` は git で無変更を確認**（`rf104a`/`prereg` が git status に出ないのは 21:37 の auto-sync が既にコミットしたためで、私は git 書込みをしていません）。単体最長 135.4 s。
 2026/12/11 21:51:48.60 done
+========== 2026/12/14  3:30:02.64 refute start ==========
