@@ -1,0 +1,2 @@
+{"kind": "gap_start", "reason": "lag_176400s", "source": "live", "last_bar_jst": "2026-12-12 06:55", "lag_sec": 176400, "market_open": true, "engine": "reaccel_5m", "ts": 1797202800, "ts_jst": "2026-12-14 08:00"}
+{"kind": "gap_end", "reason": "lag_176400s", "dur_sec": 16, "dur_min": 0.3, "source": "live", "last_bar_jst": "2026-12-14 08:00", "engine": "reaccel_5m", "ts": 1797202816, "ts_jst": "2026-12-14 08:00"}
