@@ -2546,3 +2546,4 @@ Cycle complete — one entry appended, all numbers filled, nothing backgrounded.
 
 **Prereg hit rate 5.5/6.** No R measured anywhere, no promotion candidate, `PROMOTED.md` untouched. Writes confined to `AUREL_RESEARCH/` (findings/2026-12-14.md, backlog, DATA_MAP, 5 scripts, 8 data outputs); the other dirty files in git are the running executors' own logs. Exploration debt is now 2 cycles and flagged as such.
 2026/12/14  0:43:49.51 done
+========== 2026/12/14  6:30:06.84 cycle start ==========
