@@ -1,0 +1,82 @@
+{
+ "reference": {
+  "wallclock_pinned": 1.0,
+  "brownian_sqrt3": 1.7320508075688772
+ },
+ "n5": 226,
+ "n15": 123,
+ "config_note": "setup_engine_15m.py pins WALL_WIN/BAND_WIN in wall-clock and leaves price-unit constants unchanged -> k[pool], k[band], k[|wall-sl|] are identities",
+ "pool (detector pool width)": {
+  "n5": 226,
+  "n15": 123,
+  "med5": 14.909500000000001,
+  "med15": 15.335,
+  "k": 1.0285388510681108,
+  "ci": [
+   0.8660021348548886,
+   1.3054915116834018
+  ],
+  "excludes_1": false,
+  "excludes_brownian": true
+ },
+ "band up-dn (box full width)": {
+  "n5": 226,
+  "n15": 123,
+  "med5": 32.075000000000045,
+  "med15": 28.458000000000084,
+  "k": 0.8872330475448181,
+  "ci": [
+   0.7885742122140244,
+   1.1380674892721738
+  ],
+  "excludes_1": false,
+  "excludes_brownian": true
+ },
+ "|wall-sl| (stop buffer)": {
+  "n5": 226,
+  "n15": 123,
+  "med5": 4.920500000000175,
+  "med15": 5.061000000000149,
+  "k": 1.028554008738943,
+  "ci": [
+   0.8560660350760324,
+   1.2955490848585325
+  ],
+  "excludes_1": false,
+  "excludes_brownian": true
+ },
+ "|entry-wall| (retest fill dist)": {
+  "n5": 225,
+  "n15": 123,
+  "med5": 1.3250000000002728,
+  "med15": 1.9149999999999636,
+  "k": 1.4452830188675994,
+  "ci": [
+   1.0742647296207177,
+   2.125121753246864
+  ],
+  "excludes_1": true,
+  "excludes_brownian": false
+ },
+ "risk |entry-sl|": {
+  "n5": 226,
+  "n15": 123,
+  "med5": 5.875500000000102,
+  "med15": 7.80600000000004,
+  "k": 1.328567781465391,
+  "ci": [
+   1.0719246946592396,
+   1.6506786534466251
+  ],
+  "excludes_1": true,
+  "excludes_brownian": true
+ },
+ "consequences": {
+  "trades_per_day_M5": 7.793103448275862,
+  "trades_per_day_M15": 4.1,
+  "cost_R_M5": 0.027231724959577437,
+  "cost_R_M15": 0.02049705354855229,
+  "cost_R_per_day_M5": 0.21221964968498278,
+  "cost_R_per_day_M15": 0.0840379195490644
+ }
+}
