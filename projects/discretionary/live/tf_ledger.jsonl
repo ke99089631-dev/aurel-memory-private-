@@ -1099,3 +1099,5 @@
 {"kind": "update", "target": "TF-0175", "logged_at": "2026-12-15 01:20:22", "status": "no_resume"}
 {"id": "TF-0176", "kind": "tf", "tf": 5, "logged_at": "2026-12-15 02:20:10", "btime": 1797268500, "bjst": "2026-12-15 02:15", "dir": -1, "side": "SELL", "wall": 3659.14, "width": 88.49, "zone": "ダマシ巣", "status": "break"}
 {"id": "TF-0177", "kind": "tf", "tf": 15, "logged_at": "2026-12-15 02:20:10", "btime": 1797268500, "bjst": "2026-12-15 02:15", "dir": -1, "side": "SELL", "wall": 3659.14, "width": 88.49, "zone": "ダマシ巣", "status": "break"}
+{"kind": "update", "target": "TF-0176", "logged_at": "2026-12-15 02:25:15", "status": "retest", "rtime": 1797268800, "rjst": "2026-12-15 02:20", "rlo": 3657.81, "rhi": 3661.17}
+{"kind": "update", "target": "TF-0177", "logged_at": "2026-12-15 02:35:25", "status": "retest", "rtime": 1797269400, "rjst": "2026-12-15 02:30", "rlo": 3657.67, "rhi": 3664.33}
