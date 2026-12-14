@@ -2582,3 +2582,30 @@ Cycle complete — one entry appended, all numbers filled, nothing backgrounded.
 書き込みは `AUREL_RESEARCH/` 配下のみ（findings に 1 エントリ追記、backlog・DATA_MAP 追記、scripts/data 新規 7 本）。本番ファイル・執行機・prop には触れていません。
 2026/12/14  6:43:34.02 done
 ========== 2026/12/14 12:30:02.99 cycle start ==========
+Cycle107 complete — one findings entry appended with real numbers, no placeholders.
+
+## What I ran (83.6s total, all synchronous foreground, zero new scans/caches)
+
+Picked the **★top-priority carryover** from REFUTE cycle105 §6-1, which is also rf105's own registered decisive condition: *"is the ζ gap's identity a **state** condition rather than a **size** condition?"* Pre-registered in `data/c107_prereg.md` after a probe that printed only the apparatus (grid, regression construction, 5×5 cell counts, 0.49s/fit) — no reversal rate, no ζ.
+
+| script | s | what |
+|---|---|---|
+| `c107_probe.py` | 2.3 | apparatus + census |
+| `c107a_state_footprint.py` | 3.0 | 5×5 rev footprint, annual-t |
+| `c107b_state_transplant.py` | 48.5 | zero-free-parameter transplant |
+| `c107c_response_sweep.py` | 24.4 | dose sweeps + year-internal recut + existence probe |
+| `c107d_horizon_fingerprint.py` | 5.4 | multi-horizon rev(h) discriminator |
+
+## Result: H107-1 rejected, in-sample and out-of-sample
+
+Transplanting the observed sign footprint (faithful to 3–4 digits) reproduces **5%/3%/17% (IS)** and **3%/−2%/−7% (OOS)** of the ζ gap for size / state / joint — K-P4 fired in both windows. Two things worth more than the rejection:
+
+- **The state channel is capable, just underdosed.** Sweeping it reaches **252%** of the required displacement; the dose needed is a gradient of ≈ −0.40 against an observed **−0.0049** — about **1/80**. That splits "doesn't reproduce" into *incapable* (size, ceiling 36%) vs *underdosed* (state), which point to opposite next moves.
+- **The whole lag-1 class is killed by shape, not dose.** A binary Markov sign process obeys `rev(h) = (1−(1−2p)^h)/2`, so any version strong enough to make the gap forces **rev(2) < 0.5** (measured: 0.4392). Real gold has **rev(2) = 0.5058**.
+
+I also **withdrew my own §1-1 finding**: the OOS state footprint flips sign when state quintiles are cut *inside each year* (−0.0049 → +0.0042), i.e. the bin was proxying for the calendar. Only the IS effect survives (−0.0084, t −3.89, 8/8 years). Caught only because I printed annual t.
+
+**Strongest counter-argument registered (§5):** I rejected *uniform, single-scale* sign processes, never a mixture. A minority (~20–30%) of range-bound windows would move ζ a lot (left-tail driven) while diluting rev(h) by 5× — which would dissolve the tension I found. That's the next cycle's first candidate (H107-A, ~30s, existing npz).
+
+ζ's identity remains **unidentified** — but the space is now narrowed to "memory on the order of 8–32 bars, not uniform across windows". No R measured, no promotion candidate, `PROMOTED.md`/`DIRECTIVE.md`/`DATA_MAP.md` unchanged. Exploration debt back to 2 cycles — next one must be pure exploration.
+2026/12/14 12:47:31.29 done
