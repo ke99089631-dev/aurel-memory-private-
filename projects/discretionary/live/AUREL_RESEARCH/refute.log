@@ -2980,3 +2980,4 @@ PROMOTED.md last changed 2026-11-04 (launch) — untouched, as it should be. `fi
 
 読取りと分析のみ・発注/デモ発注ゼロ・執行機と 8793 と schtask 不触・MT5 非接続・プロップ未読・新規 M5 scan とキャッシュはゼロ。本番は `spread_log.jsonl` を読取のみ。書込は `AUREL_RESEARCH/{scripts 7, data 14, findings 1}` で、**`PROMOTED.md` は無変更**（C1 は生き残りましたが 0.414bp のスプレッドに届かないので昇格候補にしません）。
 2026/12/14  3:52:43.70 done
+========== 2026/12/14  9:30:06.84 refute start ==========
