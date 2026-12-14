@@ -2639,3 +2639,29 @@ I also found and repaired three of my own implementation defects mid-cycle (mirr
 No R measured, no promotion candidate, `PROMOTED.md` unchanged. Read-only throughout: no orders, executors/live server/schtask untouched, MT5 not connected, prop and secrets unread. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, findings, backlog, DATA_MAP).
 2026/12/14 18:54:29.07 done
 ========== 2026/12/15  0:30:03.00 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-15.md`, with real numbers.
+
+## cycle109 — 深化: 「`% of gap` という分母は取り分を名乗れるか」
+
+**Picked**: the contradiction rf108 §6 registered as next cycle's first candidate — c105's 94% (OOS ζ-gap closed by Q5 signs) × rf108's 74% (of that being the arrow) = 60%, versus c108's 26% direct arrow estimate. Leading suspect: the `% of gap` denominator itself.
+
+**Pre-registered** (`data/c109_prereg.md`, written before any ζ was seen) → **my falsification clause fired: H109 is FALSE, 1/5 predictions hit.** Engine copied verbatim from c105b; existing npz only, no scan, no new cache; 93.5 s total, all synchronous.
+
+| | IS 2010-17 | OOS 2018-26H1 |
+|---|---|---|
+| Σ of 5 quintile `close` (additive = 1.00) | **1.44 ± 0.10** | **1.07 ± 0.09** ← additive |
+| `close_dose(0.20)` (linear = 0.20) | 41% | **27%** |
+| `close(Q5) − close_dose(0.20)` | +23pp | **+50pp** |
+
+The denominator is **exonerated in the window where the contradiction lives**. Re-dividing by the 4-seed denominator band leaves OOS Σ ∈ [0.90, 1.13] — straddling 1.0. My own mechanism prediction (extremal-statistic saturation ⇒ super-additivity) showed up in IS and not OOS.
+
+**The useful by-product** — and it changes how four earlier cycles read: `close(Q5)` OOS measured 5× with the same estimator and engine, seed only varied: **73 / 77 / 79 / 84 / 94%**, mean **81% ± 4pp**. c105's headline 94% was the maximum of five draws. Between-seed sd (6pp) is consistent with the within-seed delta se (8–11pp), so the dominant error source in this family is the **denominator's seed lottery, not NDRAW**. Also found the lane's reported `n` has been one too high since c105b (its `nobs` dropped the `RNG>0` filter its own `fit` applies — exactly one zero-range anchor per window; ζ unaffected).
+
+**Contradiction is not resolved**, stated plainly: corrected chain 0.74 × 0.81 = 60% vs rf108's repaired −26% (OOS) ± 27pp ≈ 3.2 se apart.
+
+**Strongest counter-argument against my own conclusion** (§5): I tested additivity of the wrong algebra. The three numbers come from three different operator classes — subset sign-randomisation, time reversal, and a conditional-reversal gradient. Additivity of sign-subset nulls over an |step| partition says nothing about whether those displacements **compose multiplicatively**. The weakest link may be the multiplication `0.74 × 0.81`, which I never touched. Secondary demerit: OOS Σ = 1.07 ± 0.09 doesn't support additivity so much as fail to reject super-additivity of 1.25.
+
+**Next (H109-A, logged as first candidate)**: stop multiplying — apply *one* composed operator, a within-UTC-day reorder of **Q5 increments only** (rf108c's day-local operator, so no weekend teleport), measured against the same denominator, with an arrow-preserving placebo. If it doesn't close ~60%, the fault is the composition.
+
+R, win rate and mean R were not measured at all; no promotion candidate; `PROMOTED.md`/`CHARTER.md`/`DIRECTIVE.md` unchanged. Read-only throughout — no orders, no executor or server touched, no production file or ledger read, no secrets. Writes confined to `AUREL_RESEARCH/{scripts 3, data 5, findings 1}` plus the `backlog.md` / `DATA_MAP.md` appends.
+2026/12/15  0:41:36.90 done
