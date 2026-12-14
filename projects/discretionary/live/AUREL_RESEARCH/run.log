@@ -2666,3 +2666,33 @@ The denominator is **exonerated in the window where the contradiction lives**. R
 R, win rate and mean R were not measured at all; no promotion candidate; `PROMOTED.md`/`CHARTER.md`/`DIRECTIVE.md` unchanged. Read-only throughout — no orders, no executor or server touched, no production file or ledger read, no secrets. Writes confined to `AUREL_RESEARCH/{scripts 3, data 5, findings 1}` plus the `backlog.md` / `DATA_MAP.md` appends.
 2026/12/15  0:41:36.90 done
 ========== 2026/12/15  6:30:06.51 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-15.md`, all numbers measured this turn.
+
+## cycle110 — H110 is FALSE (falsification clause fired, 2/5 pre-registered hits)
+
+**Item taken:** rf109 §4's registered ★★ top priority — re-cut the `|step|` quintiles *inside each window* so the construction stops drifting. Pre-registered in `data/c110_prereg.md` after a 1.9 s probe that printed zero ζ.
+
+**Runtime:** 140 s total, all synchronous/foreground. Existing `XAU_m5_ohlc.npz` only — no new M5 scan, no new path cache.
+
+**Result.** The construction defect was fully removed (Q5 count share 8.4%–36.0% → exactly 20.00% in all six windows; magnitude-share spread 46.2pp → 8.3pp) — and the window-to-window dispersion only *halved*:
+
+| | global cut | within-window cut | threshold |
+|---|---|---|---|
+| spread of `Σ_k close(Q_k)` over W1..W4 | 0.93 | **0.53** | ≤0.40 → MISS |
+| `close(Q5)` W4−W3 | +82pp | **+50pp** (Fieller [+1,+44] vs [+60,+89], disjoint) | ≤30pp → MISS |
+
+P1 MISS **and** P2 MISS ⇒ clause triggered. Composition is not the main culprit.
+
+**Three things worth keeping:**
+1. **Super-additivity's sign is universal once the cut stops drifting** — all 6 windows land in Σ ∈ [1.15, 1.68], none below 1.0. Under the global cut they straddled 1.0 (0.90–1.83). rf109's "some windows are sub-additive" was a construction artifact. IS Σ = 1.57 ± 0.05 (z +11.2, rejected); OOS Σ = 1.16 ± 0.09 (z +1.8, not rejected — c109's OOS claim survives).
+2. **W3 2018-2021 is the only window whose quintile profile peaks at Q4** (`+3/+24/+49/+67/+24%`), and it has the largest `ζ_real` (+0.5158). It isn't "gap doesn't close" — the closing role moved from the largest bars to mid-size bars.
+3. **`close` has been two inequivalent estimators under one name since c105b** — ratio-of-means vs mean-of-per-draw-ratios. They diverge up to 2.5× and flip sign (W3 Σ: 1.68 vs −0.79), because the per-draw denominator has P(B_j ≤ 0) = 6.6% in W3.
+
+**Self-demerit:** I pre-registered against rf109's RoM baselines but ran c110a with MoR — P2 flipped from a meaningless "2pp HIT (±93pp)" to "+50pp MISS". Caught it in `c110b` within the same cycle and re-judged on RoM, but it would have inverted the headline.
+
+**Strongest counter-argument (§5):** the re-cut isn't construction-free either. Q5's magnitude share still moves 8.3pp across windows, and rf109 already showed `close` isn't a one-variable function of that share (residual sd 24.5pp). Magnitude-share spread fell 82%, Σ spread fell 43%, the W4−W3 gap fell 39% — roughly proportional, which is equally consistent with "leftover composition I failed to remove." I have not separated them. `H110-B` is registered to kill exactly that.
+
+**Charter F-6 meta audit** (metrics fixed in backlog *before* the answer): falsification clauses fired 0 → 6, self-demerits 0 → 14, mean defect-detection latency 4.0 cycles, all 5 traced defects are method flaws in the *same* `close`/ζ stack. Two allocation failures named: 6 consecutive cycles auditing one estimator, and a needs-data list carried 9–11 cycles without a single acquisition — "not a plan, a ritual."
+
+R, win rate, average R: not measured. `PROMOTED.md` unchanged, zero promotion candidates. No orders, executors/8793/schtask untouched, MT5 not connected, production files and prop unread.
+2026/12/15  6:48:07.86 done

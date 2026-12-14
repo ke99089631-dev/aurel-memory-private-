@@ -1,0 +1,438 @@
+{
+ "meta": {
+  "files": 27,
+  "runtime_s": 0.24,
+  "era_cut": "2026-12-07",
+  "markers": {
+   "falsification_fired": [
+    "\u53cd\u8a3c\u6761\u9805.{0,12}TRIGGERED",
+    "TRIGGERED",
+    "\u53cd\u8a3c\u6761\u9805\u304c\u767a\u52d5"
+   ],
+   "correction": [
+    "\\*\\*\u8a02\u6b63",
+    "\u8a02\u6b63\uff08\u6052\u4e45",
+    "\u8aad\u307f\u66ff\u3048"
+   ],
+   "self_demerit": [
+    "\u81ea\u5df1\u6e1b\u70b9",
+    "\u81ea\u5206\u306b\u4ed8\u3051\u308b",
+    "\u81ea\u5206\u306b \u22121",
+    "\u81ea\u5206\u306b -1"
+   ],
+   "prereg": [
+    "\u4e8b\u524d\u56fa\u5b9a"
+   ],
+   "null_result": [
+    "FALSE",
+    "BROKEN",
+    "\u512a\u4f4d\u306a\u3057",
+    "null"
+   ],
+   "needs_data": [
+    "needs data",
+    "needs cache",
+    "\u5fc5\u8981\u30c7\u30fc\u30bf"
+   ],
+   "promoted": [
+    "\u6607\u683c\u5019\u88dc(?!\u30bc\u30ed|\u306a\u3057)"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "day": "2026-11-04",
+   "kb": 50.1,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 21,
+   "null_result": 3,
+   "needs_data": 0,
+   "promoted": 4
+  },
+  {
+   "day": "2026-11-05",
+   "kb": 122.8,
+   "entries": 13,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 32,
+   "null_result": 28,
+   "needs_data": 10,
+   "promoted": 15
+  },
+  {
+   "day": "2026-11-06",
+   "kb": 197.6,
+   "entries": 16,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 78,
+   "null_result": 49,
+   "needs_data": 10,
+   "promoted": 7
+  },
+  {
+   "day": "2026-11-07",
+   "kb": 107.6,
+   "entries": 9,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 33,
+   "null_result": 49,
+   "needs_data": 9,
+   "promoted": 10
+  },
+  {
+   "day": "2026-11-09",
+   "kb": 101.4,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 33,
+   "null_result": 36,
+   "needs_data": 8,
+   "promoted": 7
+  },
+  {
+   "day": "2026-11-10",
+   "kb": 215.3,
+   "entries": 16,
+   "falsification_fired": 0,
+   "correction": 2,
+   "self_demerit": 0,
+   "prereg": 52,
+   "null_result": 85,
+   "needs_data": 8,
+   "promoted": 11
+  },
+  {
+   "day": "2026-11-11",
+   "kb": 156.6,
+   "entries": 12,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 27,
+   "null_result": 58,
+   "needs_data": 7,
+   "promoted": 12
+  },
+  {
+   "day": "2026-11-16",
+   "kb": 68.6,
+   "entries": 5,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 20,
+   "null_result": 19,
+   "needs_data": 2,
+   "promoted": 6
+  },
+  {
+   "day": "2026-11-17",
+   "kb": 132.1,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 17,
+   "null_result": 57,
+   "needs_data": 17,
+   "promoted": 6
+  },
+  {
+   "day": "2026-11-18",
+   "kb": 140.0,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 36,
+   "null_result": 32,
+   "needs_data": 12,
+   "promoted": 6
+  },
+  {
+   "day": "2026-11-19",
+   "kb": 126.0,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 25,
+   "null_result": 61,
+   "needs_data": 8,
+   "promoted": 8
+  },
+  {
+   "day": "2026-11-20",
+   "kb": 62.6,
+   "entries": 4,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 13,
+   "null_result": 23,
+   "needs_data": 10,
+   "promoted": 3
+  },
+  {
+   "day": "2026-11-23",
+   "kb": 112.9,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 31,
+   "null_result": 42,
+   "needs_data": 2,
+   "promoted": 6
+  },
+  {
+   "day": "2026-11-24",
+   "kb": 134.6,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 48,
+   "null_result": 31,
+   "needs_data": 7,
+   "promoted": 6
+  },
+  {
+   "day": "2026-11-25",
+   "kb": 91.1,
+   "entries": 6,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 20,
+   "null_result": 23,
+   "needs_data": 2,
+   "promoted": 4
+  },
+  {
+   "day": "2026-11-30",
+   "kb": 108.1,
+   "entries": 7,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 41,
+   "null_result": 48,
+   "needs_data": 1,
+   "promoted": 2
+  },
+  {
+   "day": "2026-12-01",
+   "kb": 127.2,
+   "entries": 6,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 41,
+   "null_result": 48,
+   "needs_data": 3,
+   "promoted": 3
+  },
+  {
+   "day": "2026-12-02",
+   "kb": 169.2,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 41,
+   "null_result": 43,
+   "needs_data": 5,
+   "promoted": 6
+  },
+  {
+   "day": "2026-12-03",
+   "kb": 93.0,
+   "entries": 5,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 0,
+   "prereg": 36,
+   "null_result": 23,
+   "needs_data": 7,
+   "promoted": 0
+  },
+  {
+   "day": "2026-12-04",
+   "kb": 177.7,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 10,
+   "self_demerit": 0,
+   "prereg": 53,
+   "null_result": 19,
+   "needs_data": 6,
+   "promoted": 5
+  },
+  {
+   "day": "2026-12-07",
+   "kb": 156.6,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 2,
+   "self_demerit": 0,
+   "prereg": 21,
+   "null_result": 22,
+   "needs_data": 12,
+   "promoted": 2
+  },
+  {
+   "day": "2026-12-08",
+   "kb": 128.4,
+   "entries": 6,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 30,
+   "null_result": 5,
+   "needs_data": 2,
+   "promoted": 2
+  },
+  {
+   "day": "2026-12-09",
+   "kb": 146.2,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 0,
+   "prereg": 35,
+   "null_result": 18,
+   "needs_data": 8,
+   "promoted": 2
+  },
+  {
+   "day": "2026-12-10",
+   "kb": 169.2,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 3,
+   "self_demerit": 0,
+   "prereg": 45,
+   "null_result": 37,
+   "needs_data": 10,
+   "promoted": 4
+  },
+  {
+   "day": "2026-12-11",
+   "kb": 171.4,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 1,
+   "self_demerit": 4,
+   "prereg": 59,
+   "null_result": 16,
+   "needs_data": 14,
+   "promoted": 1
+  },
+  {
+   "day": "2026-12-14",
+   "kb": 184.8,
+   "entries": 8,
+   "falsification_fired": 0,
+   "correction": 0,
+   "self_demerit": 6,
+   "prereg": 88,
+   "null_result": 42,
+   "needs_data": 7,
+   "promoted": 1
+  },
+  {
+   "day": "2026-12-15",
+   "kb": 33.2,
+   "entries": 2,
+   "falsification_fired": 6,
+   "correction": 3,
+   "self_demerit": 4,
+   "prereg": 22,
+   "null_result": 9,
+   "needs_data": 3,
+   "promoted": 0
+  }
+ ],
+ "summary": {
+  "falsification_fired": {
+   "pre": 0,
+   "post": 6,
+   "pre_per": 0.0,
+   "post_per": 0.125
+  },
+  "correction": {
+   "pre": 17,
+   "post": 11,
+   "pre_per": 0.09941520467836257,
+   "post_per": 0.22916666666666666
+  },
+  "self_demerit": {
+   "pre": 0,
+   "post": 14,
+   "pre_per": 0.0,
+   "post_per": 0.2916666666666667
+  },
+  "needs_data": {
+   "pre": 134,
+   "post": 56,
+   "pre_per": 0.783625730994152,
+   "post_per": 1.1666666666666667
+  },
+  "promoted": {
+   "pre": 127,
+   "post": 12,
+   "pre_per": 0.7426900584795322,
+   "post_per": 0.25
+  }
+ },
+ "latency": [
+  {
+   "defect": "c105's headline '94% of the gap closes'",
+   "intro": "c105",
+   "detect": "c109 1-6",
+   "cycles": 4,
+   "note": "re-drawn 73..94%, 5-seed mean 81%"
+  },
+  {
+   "defect": "c109's '+-4pp' reported as if it were a band",
+   "intro": "c109",
+   "detect": "rf109 1-4",
+   "cycles": 1,
+   "note": "10-seed band is 61..94%, i.e. >2x the quoted figure"
+  },
+  {
+   "defect": "the `n` over-count of exactly 1 anchor per window",
+   "intro": "c104c",
+   "detect": "c109 1-1",
+   "cycles": 5,
+   "note": "`nobs` counted isfinite() but not the `RNG>0` that `fit` applies"
+  },
+  {
+   "defect": "quintiles cut on the POOLED 2010-2026 distribution",
+   "intro": "c104c",
+   "detect": "rf109 1-1",
+   "cycles": 5,
+   "note": "Q5 was 8.4% of bars in W2 and 36.0% in W4, never 20%"
+  },
+  {
+   "defect": "two inequivalent estimators both called `close` (RoM vs MoR)",
+   "intro": "c105b",
+   "detect": "c110b D1b",
+   "cycles": 5,
+   "note": "they differ by up to 2.5x; MoR divides by a per-draw B_j with P(B_j<=0) up to 6.6%"
+  }
+ ],
+ "latency_mean": 4.0
+}
