@@ -15,10 +15,17 @@ Defect 2 (c108b A1). The mirrored dow/year masks were aligned to bar n-1-i, but 
 Defect 3 (c108b B). rv_std[I] and rv_std[I-1] overlap, so the second assignment overwrote the first
     and produced nan.  => day sigma is built once, per bar, from all weekday bars.
 
-New, decisive: A3 is re-run on the REAL time grid (same ts, same FE cells, same base mask), so the
-    ONLY things that change are RNG / V / PHI / price.  Window range, V and PHI are algebraically
-    invariant under both operators, so any zeta asymmetry can only enter through the price covariate.
-    The price-matched arm tests exactly that.
+New: A3' is re-run on the REAL time grid (same ts, same FE cells, same base mask).
+
+WITHDRAWN AFTER RUNNING (see findings 2026-12-14 cycle108 sec.6, and c108d):  the three lines that
+    A3' prints as an "algebraic invariance check on the window inputs", and the claim that "price is
+    the only input that moves", are WRONG.  A GLOBAL reversal maps anchor `pos` onto a DIFFERENT
+    real-time window, so range/V/PHI are invariant window-to-matched-window, NOT anchor-to-anchor --
+    the comparison printed here is vacuous.  Worse, a global reversal puts 2019-2026 increments
+    under the 2010-2017 anchor labels, so "IS under T" is not the time-reverse of IS.
+    The A3' zeta numbers below are therefore NOT the test of P6(b).
+    The decisive version is scripts/c108d_zeta_arrow.py (year-local reversal).
+    A1' and A2' and Part B below are unaffected and stand.
 
 Read-only. Existing npz only. NO new M5 scan, NO new path cache. No MT5, no orders, no R.
 """

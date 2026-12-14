@@ -2610,3 +2610,31 @@ I also **withdrew my own §1-1 finding**: the OOS state footprint flips sign whe
 ζ's identity remains **unidentified** — but the space is now narrowed to "memory on the order of 8–32 bars, not uniform across windows". No R measured, no promotion candidate, `PROMOTED.md`/`DIRECTIVE.md`/`DATA_MAP.md` unchanged. Exploration debt back to 2 cycles — next one must be pure exploration.
 2026/12/14 12:47:31.29 done
 ========== 2026/12/14 18:30:03.10 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-14.md`, fully numeric, no placeholders.
+
+## What I ran
+
+Pure exploration (backlog cycle107 §8 required it — exploration debt was 2 cycles). Dimension with **zero rows** in DATA_MAP §8: **the arrow of time** (time-reversal asymmetry) at M5. Pre-registered in `data/c108_prereg.md` after a probe that printed only nuisance diagnostics and no test statistic. 5 scripts, 139.6 s total, all synchronous. Existing npz only — no new scan, no new path cache.
+
+## Result: my own hypothesis was a null, the by-product was not
+
+**Pre-registered verdict rule (P1∧P2∧P3) = FALSE.** Hits 2.5/6. I predicted the equity indices would carry a leverage-type arrow and gold would be weak. Both wrong:
+
+- **Indices don't hold up**: 3 of 4 index cells have CI straddling 0; the one that doesn't (US100 IS, z −4.0) is killed by my own pre-registered winsorisation check (ratio 0.24 = tail artefact).
+- **Gold is the clean cell** — OOS only: Γ(1) = −0.1563 [−0.2543, −0.0583], 8/9 years negative. And the L/M decomposition split two *different* arrows: gold is L-type (return→vol, textbook leverage effect that c41 could not find at the daily scale), indices are M-type (vol→return, which no-arbitrage says should be ≈0 — likely a quote-noise artefact, untested).
+
+**The by-product matters more.** Checking what cycle104-107's two workhorse statistics do under time reversal:
+
+- `rev(h)` is **exactly invariant** — 16/16 cells, difference `0.0e+00`, 8 decimal places. c107's multi-horizon fingerprint is structurally blind to the arrow of time.
+- ζ gap is **not** invariant — 34% (IS) / 26% (OOS) vanishes under a year-local reversal (z +3.8 / +3.6), and 30%/31% in the sample-matched price-pinned arm, so it isn't the price covariate.
+
+So the four-cycle ζ search has been confined to the time-reversal-symmetric sector and is structurally missing a quarter to a third of the thing it is chasing. That's logged as the cycle's firmest result and drives next cycle's first candidate (H108-A).
+
+## Counter-argument I registered against myself
+
+Gold's arrow is **one cell in a six-cell grid with no in-sample support** (IS is a flat null, 4/8 years), nominal p 0.014 fails the Bonferroni(6) threshold I had myself pre-committed to. The spec that makes it look strong (day-σ standardised: t −4.79, 9/9 years) was added *after* seeing a robustness flag — the same specification-search pattern this lane caught itself in at candidates 317/326. "Regime acquired in 2018" and "1 of 6 cells got lucky" are not separable with this data; settling it needs the npz extension past 2026-07 (now 8 cycles outstanding), pre-registered today as H108-D in date-only terms.
+
+I also found and repaired three of my own implementation defects mid-cycle (mirror built as `close[::-1]` is time-reversal ∘ negation, under which Γ is even — so my self-check could never have passed; a one-bar mask misalignment; a self-overwriting standardisation), and withdrew a wrong diagnostic from c108c in both the findings and the script docstring.
+
+No R measured, no promotion candidate, `PROMOTED.md` unchanged. Read-only throughout: no orders, executors/live server/schtask untouched, MT5 not connected, prop and secrets unread. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, findings, backlog, DATA_MAP).
+2026/12/14 18:54:29.07 done
