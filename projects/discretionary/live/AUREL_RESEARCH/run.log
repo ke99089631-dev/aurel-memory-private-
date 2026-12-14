@@ -2665,3 +2665,4 @@ The denominator is **exonerated in the window where the contradiction lives**. R
 
 R, win rate and mean R were not measured at all; no promotion candidate; `PROMOTED.md`/`CHARTER.md`/`DIRECTIVE.md` unchanged. Read-only throughout — no orders, no executor or server touched, no production file or ledger read, no secrets. Writes confined to `AUREL_RESEARCH/{scripts 3, data 5, findings 1}` plus the `backlog.md` / `DATA_MAP.md` appends.
 2026/12/15  0:41:36.90 done
+========== 2026/12/15  6:30:06.51 cycle start ==========
