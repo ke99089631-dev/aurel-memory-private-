@@ -2528,3 +2528,4 @@
 {"kind": "update", "target": "S-0280", "logged_at": "2026-12-14 13:00:07", "waiting_resolved": true, "status": "no_retest"}
 {"kind": "update", "target": "S-0280", "logged_at": "2026-12-14 13:00:07", "reaccel": {"status": "no_retest"}, "reaccel_frozen": true}
 {"kind": "update", "target": "S-0281", "logged_at": "2026-12-14 13:00:07", "reaccel": {"retest_time": 1797219900, "retest_jst": "2026-12-14 12:45", "retest_tol": 0.93, "status": "waiting"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0281", "logged_at": "2026-12-14 13:15:27", "waiting_resolved": true, "entry": 3703.77, "entry_time": 1797220800, "entry_jst": "2026-12-14 13:00", "status": "open", "mfe_R": 0.11, "mae_R": 0.55, "hold_bars": 0}
