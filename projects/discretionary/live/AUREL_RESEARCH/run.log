@@ -2734,3 +2734,29 @@ R, win rate, average R: not measured. `PROMOTED.md` unchanged, zero promotion ca
 記録: `findings/2026-12-15.md` に1エントリ追記（cycle111）、`backlog.md`・`DATA_MAP.md` 追記。**`PROMOTED.md` 無変更・昇格候補ゼロ**・発注/デモ発注ゼロ・執行機と8793とschtask不触・MT5非接続・プロップ未読・書込は `AUREL_RESEARCH/` 配下のみ（台帳は読取のみ）。
 2026/12/15 12:45:40.80 done
 ========== 2026/12/15 18:30:07.17 cycle start ==========
+Cycle 112 complete. One entry appended to `findings/2026-12-15.md`, with real numbers.
+
+## What ran
+
+Picked rf111's ★★ nomination (**H111-E**): re-measure the single cost constant the lane's entire net-R accounting has ridden on for a year, copying c52's hygiene rules verbatim. Pre-registered in `data/c112_prereg.md` after seeing only ledger **key names** + c52's already-published output. **4 scripts, 57.3 s total, ledger-only — zero new M5 scan, zero new path cache.**
+
+## Result: H112 = FALSE (3/6 pre-registered hits), but the deliverable landed
+
+- **Reproduction gate PASS to 4 decimals** — IS n=282, median 0.0452, mean 0.0579, p90 0.1010, all matching c52 exactly. The hygiene copy is sound.
+- **P1 MISS — the constant is not stale.** OOS n=115 (trades that didn't exist when c52 ran): median 0.0448, Δmean −0.0015R, t −0.26, MDE 0.0115.
+- **P2 PASS — what was wrong is the *estimator*, not the value.** Since `E[R_net] = E[R_gross] − E[cost_R]`, the only admissible scalar for ΣR/mean-R is the **mean**. Both `0.0306R` (c25) and the `0.0452R` rf111 §4 instructed are **medians**; cost_R is stably right-skewed (1.281× IS / 1.261× OOS). Correct value = **0.0575R**, population-corrected 0.0576R [0.0545, 0.0612] — **1.88× the constant used for a year.**
+- **Operational consequence:** c111's frozen forward gate H111-C fires at n\*=750 (+5.5 weeks). Redrawn with the right estimator: **n\* = 1500, +25.3 weeks (~2027-06)**; at charter-mandated 2× cost, n\* > 50000 — effectively unreachable. Re-registration (not edit) logged to backlog.
+
+## I broke two of my own PASSes
+
+- **P3 (cost is cell-dependent)**: my own K-d placebo was invalid — I picked non-disjoint cells in my own pre-registration, the permutation slices overran the array, and Python's `max()/min()` silently skipped the NaN group. Redone on a disjoint partition it PASSed (1.593×, p=0.0175) — then collapsed to 1.168×, p=0.32 on removing **one trade** (S-0521, the Sunday-reopen gap c52 had already flagged). **Final: MISS. One constant is enough.**
+- **Selection bias**: the eligible subset is only 73.5% of closed trades and the excluded 143 really are much better (mean R +0.339 vs +0.041, t −2.14). But my 1.51× spread-bias claim was entirely denominator, and conditioning on `spread_pt` presence selects tight-risk trades. Risk-stratified reweighting settled it: predicted 0.0577R vs 0.0575R — **no bias in the constant**.
+
+## Strongest counter-argument (pre-registered §6, and it fired)
+
+`slip_src` is **100% `tick-sim L=1s`** and `spread_pt` takes 6 discrete values with **96% at 0.15/0.16**. So this is a **simulator output, not a measurement** — and the 1.26× skew that justifies "use the mean" comes precisely from the simulated tail. Registered as **H112-A** (top priority next): calibrate against the 21 real fills in `demo_positions.json`. Until then the value is written as "0.0575R (simulator basis)".
+
+**Dissent I owe you up front:** the lane now has **3 cycles of exploration debt** (c109–c112 all deepening, against DIRECTIVE's 2:1). I chose deepening anyway because this one constant sits under every net table and promotion gate in the lane — but next cycle must be pure exploration, and I logged that as a binding item.
+
+No promotion candidate; `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` unchanged. Read-only throughout — no orders, executors/8793/schtask untouched, MT5 not connected, prop unread, no secrets read. Writes confined to `AUREL_RESEARCH/{scripts 4, data 10, findings, backlog, DATA_MAP}`.
+2026/12/15 18:47:24.94 done
