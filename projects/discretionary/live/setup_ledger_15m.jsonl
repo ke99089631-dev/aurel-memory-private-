@@ -2615,3 +2615,4 @@
 {"kind": "update", "target": "S-0294", "logged_at": "2026-12-15 17:30:00", "frozen": true, "mfe_R": 0.31, "mae_R": 0.6, "hold_bars": 1}
 {"kind": "update", "target": "S-0294", "logged_at": "2026-12-15 18:00:16", "frozen": true, "mfe_R": 0.31, "mae_R": 0.7, "hold_bars": 3}
 {"kind": "update", "target": "S-0294", "logged_at": "2026-12-15 18:00:16", "reaccel": {"retest_time": 1797320700, "retest_jst": "2026-12-15 16:45", "retest_tol": 3.91, "status": "no_trigger"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0294", "logged_at": "2026-12-15 18:30:02", "frozen": true, "mfe_R": 0.31, "mae_R": 0.94, "hold_bars": 5}
