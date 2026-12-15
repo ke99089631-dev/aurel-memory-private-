@@ -159,7 +159,7 @@ day = ts // 86400
 uday, first = np.unique(day, return_index=True)
 dhi = np.maximum.reduceat(hi, first); dlo = np.minimum.reduceat(lo, first)
 drange = dhi - dlo
-dwd = ((uday + 4) % 7); trad = dwd <= 4
+dwd = ((uday + 3) % 7); trad = dwd <= 4
 # 各週末の直前 5 営業日の平均レンジ
 dpos = np.searchsorted(uday, day[s_i])
 mr = np.empty(n_we)
