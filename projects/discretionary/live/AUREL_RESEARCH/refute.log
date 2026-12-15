@@ -3092,3 +3092,21 @@ M15 の mfe 中央値が文字どおり 2 倍でも、この規則は 73% の確
 **なお**: 「コスト倍」の軸は本件に存在しません（発注規則も R も無い純会計テストで、コスト感度が定義されない）ので回したと書いていません。`R`・勝率は一切測定せず（D2）、16年窓は構造・会計の帰無検定としてのみ使用。`PROMOTED.md` / `CHARTER.md` / `DIRECTIVE.md` / 本番ファイル・台帳は無変更、発注ゼロ、執行機・8793・schtask 不触、MT5 非接続、プロップ未読。
 2026/12/15  3:43:11.99 done
 ========== 2026/12/15  9:30:08.66 refute start ==========
+All artifacts are in place. `[REFUTE] rf110` is appended to `AUREL_RESEARCH/findings/2026-12-15.md`.
+
+## Verdict: C1 INCONCLUSIVE (但し断層の位置は BROKEN) / C2 BROKEN / C3 SURVIVED
+
+`PROMOTED.md` is empty, so the target was the newest weak signal: the three claims c110 let survive this morning. Pre-registration (`data/rf110_prereg.md`) was written after a 2.1 s composition probe that computed no ζ, and not edited since. 187 s total, longest script 69.8 s, engine copied verbatim from `c110a`, seeds independent.
+
+**What broke**
+
+- **K1 — c110 never moved its split point.** Sliding the OOS boundary year by year (every split uses the full OOS, so power is matched): **2021 gives 67pp**, c110's 2022 gives 49pp — second place. **4 of 6 boundaries produce "disjoint Fieller"**, so disjointness is far too cheap to carry the regime reading. The headline itself is seed-stable (my seeds: 49pp vs c110's 50pp) — the problem is the un-varied boundary, not randomness.
+- **K3 — "super-additivity is universal" fails on arithmetic alone.** c110's six windows are four disjoint samples plus two unions (IS = W1∪W2, OOS = W3∪W4), so the sign statement is n=4, p = 0.0625 — never significant at 5% on its own numbers. Empirically 2/8 two-year halves have Σ < 1.00, and under the causal cut W3 itself sits at 1.00.
+- **Post-hoc, and the biggest result: 2020's denominator is negative** (B = ζ_all − ζ_real = −0.0302; B is cut-independent). `close` is defined as a share of a gap that doesn't exist that year. c110b's "every window has t_B ≥ 5.8" is true only for the six windows it chose. Consequently W3's pooled value falls **outside the range of all four of its own years** (+70% vs years +72/+81/+169/+78), and year-by-year the W4−W3 difference is **−12pp under c110's own cut — opposite in sign to its pooled +50pp.**
+
+**What I could not break (K2a, K2b, K4, K6 all SURVIVED):** a third group definition — causal, window-free, and better composed than c110's on the exact residual c110 named as its own worst weakness (count spread 1.10pp, mag spread 3.6pp) — still gives W3 +70% vs W4 +114%, **+44pp, disjoint**. The *ordering* is robust; the *magnitude* is not (W3: +24% → +70%).
+
+**Against myself:** the aggregation failure may be a category error, not a defect — ζ is a regression-coefficient ratio whose identifying variation changes with window length, so the pooled and yearly quantities may simply be different estimands. Settling that needs a synthetic-truth simulation I did not run; until then I claim only that "X% of the gap closes in period W" is unstable under re-partitioning, not that the estimator is broken. The negative-denominator fact is exempt from that caveat. Also logged: my prereg put a point-estimate threshold on a quantity I had already declared undecidable, which is why the combination rule returned INCONCLUSIVE on a technicality; and 1-4 is post-hoc.
+
+No orders, no production/ledger/prop files read, MT5 not connected, no new M5 scan. `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md`, `backlog.md` unchanged; no promotion candidate; R not measured.
+2026/12/15  9:53:56.82 done
