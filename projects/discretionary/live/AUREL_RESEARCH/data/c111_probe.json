@@ -1,0 +1,19 @@
+{
+ "ledger_rows": 14618,
+ "closed_reaccel": 540,
+ "entry_first": "2026-09-15 13:15",
+ "entry_last": "2026-12-14 15:25",
+ "n_pre_1024": 235,
+ "n_post_1024": 305,
+ "n_post_IS_to_c25": 85,
+ "n_post_OOS_after_c25": 220,
+ "n_post_by_exit_time": 306,
+ "n_at_c25_reproduce": 320,
+ "gate_n300_met": true,
+ "risk_med_post": 8.280999999999949,
+ "risk_med_post_oos": 8.368500000000267,
+ "price_med_post": 3787.29,
+ "weeks_post": 8,
+ "weeks_oos": 6,
+ "secs": 0.42
+}
