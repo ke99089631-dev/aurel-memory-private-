@@ -2792,3 +2792,4 @@ No promotion candidate; `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` unchanged. R
 
 読取りと分析のみ・新規 scan なし・MT5 非接続・書き込みは `AUREL_RESEARCH/` 配下のみ（合計実行 19 秒）。
 2026/12/16  0:44:29.94 done
+========== 2026/12/16  6:30:03.19 cycle start ==========
