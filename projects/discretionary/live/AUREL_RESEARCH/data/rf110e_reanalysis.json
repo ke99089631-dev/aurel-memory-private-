@@ -1,0 +1,96 @@
+{
+ "K6": {
+  "per_block_gaps": [
+   0.411357984035642,
+   0.5256530827556367,
+   0.5968870692015813
+  ],
+  "pooled": 0.49591401756783504,
+  "band": 0.1855290851659393,
+  "broken": false
+ },
+ "K2b": {
+  "nominal_disjoint_pairs": 5,
+  "bonferroni_disjoint_pairs": 5,
+  "w34_nominal": true,
+  "w34_bonferroni": true,
+  "broken": false
+ },
+ "K3prime": {
+  "effective_n": 4,
+  "p_one_sided": 0.0625,
+  "halves_below_1": [
+   "H6 2020-2021",
+   "H8 2024-26H1"
+  ],
+  "normcut_below_1": [
+   "W3 2018-2021",
+   "H6 2020-2021"
+  ]
+ },
+ "denominator_census": [
+  {
+   "window": "Y2018",
+   "B": 0.137138483649936,
+   "close_withincut": 0.8446525479446291,
+   "close_normcut": 0.7184319610667668
+  },
+  {
+   "window": "Y2019",
+   "B": 0.150114931703836,
+   "close_withincut": 0.7545390284815398,
+   "close_normcut": 0.8072659652883412
+  },
+  {
+   "window": "Y2020",
+   "B": -0.03018479335185747,
+   "close_withincut": 1.5262175844628396,
+   "close_normcut": 1.688579525835381
+  },
+  {
+   "window": "Y2021",
+   "B": 0.08888055802986292,
+   "close_withincut": 0.9451730710782718,
+   "close_normcut": 0.779593742233917
+  },
+  {
+   "window": "Y2022",
+   "B": 0.12118860724103317,
+   "close_withincut": 0.8144386071955744,
+   "close_normcut": 1.1052913275661174
+  },
+  {
+   "window": "Y2023",
+   "B": 0.07713651565801966,
+   "close_withincut": 0.6759506801426424,
+   "close_normcut": 1.3589630196784863
+  },
+  {
+   "window": "Y2024",
+   "B": 0.16514188154865714,
+   "close_withincut": 1.127877481503121,
+   "close_normcut": 1.1232773264041616
+  },
+  {
+   "window": "Y2025",
+   "B": 0.08257228469233598,
+   "close_withincut": 0.9949343357067869,
+   "close_normcut": 1.090125537446866
+  },
+  {
+   "window": "Y2026",
+   "B": 0.07145716405197827,
+   "close_withincut": 0.8690059731629776,
+   "close_normcut": 1.1697587495269497
+  }
+ ],
+ "negative_denominator_cells": 1,
+ "inputs": [
+  "c110a_within_window_cut.json",
+  "rf110a_boundary_scan.json",
+  "rf110b_halfwindow.json",
+  "rf110c_normcut.json",
+  "rf110d_aggregation.json"
+ ],
+ "zeta_computed": false
+}
