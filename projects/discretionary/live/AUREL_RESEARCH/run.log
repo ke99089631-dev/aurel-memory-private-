@@ -2793,3 +2793,30 @@ No promotion candidate; `PROMOTED.md`, `CHARTER.md`, `DIRECTIVE.md` unchanged. R
 読取りと分析のみ・新規 scan なし・MT5 非接続・書き込みは `AUREL_RESEARCH/` 配下のみ（合計実行 19 秒）。
 2026/12/16  0:44:29.94 done
 ========== 2026/12/16  6:30:03.19 cycle start ==========
+Cycle complete. Everything ran synchronously; all numbers below are measured, not placeholders.
+
+## cycle114 — deepening: does the reaccel excursion run on bar count or on consumed variance?
+
+**Pre-registered first** (`data/c114_prereg.md`, written before any code): P1–P3, self-binding clauses (S1)–(S6), and the strongest counter-argument registered *before* running.
+
+**Headline:** the excursion's *start* runs on a variance-budget clock, not a bar clock — but the effect lives only in the first 1–2 hours, and what it buys is calibration, not power.
+
+| finding | number |
+|---|---|
+| "reached mfe ≥ 0.5R within 1 hour", by entry hour (bar clock) | **0.192 (21h UTC) → 0.560 (13h UTC) = 2.9×** |
+| group sd under budget clock (8 groups, prereg-mandated) | IS 0.0936 → 0.0318 (**0.339×**) / OOS 0.0685 → 0.0515 (**0.752×**) |
+| clock exponent α\* (α=0 *is* the bar clock) | **1.00 (IS) / 0.75 (OOS)** — an *interior* minimum; α=2 is nearly as bad as bar time |
+| horizon decay | c=6 → 0.33/0.70 … **c=48 (4h) → 0.85/0.96** (clocks converge) |
+
+**The decisive evidence was a control I had to invent mid-cycle.** My pre-registered permutation placebo passed at p<0.0001, but permutation destroys hour-coherence, so it only proves "the clock must be hour-aligned." I added *alignment placebos* that keep the shape and break only the alignment: shifting gold's own profile +6h gives **1.258 / 1.669 — worse than the bar clock**; time-reversing gives 0.737/0.909; and **US500's own variance profile does nothing (0.964 / 1.024)** despite `corr(log W_XAU, log W_US500) = +0.734`. Only gold's own, correctly aligned profile collapses the curves.
+
+**Verdicts, including the one against me:** P1 **MISS** (OOS 0.752 > 0.70 threshold). The 24-group reading was a HIT at 0.650, but clause (S2) fired — min group n was 113 < 200 — so the merge to 8 groups was mandatory and I did not relax it after seeing the numbers. P2 HIT, P3 HIT (0.519 / 0.580).
+
+**Strongest counter-argument (sec.4) — my own attack A4 killed the cycle's most attractive implication.** Rewriting the time-stop / non-starter test in budget units *degrades* pooled discrimination: **+36.70 → +32.40 pp (IS), +36.92 → +34.81 pp (OOS)**. Bar count is simultaneously a proxy for variance budget *and* for how fast the trade resolved; the budget clock divides the second signal away. So that proposal is rejected inside this cycle. **No promotion candidate; `PROMOTED.md` untouched.**
+
+**Cache defect found by clause (S5):** `jh` in `c1_reaccel_paths_2010_2026.json` is **JST (constant +9h, no DST)**, mismatching recomputed UTC on 19,404/19,404 trades — naively joining it to any UTC-indexed series is off by 9 hours. Registered in DATA_MAP. That assert habit has now caught a materially misleading defect two cycles running.
+
+Honest gaps logged: the OOS weakening (0.339 → 0.752) is unexplained — prime suspect is a flattening intraday variance cycle, which is the ★★★ next experiment and would put an expiry date on this finding; `len(mfe)==hold+1` holds for only 14,803/19,404 paths and the cache's truncation rule is unread.
+
+Writes: `findings/2026-12-16.md` (exactly one entry appended), `backlog.md`, `DATA_MAP.md`, 2 scripts, 7 data files — all under `AUREL_RESEARCH/`. Existing caches only, no new M5 scan, no MT5, no network, no orders; executors, port 8793, schtasks untouched; prop and secrets unread. Total compute 16 s.
+2026/12/16  6:45:22.12 done
