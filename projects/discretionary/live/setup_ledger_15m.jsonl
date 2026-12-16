@@ -2666,3 +2666,5 @@
 {"kind": "update", "target": "S-0301", "logged_at": "2026-12-16 11:30:16", "waiting_resolved": true, "status": "no_retest"}
 {"kind": "update", "target": "S-0301", "logged_at": "2026-12-16 11:30:16", "reaccel": {"status": "no_retest"}, "reaccel_frozen": true}
 {"kind": "update", "target": "S-0302", "logged_at": "2026-12-16 11:30:16", "reaccel": {"retest_time": 1797387300, "retest_jst": "2026-12-16 11:15", "retest_tol": 3.52, "status": "waiting"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0302", "logged_at": "2026-12-16 11:45:05", "waiting_resolved": true, "entry": 3673.72, "entry_time": 1797388200, "entry_jst": "2026-12-16 11:30", "status": "closed", "mfe_R": 0.16, "mae_R": 1.35, "hold_bars": 0, "exit": 3684.012, "exit_reason": "SL", "R": -1.0, "exit_time": 1797388200, "outcome": "ダマシ"}
+{"kind": "update", "target": "S-0302", "logged_at": "2026-12-16 11:45:05", "reaccel": {"retest_time": 1797387300, "retest_jst": "2026-12-16 11:15", "retest_tol": 3.52, "status": "invalid", "why": "リテスト中に終値が構造の外"}, "reaccel_frozen": true}
