@@ -151,7 +151,11 @@ R["yearly"] = dict(years=YLAB.tolist(), corr_closure=[round(x,5) for x in YRW],
 # =====================================================================
 say("\n## A1 — 「12/13・p=0.0017」は何の証拠か（帰無 = プール相関だけが真・年構造ゼロ）")
 rng = np.random.default_rng(11501)
-pool = np.column_stack([X, S])
+_win_ids = [i for i in common if WIN["IS"][0] <= tfmap["XAU"][i] < WIN["OOS"][1]]
+pool = np.column_stack([np.array([wmap["XAU"][i] for i in _win_ids]),
+                        np.array([wmap["US500"][i] for i in _win_ids])])
+say(f"- 帰無に使うプール = 窓内（2014+）の **{len(pool)}** 組・プール corr "
+    f"{pear(pool[:,0], pool[:,1]):+.4f}（c115d の n=732 は窓外 {len(common)-len(pool)} 本を含む ⇒ A11）")
 B = 4000
 cnt = np.empty(B, dtype=int)
 for b in range(B):
@@ -162,7 +166,7 @@ for b in range(B):
     cnt[b] = kneg
 p_ge12_np = float(np.mean(cnt >= k_neg))
 # 正規近似（Poisson-binomial）
-rho = rep["pool_xau_us500"]; zr = atanh(rho)
+rho = pear(pool[:, 0], pool[:, 1]); zr = atanh(rho)
 # 標本 Fisher z ~ N(zr, 1/(n-3)) ⇒ P(r<0) = P(z<0) = Φ(-zr*sqrt(n-3))
 pneg = [0.5 * (1.0 + erf((-zr * sqrt(max(1, n_ - 3))) / sqrt(2.0))) for n_ in YN]
 # Poisson-binomial PMF
@@ -283,9 +287,22 @@ cm3 = common_ctrl(dt.datetime(2024,1,1,tzinfo=dt.timezone.utc).timestamp(), WIN[
 cc3 = pear(cm3[:, 0], cm3[:, 1]) if len(cm3) > 5 else float("nan")
 say(f"- 年別 Fisher z への OLS 傾き = **{slope:+.5f} /年**（片側順列 p = {p_slope:.4f}・B={B2}）・Spearman(年, z) = {sp:+.3f}")
 say(f"- 直近 3 年（2024-2026H1・n={len(last3)}）プール閉場相関 = **{c_last3:+.4f}** / 同期間の対照 = {cc3:+.4f}（n={len(cm3)}）")
-say(f"- 参考: IS プール −0.4892 → OOS プール −0.2574（c115）⇒ 本レーン再現 "
-    f"{pear(np.array([wmap['XAU'][i] for i in common if tfmap['XAU'][i] < WIN['IS'][1]]), np.array([wmap['US500'][i] for i in common if tfmap['XAU'][i] < WIN['IS'][1]])):+.4f}"
-    f" → {pear(np.array([wmap['XAU'][i] for i in common if tfmap['XAU'][i] >= WIN['IS'][1]]), np.array([wmap['US500'][i] for i in common if tfmap['XAU'][i] >= WIN['IS'][1]])):+.4f}")
+def pool_corr(lo, hi):
+    ii = [i for i in common if lo <= tfmap["XAU"][i] < hi]
+    return pear(np.array([wmap["XAU"][i] for i in ii]), np.array([wmap["US500"][i] for i in ii])), len(ii)
+cis, nis = pool_corr(WIN["IS"][0], WIN["IS"][1]); coos, noos = pool_corr(WIN["IS"][1], WIN["OOS"][1])
+say(f"- 参考: IS プール {cis:+.4f}（n={nis}・c115 −0.4892 / n=311）→ OOS プール {coos:+.4f}（n={noos}・c115 −0.2574 / n=321）")
+
+# ---------- A11 — c115d のプール n=732 は自分の窓規則（2014 起点）を破っている ----------
+pre = [i for i in common if tfmap["XAU"][i] < WIN["IS"][0]]
+c14, n14 = pool_corr(WIN["IS"][0], WIN["OOS"][1])
+say(f"\n### A11（おまけ・c115d の内部矛盾）")
+say(f"- 共通週末 **732** のうち **{len(pre)} 本が 2014-01-01 より前**"
+    f"（最古 {dt.datetime.fromtimestamp(int(min(common))*86400, dt.timezone.utc):%Y-%m-%d}）。")
+say(f"- c115 §1 は「2014 起点」を**走る前に固定**した（rf113 の『XAU 2010-2012 は日曜 00:00 UTC 合成プリント』が理由）。"
+    f"にもかかわらず `c115d_pair_check.md` の「プール Pearson (n=732)」は**その窓外の {len(pre)} 本を含んでいる**。")
+say(f"- 窓規則どおり 2014+ に限ると プール Pearson = **{c14:+.4f}**（n={n14}）対 c115d の −0.2257（n=732）。")
+R["A11"] = dict(n_pre2014=len(pre), pool_all=rep["pool_xau_us500"], pool_2014plus=c14, n_2014plus=n14)
 a4_broken = (slope > 0) and (p_slope < 0.10) and (c_last3 > -0.10)
 say(f"- **A4 判定 = {'**BROKEN**（閉場も反転へ向かっている・レジーム非依存は言えない）' if a4_broken else '外れ（傾き or 直近 3 年が条件を満たさない）'}**")
 R["A4"] = dict(slope=slope, p_slope=p_slope, spearman=sp, corr_last3=c_last3,
