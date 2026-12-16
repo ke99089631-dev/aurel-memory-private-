@@ -1,0 +1,47 @@
+{
+ "replication_ok": true,
+ "real_ratio": {
+  "IS 2010-2017": 0.33923560743644965,
+  "OOS 2018-2026H1": 0.7515571875728858
+ },
+ "resolved_only_ratio": {
+  "IS 2010-2017": 0.21642697181089435,
+  "OOS 2018-2026H1": 0.5846136737801081
+ },
+ "unresolved_share_OOS": 0.36978258875332537,
+ "dumb_clocks": {
+  "per-group constant dilation (8 ints)": [
+   0.41909122913145963,
+   0.6699268736888109
+  ],
+  "binary two-level aligned": [
+   0.5940969909896615,
+   0.988535850335626
+  ],
+  "rank-only (order kept, magnitudes destroyed)": [
+   0.6329496914905142,
+   0.8178674526715407
+  ],
+  "2 daily harmonics (no weekend structure)": [
+   0.5989633475354682,
+   0.8038339029840711
+  ]
+ },
+ "nweighted": {
+  "IS 2010-2017": 0.30975567230177425,
+  "OOS 2018-2026H1": 0.7052682254620474
+ },
+ "verdicts": {
+  "B1 cache ceiling / censoring": true,
+  "B2 look-till-exit clock": false,
+  "B3 aligned-but-dumb clocks": false,
+  "B4 partition dependence": false,
+  "B5 regime subsets": false,
+  "B6 n-weighted D": false,
+  "B7 bootstrap CI": false,
+  "B8 doubled cost": false,
+  "B9 horizon artefact": true,
+  "B10 P3 independence": true
+ },
+ "runtime_s": 7.3
+}
