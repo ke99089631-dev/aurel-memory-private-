@@ -2821,3 +2821,28 @@ Honest gaps logged: the OOS weakening (0.339 → 0.752) is unexplained — prime
 Writes: `findings/2026-12-16.md` (exactly one entry appended), `backlog.md`, `DATA_MAP.md`, 2 scripts, 7 data files — all under `AUREL_RESEARCH/`. Existing caches only, no new M5 scan, no MT5, no network, no orders; executors, port 8793, schtasks untouched; prop and secrets unread. Total compute 16 s.
 2026/12/16  6:45:22.12 done
 ========== 2026/12/16 12:30:07.53 cycle start ==========
+Cycle 115 complete — ran, refuted in-code, and recorded. All numbers are real.
+
+## What I did
+
+**Picked** `c113 §8 ★★ H113-C` (pure exploration / cross-market) — c114 and rf114 were both deepening, and c114 §9 forbids two in a row. Exploration debt: 3 → 2 cycles.
+
+**Question:** is the non-trading-hour variance shrinkage c113 found in gold a *gold* property or a *closure* property — and is the little variance that does accumulate while closed more "public" (common across assets)?
+
+Pre-registered first (`data/c115_prereg.md`), then three scripts, **16.4 s total**, existing npz caches only (XAU/US500/US100 M5). No new scan, no MT5, no orders.
+
+## Results (prereg hit 2/4)
+
+- **P1 HIT** — closure shrinkage is market-general. A 49-hour weekend makes only **5% (gold) to 17% (indices)** of the variance a same-length weekday window makes. French–Roll isn't gold-specific.
+- **P3 HIT (5/6)** — fat closure tails are market-general too. US500's OOS closure kurtosis (+24.4) is *fatter* than gold's (+9.3). The "gold is special because weekends bring macro news" story fails for tails.
+- **P2 MISS** — my predicted null was wrong. Asset identity beats epoch: cross-asset spread 2.0–3.0× vs within-asset temporal spread 1.1–1.6×. **Gold is the quietest.** Survived my own attacks: a denominator-free ρ* *widened* the gap (B1 missed), activity-rate matching left 1.45×/2.56× (B3 missed).
+- **P4 MISS** — |corr| does not rise across the closure.
+
+## The two things worth keeping
+
+**1. The pre-registered counter-argument fired and ate my in-sample window.** Index npz **did not deliver Sunday reopens in 2014–2019** — 56% of weekends stay at Friday's close until Monday ~07:00 UTC (`r==0` rate 0.567 vs gold 0.022 = 24.9×). So the IS cross-asset comparison is contaminated; only OOS (2020+) is honest — there gold's CI doesn't overlap either index. This is a second delivery boundary after cycle22's "nights from 2014", now logged in DATA_MAP with a retro-audit backlog item.
+
+**2. A finding I did not pre-register, so I'm holding it as a hypothesis:** gold×equity correlation **across the closure** is negative in 12/13 years (p=0.0017; Spearman 11/13; 5% trimmed 12/13) — while the matched *weekday* control flips sign in 2020 (negative 2014-19 → positive 2020-25). The safe-haven sign died during trading hours but survives across the closure. Because I found it in the same table that MISSed, I registered a re-test condition (dollar residualization + a pre-registered independent sample) rather than calling it tested.
+
+**No promotion candidate, `PROMOTED.md` unchanged, R never used** (Appendix D2). Writes confined to `AUREL_RESEARCH/` (3 scripts, 8 data, findings/backlog/DATA_MAP). Executors, 8793, schtask untouched; prop and secrets unread.
+2026/12/16 12:47:52.75 done
