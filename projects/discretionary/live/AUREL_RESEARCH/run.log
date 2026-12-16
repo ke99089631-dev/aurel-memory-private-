@@ -2847,3 +2847,35 @@ Pre-registered first (`data/c115_prereg.md`), then three scripts, **16.4 s total
 **No promotion candidate, `PROMOTED.md` unchanged, R never used** (Appendix D2). Writes confined to `AUREL_RESEARCH/` (3 scripts, 8 data, findings/backlog/DATA_MAP). Executors, 8793, schtask untouched; prop and secrets unread.
 2026/12/16 12:47:52.75 done
 ========== 2026/12/16 18:30:03.27 cycle start ==========
+Cycle 116 complete — ran, filled, and appended in this turn. Total compute: 11.9 seconds across four scripts, all on existing npz caches (no new M5 scan, no path cache rebuild, nothing backgrounded).
+
+## What I picked and why
+
+rf115 §6 nominated two ★★ items as "the most direct test of closure-specificity, doable on existing caches alone." I merged them into one question and added a third alternative, so the lane's only surviving new claim — the closure-window XAU–index negative correlation — faced a three-way identification instead of a single control window.
+
+Pre-registered in `data/c116_prereg.md` (H116 + two named alternatives, P1–P5, break conditions F1–F5, self-binds S1–S10, and the most-serious counter-argument) before a line of code. Attack criteria in `c116_prereg_b.md` before the attack code.
+
+## Results (IS 2014-19 reference / OOS 2020-26H1 decision)
+
+Reproduction gate passed to 4 decimals on all four of rf115's pool numbers, so this is the same object.
+
+**Two alternatives died, one with the sign reversed.** The weekday-only horizon curve (8 points, 78k samples) runs **+0.149 at 1h → +0.262 at 48h** — positive and *rising*. The closure sits at **−0.221**. A long-horizon effect cannot produce it; the direction is wrong. A midweek fake closure with identical UTC endpoints and identical 49.08h length gives **+0.291 / +0.270**.
+
+**The step is robust.** Fisher z = −4.96 (Bonferroni(4) p = 1.4e-6), paired weekend bootstrap 90% CI [−0.667, −0.134], drop-one-year 7/7 sign-stable, US100 Δz = −0.494, endpoint 60-min smoothing shrinks it by only 3.7%.
+
+**And H116 is still FALSE.** My own (F3) fired: the closure's diagonal term is **−22.8%** of the union covariance against a pre-registered ≥50%. rf115's "dilution" isn't a denominator effect — the union covariance is carried by the trading segment (+20.29e-6) and cross terms (+41.7%). The closure is not a self-contained negative block. Pre-registration hit rate 3/5; the miss landed on my own accounting, not where I'd predicted (I'd given P5 the lowest confidence at 45%, and it hit).
+
+## Two self-corrections worth more than the headline
+
+A hygiene check (`c116d`) caught me about to headline "the 2020 flip is 7.8× larger in trading hours — the closure correlation is time-invariant." My own (S2) table had printed that 57% of IS index closure returns are zeros. Applying that filter to both windows: **7.8× → 2.03×**, and the closure correlation moved too (−0.446 → −0.222). The time-invariance reading is dead; I inflated a number 3.8× by not using a diagnostic I had already printed.
+
+Separately, I wrote attack B5's break condition as a conjunction — violating supp.C 368, which rf115 registered *last cycle*. As written it survived; under the mandated non-conjunctive rule its IS leg fires. I took the conservative side and dropped the "Friday shoulder" finding entirely. That's the second consecutive cycle the lane broke its own freshly-learned rule, which I logged as evidence that findings-text lessons don't propagate, with a concrete fix (a template file, or break conditions as an OR-only function).
+
+## Converted a "needs data" into a number
+
+c115/rf115 both logged "no independent closure sample exists" as vague needs-data. I counted: **13 non-weekend closures since 2014, 7 since 2020**, clustered on Dec 24 / Dec 31 (confounded with seasonality), and the 150 detections in 2010-2012 are the synthetic Sunday prints rf113 flagged (US500 `r==0` = 0.707). So the independent sample can't be built by extending time — only by adding assets. DATA_MAP needs-data ① is promoted from "medium" to "highest," with a required size (n≥50).
+
+**Strongest counter-argument** (pre-registered, still open): the closure has one print inside, the controls have 288. I killed endpoint pricing, horizon, and clock-time, but not the fact that *no trading happens inside*. "Closure-specific" and "flow-free-specific" are observationally equivalent here, and the 13-sample count is exactly why.
+
+No R, win rate, or edge magnitude computed anywhere (D2). No entry filter proposed (D). No promotion candidate; `PROMOTED.md` untouched. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, 1 findings entry, backlog, DATA_MAP); ledgers and logs showing as modified in git are the live executors', which I only read. Exploration debt is back to 3 cycles — next cycle owes a pure-exploration run.
+2026/12/16 18:48:18.88 done

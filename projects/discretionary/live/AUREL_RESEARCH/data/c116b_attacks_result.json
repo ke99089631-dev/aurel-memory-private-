@@ -1,0 +1,141 @@
+{
+ "B1": {
+  "placebo_same_week (火20→木22)": {
+   "corr_OOS": 0.2906,
+   "n_OOS": 321,
+   "corr_IS": -0.1522,
+   "inside_clo_CI": false
+  },
+  "placebo_next_week (火20→木22)": {
+   "corr_OOS": 0.2697,
+   "n_OOS": 320,
+   "corr_IS": -0.1391,
+   "inside_clo_CI": false
+  }
+ },
+ "F2_fired": false,
+ "B2": {
+  "n": 321,
+  "dz_obs": -0.3935,
+  "ci90": [
+   -0.6668,
+   -0.1335
+  ],
+  "p_one_sided": 0.006,
+  "broken": false
+ },
+ "B3": {
+  "2020": {
+   "n": 280,
+   "corr_clo": -0.1017,
+   "corr_post1": 0.0841,
+   "dz": -0.1863
+  },
+  "2021": {
+   "n": 271,
+   "corr_clo": -0.2209,
+   "corr_post1": 0.1776,
+   "dz": -0.4041
+  },
+  "2022": {
+   "n": 270,
+   "corr_clo": -0.1896,
+   "corr_post1": 0.1198,
+   "dz": -0.3123
+  },
+  "2023": {
+   "n": 269,
+   "corr_clo": -0.2152,
+   "corr_post1": 0.1687,
+   "dz": -0.3888
+  },
+  "2024": {
+   "n": 269,
+   "corr_clo": -0.2227,
+   "corr_post1": 0.1829,
+   "dz": -0.4114
+  },
+  "2025": {
+   "n": 269,
+   "corr_clo": -0.2421,
+   "corr_post1": 0.2365,
+   "dz": -0.4881
+  },
+  "2026": {
+   "n": 298,
+   "corr_clo": -0.3295,
+   "corr_post1": 0.1849,
+   "dz": -0.5293
+  }
+ },
+ "B3_broken": false,
+ "B4": {
+  "var_share_clo": 0.1138,
+  "cs_upper_share": 0.0816,
+  "prereg_misspecified": false,
+  "var_shares": {
+   "pre_1": {
+    "XAU": 0.4739,
+    "US500": 0.5564
+   },
+   "clo": {
+    "XAU": 0.0345,
+    "US500": 0.193
+   },
+   "post_1": {
+    "XAU": 0.3552,
+    "US500": 0.4553
+   }
+  }
+ },
+ "B5": {
+  "IS": {
+   "pre_3": -0.0516,
+   "pre_2": -0.1913,
+   "pre_1": -0.1622,
+   "pre1_lowest": false
+  },
+  "OOS": {
+   "pre_3": 0.2551,
+   "pre_2": 0.2576,
+   "pre_1": -0.0063,
+   "pre1_lowest": true
+  }
+ },
+ "B5_year_pre1_gt_pre2": [
+  2,
+  7
+ ],
+ "B5_broken": false,
+ "B6": {
+  "pre_1": {
+   "corr_OOS": 0.0192,
+   "n": 321,
+   "corr_IS": -0.1367
+  },
+  "clo": {
+   "corr_OOS": -0.2563,
+   "n": 321,
+   "corr_IS": -0.1789
+  },
+  "post_1": {
+   "corr_OOS": 0.2278,
+   "n": 321,
+   "corr_IS": -0.228
+  }
+ },
+ "B6_dz": -0.494,
+ "B6_broken": false,
+ "B7": {
+  "corr_clo_smooth": -0.1723,
+  "corr_post1_smooth": 0.2019,
+  "dz_smooth": -0.3787,
+  "shrink": 0.0374,
+  "broken": false
+ },
+ "B8": {
+  "z_p1_paired": -4.961,
+  "p_two_sided": 3.5013513078128996e-07,
+  "p_bonf4": 1.4005405231251598e-06
+ }
+}
