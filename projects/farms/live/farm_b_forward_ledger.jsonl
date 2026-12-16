@@ -62,3 +62,4 @@
 {"farm": "B-SP500", "entry_time": "2026-12-10 16:15:00+00:00", "side": "SELL", "entry": 7146.75, "risk": 44.37, "R": 0.028, "netR": 0.015, "reason": "TIME", "wtouch": 2, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-11 01:30:07"}
 {"farm": "B-SP500", "entry_time": "2026-10-07 15:00:00+00:00", "side": "SELL", "entry": 7823.75, "risk": 21.82, "R": -1.0, "netR": -1.029, "reason": "SL", "wtouch": 1, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-13 14:00:07"}
 {"farm": "B-SP500", "entry_time": "2026-12-15 15:25:00+00:00", "side": "SELL", "entry": 7044.75, "risk": 45.31, "R": 0.441, "netR": 0.428, "reason": "TIME", "wtouch": 2, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-16 01:00:10"}
+{"farm": "B-SP500", "entry_time": "2026-12-16 19:05:00+00:00", "side": "BUY", "entry": 7039.5, "risk": 42.21, "R": 0.16, "netR": 0.146, "reason": "TIME", "wtouch": 1, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-17 04:30:05"}
