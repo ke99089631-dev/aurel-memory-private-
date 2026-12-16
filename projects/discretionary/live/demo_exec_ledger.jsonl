@@ -172,3 +172,4 @@
 {"kind": "observe", "sid": "S-0785", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3681.302, "tp": 3670.949, "entry_ref": 3675.8, "logged_at": "2026-12-16 17:05:31"}
 {"kind": "observe", "sid": "S-0786", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3674.171, "tp": 3659.578, "entry_ref": 3668.82, "logged_at": "2026-12-16 17:40:28"}
 {"kind": "skip", "sid": "S-0787", "side": "SELL", "mode": "reaccel", "sl": 3668.886, "tp": 3646.374, "entry_ref": 3660.73, "age_known_s": 322, "age_raw_s": 622, "why": "発火が古い>180s (分かってから322s)", "logged_at": "2026-12-16 18:30:22"}
+{"kind": "observe", "sid": "S-0788", "side": "SELL", "wall_kind": "outer", "mode": "reaccel", "sl": 3668.886, "tp": 3646.374, "entry_ref": 3661.38, "logged_at": "2026-12-16 19:00:16"}
