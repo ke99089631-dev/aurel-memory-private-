@@ -2879,3 +2879,4 @@ c115/rf115 both logged "no independent closure sample exists" as vague needs-dat
 
 No R, win rate, or edge magnitude computed anywhere (D2). No entry filter proposed (D). No promotion candidate; `PROMOTED.md` untouched. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, 1 findings entry, backlog, DATA_MAP); ledgers and logs showing as modified in git are the live executors', which I only read. Exploration debt is back to 3 cycles — next cycle owes a pure-exploration run.
 2026/12/16 18:48:18.88 done
+========== 2026/12/17  0:30:02.08 cycle start ==========
