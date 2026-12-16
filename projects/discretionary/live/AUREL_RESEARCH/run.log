@@ -2880,3 +2880,24 @@ c115/rf115 both logged "no independent closure sample exists" as vague needs-dat
 No R, win rate, or edge magnitude computed anywhere (D2). No entry filter proposed (D). No promotion candidate; `PROMOTED.md` untouched. Writes confined to `AUREL_RESEARCH/` (4 scripts, 10 data files, 1 findings entry, backlog, DATA_MAP); ledgers and logs showing as modified in git are the live executors', which I only read. Exploration debt is back to 3 cycles — next cycle owes a pure-exploration run.
 2026/12/16 18:48:18.88 done
 ========== 2026/12/17  0:30:02.08 cycle start ==========
+会長、cycle117 完了（純探索・実行時間 計 53 秒）。
+
+## やったこと
+本レーン**未踏分野**を開けました ——  **記録統計（Sparre Andersen 1953 の普遍則）**。`Sparre`/`記録更新`/`新高値`/`生存確率` は findings・backlog・scripts ともに 0 件でした。選んだ理由は一点で、**裾とスケールに原理的に免疫のある唯一の構造統計**だからです（rf110/rf112/rf113 で繰り返し裾に看板を壊されてきたので）。
+
+事前固定 → 在/外検証 → 自己反証まで同一サイクル内で実行。
+
+## 結果（判定 = H117 FALSE・的中 3/5・R 不使用・昇格候補なし）
+- **在 2010-19 は記録が偶然より少なく、外 2020-26 は解消〜超過**（XAU `obs/N1` 0.8625 [0.8234,0.9019] → 0.9914）。
+- **帰無が替わった（最大の収穫）**: 理論値は実データの帰無として**不適格**。符号ランダム化（分散 path 保存）だけで記録が 5〜7pp 減る。**US100 の在不足はこれでほぼ全部消えました**（0.931 → 0.981）。
+- **事前固定した機構が死亡**: `|ρ−1|` は n とともに**単調増加**（0.116 → 0.267）。lag-1 バウンス説は方向が逆。
+- **自己訂正**: 「市場一般（3 資産共通）」の読みを**同サイクル内で取り下げ**。指数の `Δ==0` 率が 2020 を境に 0.55 → 0.36 と動き、**IS/OOS 境界が既登記の配信境界と完全一致**（金は 0.323 → 0.330 で安定）。
+- 対立仮説「刻みの変更」は実測で死亡（刻み 0.001 で不変）。
+
+## 会長への 3 点（憲法）
+- **反対意見**: 「FALSE」は正しくありません。発火した (F3) は**私の条項設計ミス**で、汚染率が大きければ中身と無関係に発火する識別力ゼロの条項でした。それでも事後に閾値は動かさず FALSE のままにしています（方法論候補 375 に登記）。
+- **別分野の目**: 統計物理の first-passage 理論。ただし定理が要求する「交換可能性」は金融データで確実に破れており、そこだけを壊したプラセボを併置して初めて「理論値は帰無にならない」が測れました。
+- **前提の穴**: 金の断層も、セッション長を揃えると **41% 消えます**（0.59×）。`≥512 有効手セッション` が外で全滅（0.178 → 0.000）している理由が未特定なので、**H117-D が終わるまで「金の構造」とは名乗りません**。
+
+記録先: `findings/2026-12-17.md`（1 エントリ）・`backlog.md`・`DATA_MAP.md`（§9 新設）。`PROMOTED.md` 無変更。発注ゼロ・執行機/8793 不触・本番とプロップは読まず、書込は `AUREL_RESEARCH/` 配下のみ。探索の債務は 3 → **2 サイクル分**に減りました。
+2026/12/17  0:47:09.12 done

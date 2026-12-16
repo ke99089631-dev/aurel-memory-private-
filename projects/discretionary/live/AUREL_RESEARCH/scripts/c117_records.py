@@ -46,9 +46,9 @@ def rec_count(X):
 
 say("## (S1) 解析 Sparre Andersen 値 vs ガウス iid モンテカルロ（記録を 1 本も数える前に）")
 th = {n: sa_records(n) for n in NS}
-mc_n, mc = 30000, {}
-for ch in range(3):
-    G = rng.standard_normal((mc_n // 3, max(NS)))
+mc_n, mc = 300000, {}
+for ch in range(15):
+    G = rng.standard_normal((mc_n // 15, max(NS)))
     S = np.cumsum(G, axis=1); A = np.maximum.accumulate(S, axis=1)
     prev = np.empty_like(S); prev[:, 0] = 0.0; prev[:, 1:] = A[:, :-1]; np.maximum(prev, 0.0, out=prev)
     cr = np.cumsum((S > prev), axis=1)
@@ -164,12 +164,13 @@ for a in ASSETS:
     for n in NS:
         o = analyse(a, n)
         MAIN[f"{a}|{n}"] = o
-        if not o: continue
+        if not o: say(f"| {n} | {th[n]:.3f} | 0 | n/a — 有効窓なし | | | | | | |"); continue
         i, s = o.get("IS"), o.get("OOS")
-        f = lambda x: "—" if x is None else x
-        say(f"| {n} | {th[n]:.3f} | {i['W']:,} | **{i['rho']:.4f}** | [{i['rho_lo']:.4f}, {i['rho_hi']:.4f}] | "
-            f"{s['W']:,} | **{s['rho']:.4f}** | [{s['rho_lo']:.4f}, {s['rho_hi']:.4f}] | "
-            f"{i['n1_rho']:.4f} ±{i['n1_sd']:.4f} | {i['n2_rho']:.4f} ±{i['n2_sd']:.4f} |")
+        cell = lambda d: (f"{d['W']:,} | **{d['rho']:.4f}** | [{d['rho_lo']:.4f}, {d['rho_hi']:.4f}]"
+                          if d else "<10 | n/a | n/a")
+        nul = (f"{i['n1_rho']:.4f} ±{i['n1_sd']:.4f} | {i['n2_rho']:.4f} ±{i['n2_sd']:.4f}"
+               if i and "n1_rho" in i else "n/a | n/a")
+        say(f"| {n} | {th[n]:.3f} | {cell(i)} | {cell(s)} | {nul} |")
     say("")
 R["main"] = MAIN
 
@@ -180,7 +181,25 @@ for a in ASSETS:
     for n in NS:
         o = MAIN.get(f"{a}|{n}")
         if not o or "IS" not in o: continue
-        say(f"| {a} | {n} | {o['IS']['q_th']:.4f} | {o['IS']['q']:.4f} | {o['OOS']['q']:.4f} |")
+        say(f"| {a} | {n} | {o['IS']['q_th']:.4f} | {o['IS']['q']:.4f} | "
+            f"{o['OOS']['q']:.4f} |" if "OOS" in o else
+            f"| {a} | {n} | {o['IS']['q_th']:.4f} | {o['IS']['q']:.4f} | n/a |")
+say("")
+
+say("## 2b. IS/OOS の比較可能性 — セッションあたり「有効な手」の数（n=512 の OOS が消えた理由）")
+say("| 資産 | 時代 | セッション数 | 有効手/セッション 中央値 | ≥256 の割合 | ≥512 の割合 |")
+say("|---|---|---|---|---|---|")
+for a in ASSETS:
+    D = DD[a]; idx = np.flatnonzero(~D["zero"]); g = D["grp"][idx]
+    cnt = np.bincount(g, minlength=D["grp"][-1]+1)
+    # 各群の代表時刻 = 最初の非ゼロ増分の時刻
+    first_t = np.full(len(cnt), -1, dtype=np.int64)
+    uniq, pos = np.unique(g, return_index=True); first_t[uniq] = D["td"][idx[pos]]
+    for era, mk in [("IS", (first_t > 0) & (first_t < T_SPLIT)), ("OOS", first_t >= T_SPLIT)]:
+        c = cnt[mk]
+        say(f"| {a} | {era} | {len(c):,} | {int(np.median(c)):,} | {(c>=256).mean():.3f} | {(c>=512).mean():.3f} |")
+        R.setdefault("session_len", {})[f"{a}|{era}"] = dict(
+            n=int(len(c)), med=float(np.median(c)), ge256=float((c>=256).mean()), ge512=float((c>=512).mean()))
 say("")
 
 say("## 3. (F3) 同点人工物の感度 — 生 bar 版（Δ==0 を落とさない）・XAU")
@@ -191,26 +210,36 @@ for n in NS:
     o = analyse("XAU", n, compress=False, B_null=0)
     RAW[str(n)] = o
     c = MAIN[f"XAU|{n}"]
-    say(f"| {n} | {c['IS']['rho']:.4f} | {o['IS']['rho']:.4f} | {o['IS']['rho']-c['IS']['rho']:+.4f} | "
-        f"{c['OOS']['rho']:.4f} | {o['OOS']['rho']:.4f} | {o['OOS']['rho']-c['OOS']['rho']:+.4f} |")
+    row = [str(n)]
+    for w in ["IS", "OOS"]:
+        if o and c and o.get(w) and c.get(w):
+            row += [f"{c[w]['rho']:.4f}", f"{o[w]['rho']:.4f}", f"{o[w]['rho']-c[w]['rho']:+.4f}"]
+        else:
+            row += ["n/a", "n/a", "n/a"]
+    say("| " + " | ".join(row) + " |")
 R["raw_bar"] = RAW
 say("")
 
 # ---------------------------------------------------------------- 事前固定の判定
 say("## 4. 事前固定の判定（c117_prereg.md §4・§5 を数字が出た後に書き換えない）")
-X = lambda n, w="IS", a="XAU": MAIN[f"{a}|{n}"][w]
-p1 = all(X(n)["rho"] < 1.0 for n in NS)
-p2 = sum(abs(X(n, "OOS")["rho"] - 1) < abs(X(n, "IS")["rho"] - 1) for n in NS)
-p3 = all(abs(X(n)["n1_rho"] - 1) <= 0.02 for n in NS)
-p4 = len(set(np.sign(MAIN[f"{a}|128"]["IS"]["rho"] - 1) for a in ASSETS)) == 1
-dev = [abs(X(n)["rho"] - 1) for n in NS]
+X = lambda n, w="IS", a="XAU": (MAIN.get(f"{a}|{n}") or {}).get(w)
+AV = [n for n in NS if X(n) and X(n, "OOS")]      # 両窓で測れた n（測れない n は (F4) により判定外）
+say(f"**測定可能だった n = {AV}**（残りは有効窓数不足 ⇒ (F4) により当該 n の verdict を名乗らない）")
+say("")
+p1 = all(X(n)["rho"] < 1.0 for n in AV)
+p2 = sum(abs(X(n, "OOS")["rho"] - 1) < abs(X(n)["rho"] - 1) for n in AV)
+p3 = all(abs(X(n)["n1_rho"] - 1) <= 0.02 for n in AV)
+p4 = len(set(np.sign((X(128, "IS", a) or {"rho": 1})["rho"] - 1) for a in ASSETS)) == 1
+dev = [abs(X(n)["rho"] - 1) for n in AV]
 p5 = all(dev[i] >= dev[i+1] for i in range(len(dev)-1))
-f1 = all(X(n)["rho"] >= 1.0 and X(n, "OOS")["rho"] >= 1.0 for n in [128, 256, 512])
+f1 = all(X(n)["rho"] >= 1.0 and X(n, "OOS")["rho"] >= 1.0 for n in AV if n >= 128)
 f2 = any((np.sign(X(n)["n1_rho"]-1) == np.sign(X(n)["rho"]-1)) and
-         (abs(X(n)["n1_rho"]-1) >= 0.5*abs(X(n)["rho"]-1)) for n in NS)
-f3 = any(abs(RAW[str(n)]["IS"]["rho"] - X(n)["rho"]) > abs(X(n)["rho"] - 1) for n in NS)
+         (abs(X(n)["n1_rho"]-1) >= 0.5*abs(X(n)["rho"]-1)) for n in AV)
+f3 = any(RAW.get(str(n)) and RAW[str(n)].get("IS") and
+         abs(RAW[str(n)]["IS"]["rho"] - X(n)["rho"]) > abs(X(n)["rho"] - 1) for n in AV)
 f4 = (X(128)["W"] < 200) or (X(128, "OOS")["W"] < 200)
-for k, v, d in [("P1", p1, "XAU IS で ρ_R<1 が 5/5"), ("P2", p2 >= 4, f"OOS のほうが 1 に近い点数 = {p2}/5"),
+for k, v, d in [("P1", p1, f"XAU IS で ρ_R<1 が {sum(X(n)['rho']<1 for n in AV)}/{len(AV)}"),
+                ("P2", p2 >= 4, f"OOS のほうが 1 に近い点数 = {p2}/{len(AV)}"),
                 ("P3", p3, "N1 の ρ が全 n で 1±0.02"), ("P4", p4, "IS n=128 で 3 資産同符号"),
                 ("P5", p5, "|ρ−1| が n について単調減少")]:
     say(f"- **{k} = {'HIT' if v else 'MISS'}** — {d}")
