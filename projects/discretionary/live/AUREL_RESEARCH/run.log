@@ -2820,3 +2820,4 @@ Honest gaps logged: the OOS weakening (0.339 → 0.752) is unexplained — prime
 
 Writes: `findings/2026-12-16.md` (exactly one entry appended), `backlog.md`, `DATA_MAP.md`, 2 scripts, 7 data files — all under `AUREL_RESEARCH/`. Existing caches only, no new M5 scan, no MT5, no network, no orders; executors, port 8793, schtasks untouched; prop and secrets unread. Total compute 16 s.
 2026/12/16  6:45:22.12 done
+========== 2026/12/16 12:30:07.53 cycle start ==========
