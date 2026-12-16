@@ -14913,3 +14913,5 @@
 {"kind": "update", "target": "S-0790", "logged_at": "2026-12-16 22:45:15", "reaccel": {"retest_time": 1797428400, "retest_jst": "2026-12-16 22:40", "retest_tol": 1.36, "status": "waiting"}, "reaccel_frozen": true}
 {"kind": "update", "target": "S-0790", "logged_at": "2026-12-16 22:50:02", "waiting_resolved": true, "entry": 3635.9, "entry_time": 1797428700, "entry_jst": "2026-12-16 22:45", "status": "closed", "mfe_R": 0.0, "mae_R": 2.52, "hold_bars": 0, "exit": 3639.263, "exit_reason": "SL", "R": -1.0, "exit_time": 1797428700, "outcome": "ダマシ"}
 {"kind": "update", "target": "S-0790", "logged_at": "2026-12-16 22:50:02", "reaccel": {"retest_time": 1797428400, "retest_jst": "2026-12-16 22:40", "retest_tol": 1.36, "status": "invalid", "why": "リテスト中に終値が構造の外"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0789", "logged_at": "2026-12-16 23:10:10", "waiting_resolved": true, "status": "no_retest"}
+{"kind": "update", "target": "S-0790", "logged_at": "2026-12-16 23:12:55", "slip_src": "tick-sim L=1s", "spread_pt": 0.16, "slip_pt": -0.41, "sl_slip_pt": 0.017}
