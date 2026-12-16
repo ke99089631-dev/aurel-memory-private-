@@ -1,0 +1,309 @@
+{
+ "A6": {
+  "mtimes": {
+   "c115_prereg.md": "2026-12-16T12:34:41.422797",
+   "c115a_closure_crossasset_result.md": "2026-12-16T12:37:15.233212",
+   "rf115_prereg.md": "2026-12-16T15:34:57.221171",
+   "rf115a_sign_break_result.md": "2026-12-16T15:40:55.531762",
+   "c116_prereg.md": "2026-12-16T18:33:41.827818",
+   "c116a_boundary_profile_result.md": "2026-12-16T18:36:58.914165",
+   "rf115b_contrast_split_tails_result.md": "2026-12-16T15:41:33.565026"
+  },
+  "c116_quotes_oos_value": true,
+  "rf115_precomputed_contrast": true,
+  "broken": true
+ },
+ "A7": {
+  "family": {
+   "c115a_closure_crossasset_result.json": 87,
+   "c115b_attacks_result.json": 48,
+   "c115c_endpoint_and_rank_result.json": 3,
+   "c116a_boundary_profile_result.json": 17,
+   "c116b_attacks_result.json": 34,
+   "c116c_holiday_probe_result.json": 2,
+   "c116d_era_clean_result.json": 8,
+   "rf115a_sign_break_result.json": 38,
+   "rf115b_contrast_split_tails_result.json": 27,
+   "rf115c_dollar_noise_regime_result.json": 9,
+   "rf115d_selfbreak_a4_result.json": 16
+  },
+  "M": 289,
+  "p_boot_2s": 0.01776,
+  "p_boot_1s": 0.005,
+  "bonf_M_1s": 1.0,
+  "broken": true
+ },
+ "A8": {
+  "measured_index_spread_bp": 0.8180076241363956,
+  "rows": {
+   "1": {
+    "sd_x_bp": 1.7000000000000002,
+    "sd_y_bp": 0.4090038120681978,
+    "corr_clo_med": -0.22,
+    "dz_med": -0.3928,
+    "frac_dz_neg": 1.0
+   },
+   "2": {
+    "sd_x_bp": 3.4000000000000004,
+    "sd_y_bp": 0.8180076241363956,
+    "corr_clo_med": -0.2184,
+    "dz_med": -0.391,
+    "frac_dz_neg": 1.0
+   },
+   "4": {
+    "sd_x_bp": 6.800000000000001,
+    "sd_y_bp": 1.6360152482727912,
+    "corr_clo_med": -0.2116,
+    "dz_med": -0.3833,
+    "frac_dz_neg": 1.0
+   }
+  },
+  "broken": false
+ },
+ "A9": {
+  "blocks": {
+   "vix": {
+    "0": {
+     "n": 106,
+     "corr_clo": -0.55,
+     "corr_post1": 0.1577,
+     "dz": -0.7775,
+     "ci90": [
+      -1.0845,
+      -0.4036
+     ],
+     "includes_0": false
+    },
+    "1": {
+     "n": 108,
+     "corr_clo": 0.0117,
+     "corr_post1": 0.0808,
+     "dz": -0.0693,
+     "ci90": [
+      -0.4585,
+      0.2667
+     ],
+     "includes_0": true
+    },
+    "2": {
+     "n": 107,
+     "corr_clo": -0.3159,
+     "corr_post1": 0.2318,
+     "dz": -0.5631,
+     "ci90": [
+      -0.9978,
+      -0.1481
+     ],
+     "includes_0": false
+    }
+   },
+   "gap": {
+    "0": {
+     "n": 107,
+     "corr_clo": 0.1307,
+     "corr_post1": 0.0852,
+     "dz": 0.046,
+     "ci90": [
+      -0.19,
+      0.2444
+     ],
+     "includes_0": true
+    },
+    "1": {
+     "n": 107,
+     "corr_clo": 0.0475,
+     "corr_post1": 0.1152,
+     "dz": -0.0682,
+     "ci90": [
+      -0.3452,
+      0.1763
+     ],
+     "includes_0": true
+    },
+    "2": {
+     "n": 107,
+     "corr_clo": -0.2663,
+     "corr_post1": 0.2135,
+     "dz": -0.4897,
+     "ci90": [
+      -0.8541,
+      -0.1334
+     ],
+     "includes_0": false
+    }
+   },
+   "era": {
+    "0": {
+     "n": 91,
+     "corr_clo": -0.4107,
+     "corr_post1": 0.2935,
+     "dz": -0.7388,
+     "ci90": [
+      -1.3252,
+      -0.261
+     ],
+     "includes_0": false
+    },
+    "1": {
+     "n": 103,
+     "corr_clo": -0.5007,
+     "corr_post1": 0.336,
+     "dz": -0.8998,
+     "ci90": [
+      -1.3207,
+      -0.3119
+     ],
+     "includes_0": false
+    },
+    "2": {
+     "n": 127,
+     "corr_clo": 0.0496,
+     "corr_post1": -0.0695,
+     "dz": 0.1192,
+     "ci90": [
+      -0.223,
+      0.3591
+     ],
+     "includes_0": true
+    }
+   }
+  },
+  "n_flip": 2,
+  "n_includes0": 4,
+  "one_block_dominates": true,
+  "broken": true
+ },
+ "A11": {
+  "lag_family": {
+   "-5": {
+    "n": 316,
+    "corr_clo": 0.178,
+    "frac_of_obs": -0.807,
+    "corr_post1": 0.0271,
+    "dz": 0.1528
+   },
+   "-4": {
+    "n": 317,
+    "corr_clo": -0.0007,
+    "frac_of_obs": 0.003,
+    "corr_post1": -0.023,
+    "dz": 0.0223
+   },
+   "-3": {
+    "n": 318,
+    "corr_clo": 0.0331,
+    "frac_of_obs": -0.15,
+    "corr_post1": 0.0826,
+    "dz": -0.0497
+   },
+   "-2": {
+    "n": 319,
+    "corr_clo": 0.0079,
+    "frac_of_obs": -0.036,
+    "corr_post1": 0.0255,
+    "dz": -0.0176
+   },
+   "-1": {
+    "n": 320,
+    "corr_clo": -0.047,
+    "frac_of_obs": 0.213,
+    "corr_post1": -0.0215,
+    "dz": -0.0255
+   },
+   "1": {
+    "n": 320,
+    "corr_clo": -0.1952,
+    "frac_of_obs": 0.885,
+    "corr_post1": 0.0274,
+    "dz": -0.2252
+   },
+   "2": {
+    "n": 319,
+    "corr_clo": -0.103,
+    "frac_of_obs": 0.467,
+    "corr_post1": 0.0358,
+    "dz": -0.1391
+   },
+   "3": {
+    "n": 318,
+    "corr_clo": -0.0349,
+    "frac_of_obs": 0.158,
+    "corr_post1": 0.033,
+    "dz": -0.068
+   },
+   "4": {
+    "n": 317,
+    "corr_clo": -0.0219,
+    "frac_of_obs": 0.099,
+    "corr_post1": -0.002,
+    "dz": -0.0199
+   },
+   "5": {
+    "n": 316,
+    "corr_clo": -0.0415,
+    "frac_of_obs": 0.188,
+    "corr_post1": 0.0805,
+    "dz": -0.1222
+   }
+  },
+  "lag_hits_ge60pct": 1,
+  "A11a_broken": false,
+  "freq": {
+   "9": {
+    "hi_corr_clo": -0.1837,
+    "hi_corr_post1": 0.1467,
+    "hi_dz": -0.3336,
+    "ci90": [
+     -0.5935,
+     -0.0842
+    ],
+    "includes_0": false,
+    "lo_corr_clo": -0.3071,
+    "n": 321
+   },
+   "13": {
+    "hi_corr_clo": -0.2321,
+    "hi_corr_post1": 0.1307,
+    "hi_dz": -0.3678,
+    "ci90": [
+     -0.6463,
+     -0.1186
+    ],
+    "includes_0": false,
+    "lo_corr_clo": -0.3562,
+    "n": 321
+   },
+   "25": {
+    "hi_corr_clo": -0.1806,
+    "hi_corr_post1": 0.1495,
+    "hi_dz": -0.3333,
+    "ci90": [
+     -0.612,
+     -0.079
+    ],
+    "includes_0": false,
+    "lo_corr_clo": -0.4379,
+    "n": 321
+   }
+  },
+  "A11b_broken": false,
+  "A11c_broken": false,
+  "broken": false
+ },
+ "A12": {
+  "kurt_x": 12.061,
+  "kurt_y": 41.452,
+  "nu": 4.5,
+  "frac_normal": 0.06333333333333334,
+  "frac_t": 0.2866666666666667,
+  "verdict": "A4_INCONCLUSIVE"
+ },
+ "verdicts_b": {
+  "A6": "BROKEN",
+  "A7": "BROKEN",
+  "A8": "SURVIVED",
+  "A9": "BROKEN",
+  "A11": "SURVIVED",
+  "A12": "A4_INCONCLUSIVE"
+ }
+}

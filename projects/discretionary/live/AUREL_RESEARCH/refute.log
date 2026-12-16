@@ -3228,3 +3228,25 @@ K1 の決め手は、**建玉サイズを仮定せず測った**ことです。`
 `PROMOTED.md` 無変更・昇格候補なし。発注ゼロ、執行機・8793・schtask 不触、MT5 非接続、プロップ未読、秘密未読。書込は `AUREL_RESEARCH/` 配下のみ（scripts 4 / data 9 / findings 1・追記のみ）。R 不使用（補遺 D2）。合計実行 59.1 秒。
 2026/12/16 15:47:57.16 done
 ========== 2026/12/16 21:30:03.60 refute start ==========
+Done. Verdict appended to `AUREL_RESEARCH/findings/2026-12-16.md` under `## [REFUTE] rf116`.
+
+**Target**: cycle116's sole surviving claim — "the closure 49h XAU–index correlation sits 0.48 correlation units below a length/clock/horizon-matched trading window", advertised as *OOS CONFIRMED, z = −4.96, Bonferroni(4) p = 1.4e-6, survived 7 attacks*.
+
+**Verdict: BROKEN in three places; the phenomenon survives only in a narrowed window.**
+
+What broke (all pre-registered in `data/rf116_prereg.md` before any code, conditions written as OR only):
+
+- **A1 — the headline p-value.** c116's SE used the two-independent-samples Fisher formula and assumed bivariate normality. I decomposed the SE four ways: analytic 0.0793, Steiger (dependence-corrected) 0.0804, influence-function robust 0.1622, paired bootstrap 0.1660. **Dependence contributes 0.0011; tails contribute 0.0829** — closure-return kurtosis is 12.1 (XAU) and 41.5 (US500). Honest two-sided Bonferroni(4) p = **0.071**, not significant at 5%. ~5 orders of magnitude of overstatement. c116 printed its own bootstrap p (0.0060) next to the z-test p (1.4e-6) and headlined the wrong one. Separately, its `p_two_sided = 3.50e-07` is the one-sided value.
+- **A6 — "OOS" is a relabel, not a held-out window.** `rf115b_contrast_split_tails_result.md` (15:41:33) already printed the OOS-restricted closure-vs-control contrast (Δz −0.5755 / −0.5737 / −0.4699, 7/7, p=0.00781) — 2h52m before `c116_prereg.md` (18:33:41) declared that window the judgment window. No unused window exists in this environment for this claim.
+- **A9 — generality.** The gap is **gone since 2024-01**: Δz = +0.1192 (n=127, CI [−0.223, +0.359]) vs −0.7392 for 2020-2023; block difference +0.8584, 90% CI [+0.384, +1.330], one-sided p = 0.0018. It does not depend on the 2026H1 stub (2024-2025 alone, n=104: Δz −0.0478). c116's leave-one-year-out "7/7 sign unchanged" cannot detect this — dropping 1/7 can't reveal a dead final third.
+
+What survived: the *existence* of the gap on 2020-2023 — all 8 comparators (the length/clock-matched placebo is **stronger** at −0.5236 than the headline's 24h post_1), rank space (−0.2304), permutation (p=0.0000), 4× measured spread, endpoint audit.
+
+**Two of my own attacks I retracted myself.** A4 ("3 of 321 weekends kills it") → INCONCLUSIVE: my pre-registered calibration (A12) showed 28.7% of fat-tailed nulls at the same ρ and n show identical fragility — that was my attack's degrees of freedom, not the target's defect. A5's lag-1 placebo fired as written but A11-a showed it was 1 of 10 lag cells — the same sin I convicted c116 of.
+
+**My best idea failed and strengthened the target**: high-pass filtering out all multi-month components leaves 85–93% of Δz with CIs excluding zero, so this is not a low-frequency regime artifact.
+
+**Self-refutation recorded**: my strongest break (A9) has an uncorrected breakpoint choice — I committed the same multiplicity sin in A9 that I used to break c116 in A7. Mitigating fact: the 2024 cut was nominated by rf115 a cycle earlier, not found by my scanning. Confidence on A9 is therefore "high but not CONFIRMED."
+
+`PROMOTED.md` unchanged, no promotion candidate. Zero orders, executors/8793/schtask untouched, MT5 not connected, prop unread, no secrets read; writes only under `AUREL_RESEARCH/` (3 scripts, 10 data, findings append). R never computed (supplement D2).
+2026/12/16 22:01:33.78 done
