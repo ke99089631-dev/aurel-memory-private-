@@ -63,7 +63,13 @@ def build():
         src = fires.get(sid, {})
         a = arch.get(sid, {})
         c = closes.get(sid, {})
-        ent, sl, side = src.get("entry"), src.get("sl"), src.get("side")
+        # ★2026-12-17 修正(第二の主体の指摘): 入口は「発火台帳の予定値」ではなく
+        #   デモの実約定値(live の fill_price)と実際に送った損切り値を使う。
+        #   予定値で採点すると、滑った分だけ成績が実際と違う方向にずれる。
+        lv = live.get(sid, {})
+        ent = lv.get("fill_price") or src.get("entry")
+        sl = lv.get("sl") or src.get("sl")
+        side = lv.get("side") or src.get("side")
         ex = c.get("exit") or a.get("exit")
         risk = abs(ent - sl) if (ent and sl) else None
         R = None
@@ -71,7 +77,8 @@ def build():
             R = (ex - ent) / risk if side == "BUY" else (ent - ex) / risk
         ts = pd.Timestamp(int(sid.split("-")[1]), unit="s", tz="UTC").tz_convert("Asia/Tokyo")
         rows.append({"sid": sid, "ts": ts, "month": ts.strftime("%Y-%m"), "side": side,
-                     "reason": c.get("reason") or a.get("reason"), "risk_px": risk, "R": R})
+                     "reason": c.get("reason") or a.get("reason"), "risk_px": risk, "R": R,
+                     "usd": a.get("profit")})
     df = pd.DataFrame(rows).sort_values("ts").reset_index(drop=True) if rows else pd.DataFrame()
     open_sids = [s for s in live if s not in arch and s not in closes]
     return df, fires, live, skips, open_sids
@@ -93,12 +100,15 @@ def main():
         P("決済の記録がまだ無い。")
     else:
         g = df[df["R"].notna()]
-        P("| 月 | 本数 | 勝ち | 1本あたりR | 合計R |")
-        P("|---|---|---|---|---|")
+        P("| 月 | 本数 | 勝ち | 1本あたりR | 合計R | **デモ実損益(USD)** |")
+        P("|---|---|---|---|---|---|")
         for m, x in g.groupby("month"):
-            P("| %s | %d | %d | %+.3f | %+.2f |" % (m, len(x), int((x["R"] > 0).sum()), x["R"].mean(), x["R"].sum()))
-        P("| **通算** | **%d** | **%d** | **%+.3f** | **%+.2f** |" % (
-            len(g), int((g["R"] > 0).sum()), g["R"].mean(), g["R"].sum()))
+            P("| %s | %d | %d | %+.3f | %+.2f | **%+.2f** |" % (
+                m, len(x), int((x["R"] > 0).sum()), x["R"].mean(), x["R"].sum(), x["usd"].fillna(0).sum()))
+        P("| **通算** | **%d** | **%d** | **%+.3f** | **%+.2f** | **%+.2f** |" % (
+            len(g), int((g["R"] > 0).sum()), g["R"].mean(), g["R"].sum(), g["usd"].fillna(0).sum()))
+        P("")
+        P("★採点の正本は**右端の金額**(2026-12-17)。Rは診断用。R と 金額 で符号が食い違うことがある。")
         P("")
         # 連敗・連勝
         s = (g["R"] <= 0).astype(int).tolist()

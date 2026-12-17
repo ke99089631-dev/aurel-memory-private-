@@ -1234,3 +1234,5 @@
 {"id": "TF-0196", "kind": "tf", "tf": 15, "logged_at": "2026-12-17 19:20:01", "btime": 1797502500, "bjst": "2026-12-17 19:15", "dir": 1, "side": "BUY", "wall": 3686.83, "width": 73.27, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0195", "logged_at": "2026-12-17 19:25:06", "status": "retest", "rtime": 1797502800, "rjst": "2026-12-17 19:20", "rlo": 3683.81, "rhi": 3687.11}
 {"kind": "update", "target": "TF-0196", "logged_at": "2026-12-17 19:35:31", "status": "retest", "rtime": 1797503400, "rjst": "2026-12-17 19:30", "rlo": 3674.57, "rhi": 3678.21}
+{"kind": "update", "target": "TF-0195", "logged_at": "2026-12-17 19:40:10", "status": "no_resume"}
+{"kind": "update", "target": "TF-0196", "logged_at": "2026-12-17 19:50:27", "status": "no_resume"}

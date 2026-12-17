@@ -84,6 +84,13 @@ def _resample(bars5, bar_min):
             else:
                 cur[2] = max(cur[2], b["high"]); cur[3] = min(cur[3], b["low"]); cur[4] = b["close"]
         if cur is not None: rows.append(tuple(cur))
+        # ★2026-12-17 修正(第二の主体が発見・AURELが検算): 最後の束は形成途中のことがある。
+        #   5分足側は形成中の最終足を落としているのに、束ねた後の最終足を落としていなかったため、
+        #   「開始から5分しか経っていない15分足」でブレイクを認定できる状態だった
+        #   (setup_engine_15m.py:63 は最初から落としている＝同じ名前で測定条件が違っていた)。
+        #   直すのは前向きのみ。過去の記録は壊れた物差しで測った物として残す。
+        if rows and bars5 and (int(bars5[-1]["time"]) + 300) < rows[-1][0] + slot:
+            rows.pop()
     t = np.array([r[0] for r in rows]); o = np.array([r[1] for r in rows], float)
     h = np.array([r[2] for r in rows], float); l = np.array([r[3] for r in rows], float)
     c = np.array([r[4] for r in rows], float)
