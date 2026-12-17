@@ -48,3 +48,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem touch2sb (chairman main recipe) demo score - this lane had no daily table until 2026-12-17. Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" t2sb_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Order tickets - proof the order was decided BEFORE the fill bar (2026-12-17 chairman GO). Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" order_ticket.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1

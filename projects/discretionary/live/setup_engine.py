@@ -687,6 +687,15 @@ def sync_once(n_bars=None):
         frozen_upd += _advance_open(recs, m5, f, now0)
         frozen_upd += _advance_chase(recs, m5, f, now0)
         frozen_upd += _advance_reaccel(recs, m5, f, now0)
+    # ★注文票（2026-12-17 会長GO）: 待ち状態の再加速について「次の足に出す逆指値」を壁時計つきで
+    #   別ファイルに残す＝「注文の前に決めた」証拠。判定も撃ち方も記帳も1つも変えない・追記のみ・
+    #   例外は order_ticket 側で握りつぶす（紙の記帳と執行を絶対に止めない）。
+    try:
+        import order_ticket
+        order_ticket.emit(recs, m5, LEDGER, {"pad": REACCEL_PAD, "min_sl": MIN_SL_W,
+                                             "min_tp": MIN_TP_W, "trig_spread": TRIG_SPREAD})
+    except Exception as e:
+        sys.stderr.write("ticket err: %s\n" % e)
     # ★台帳の続きから走査する。取得窓(2000本)が時間とともにずれても、過去に「新規」が湧かないように。
     #   未決着(open/waiting)があればその最初のブレイクから再評価。無ければ最後の記録の直後から。
     start_t = None
