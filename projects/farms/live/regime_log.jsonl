@@ -25,3 +25,4 @@
 {"ts": "2026-12-16T23:19:08", "gold_er": 0.0658, "gold_regime": "chop", "gold_favorable": true, "us100_er": 0.0966, "us100_regime": "chop", "us100_favorable": false}
 {"ts": "2026-12-16T23:49:10", "gold_er": 0.0591, "gold_regime": "chop", "gold_favorable": true, "us100_er": 0.0867, "us100_regime": "chop", "us100_favorable": false}
 {"ts": "2026-12-17T00:19:09", "gold_er": 0.0515, "gold_regime": "chop", "gold_favorable": true, "us100_er": 0.0739, "us100_regime": "chop", "us100_favorable": false}
+{"ts": "2026-12-17T00:49:12", "gold_er": 0.0473, "gold_regime": "chop", "gold_favorable": true, "us100_er": 0.1021, "us100_regime": "chop", "us100_favorable": false}
