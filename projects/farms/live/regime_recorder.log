@@ -74,3 +74,4 @@ TypeError: 'NoneType' object is not subscriptable
 [regime] 2026-12-17T20:49:09 金ER=0.1073(chop) US100ER=0.2303(trend)
 [regime] 2026-12-17T21:19:09 金ER=0.0813(chop) US100ER=0.2184(trend)
 [regime] 2026-12-17T21:49:08 金ER=0.0701(chop) US100ER=0.198(trend)
+[regime] 2026-12-17T22:19:08 金ER=0.0582(chop) US100ER=0.2249(trend)
