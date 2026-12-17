@@ -1410,3 +1410,1183 @@ Traceback (most recent call last):
     self._sock.sendall(b)
 ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
 ----------------------------------------
+--------------------------------------------------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 56843)
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 51927)
+
+Exception occurred during processing of request from Traceback (most recent call last):
+('100.73.107.61', 51935)
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+ ('100.73.107.61', 53016)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 51858)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 51926)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 61940)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 49899)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 49902)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 61941)
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 49903)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 49897)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 53512)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 55209)
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 56221)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+----------------------------------------
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 50117)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 54712)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 50446)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1305, in do_GET
+    self._send(200, json.dumps(build_tick(), ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 59230)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 51337)----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 59229)
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 52426)
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 52425)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 52434)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 57469)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 57495)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 59231)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 57574)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 59235)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.73.107.61', 57575)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1286, in _send
+    self.wfile.write(body)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.95.10.46', 59559)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1309, in do_GET
+    self._send(200, json.dumps(build_stats(), ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 確立された接続がホスト コンピューターのソウトウェアによって中止されました。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('100.95.10.46', 54157)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1303, in do_GET
+    self._send(200, json.dumps(data, ensure_ascii=False), "application/json; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] 既存の接続はリモート ホストに強制的に切断されました。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1342, in do_GET
+    self._send(500, "err: %s" % e, "text/plain; charset=utf-8")
+  File "C:\Users\user\.aurel\memory\projects\discretionary\live\serve_chart.py", line 1285, in _send
+    self.end_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] 既存の接続はリモート ホストに強制的に切断されました。
+----------------------------------------
