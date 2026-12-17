@@ -211,12 +211,20 @@ def _reaccel_from(o, h, l, c, idx, ib, side, wall, sl_base, tp, n):
     ext = h[j] if sell else l[j]
     k_last = min(j + REACCEL_BARS, n - 1)
     for k in range(j + 1, k_last + 1):
-        if (sell and c[k] >= sl_base) or ((not sell) and c[k] <= sl_base):
-            out["status"] = "invalid"; out["why"] = "リテスト中に終値が構造の外"
-            return out
         trig = l[k - 1] if sell else h[k - 1]
         # ★2026-10-26: 買いは ask(=bid+TRIG_SPREAD) がトリガーに届けば約定扱い。売りは bid 発動なので従来どおり。
-        if (sell and l[k] < trig) or ((not sell) and h[k] + TRIG_SPREAD > trig):
+        fired = (sell and l[k] < trig) or ((not sell) and h[k] + TRIG_SPREAD > trig)
+        # ★2026-12-18 会長GO「直す」: 崩壊(終値が構造の外)の判定を、トリガーが発動しなかった足にだけ適用する。
+        #   理由＝逆指値は足の途中で発動し、終値は足が閉じるまで分からない。前の順番では「同じ足で
+        #   発動と崩壊が両方起きた本」を撃たなかったことにしていた＝紙が負けを記帳し損ねる向きの誤差。
+        #   実測(2026-12-18 ticket_replay_audit): 25日の窓で2本(S-0739/S-0775)・どちらも -1.00R の負け。
+        #   前向きのみ（確定済みの記録は REACCEL_DONE で触らない）。撃ち方・建値・SL・TPは1つも変えていない。
+        if (not fired) and ((sell and c[k] >= sl_base) or ((not sell) and c[k] <= sl_base)):
+            out["status"] = "invalid"; out["why"] = "リテスト中に終値が構造の外"
+            return out
+        if fired:
+            if (sell and c[k] >= sl_base) or ((not sell) and c[k] <= sl_base):
+                out["same_bar_order"] = True     # 発動と崩壊が同じ足＝前の版なら撃たなかった事にしていた本
             entry = float(trig)
             sl = max(sl_base, ext + REACCEL_PAD) if sell else min(sl_base, ext - REACCEL_PAD)
             sl = max(sl, entry + MIN_SL_W) if sell else min(sl, entry - MIN_SL_W)   # 最小SL幅フロア(会長委任 2026-09-30・建値基準)
