@@ -30,3 +30,4 @@ Traceback (most recent call last):
 TypeError: 'NoneType' object is not subscriptable
 [regime] 2026-12-16T23:19:08 金ER=0.0658(chop) US100ER=0.0966(chop)
 [regime] 2026-12-16T23:49:10 金ER=0.0591(chop) US100ER=0.0867(chop)
+[regime] 2026-12-17T00:19:09 金ER=0.0515(chop) US100ER=0.0739(chop)
