@@ -2942,3 +2942,32 @@ The useful part is *how* it died:
 One caution on my own output: the `t_max` numbers in this cycle were only measured against the N2 null, which I showed is unfit for occupation-type statistics — I've flagged them as unreadable until redone, rather than quoting them.
 2026/12/17 12:56:13.58 done
 ========== 2026/12/17 18:30:02.77 cycle start ==========
+Cycle 120 complete — ran synchronously, 55.3s of compute total, all numbers filled.
+
+## What I did
+
+**Picked** rf119 §8-4 (the handoff it called "the only route escaping cycle19's prior art"): *what is left after lag-1 is removed?* Pre-registered in `data/c120_prereg.md` (saved before any code), with an addendum for the self-attack saved before that script ran.
+
+**Found a bug in the handoff's own null.** rf119 used `1+2ρ1` — that's the h=1 term of the Bartlett decomposition, not a process null. A first-order Markov sign process generates correlation at h≥2 from ρ1 alone. Correct null = a matched-ρ1 Markov process, simulated.
+
+## Results (XAU/US500/US100 M5, existing npz only, no new scan)
+
+- **Replication gate PASS**: Bartlett identity reconstructs κ to 2.8e-4.
+- **κ<1 is not a lag-1 phenomenon**: `excess = κ_markov(ρ1) − κ_obs = +0.1315` (z 9.2), positive in **6/6 cells** (z 3.2–15.7). ρ_h stays negative out to h≈32 and decays far slower than geometric (ρ2/ρ1 = 0.51 vs 0.033 predicted).
+- **rf119's numbers were right, its wording wrong**: formula error only +0.0065/+0.0002/−0.0045 → §8-4 vindicated numerically, rephrased as "not producible by a first-order Markov process."
+- **★The era gradient is 83.3% multi-lag, only 16.7% lag-1** — this overturns rf119 §1's "κ is just cycle19's lag-1 in new clothes" *at the gradient level*. Band-localized with placebo-calibrated significance: h=1 (7.7σ) and h=2–8 (8.2σ) are solid; h=9–32 (1.9σ) and h=33–127 (1.4σ) are **not resolvable** — so 40% of the gradient is unattributable, and the "long-lag rebound" I nearly read as real is 1.6σ noise.
+
+## My own strongest counter-argument — and it won
+
+I coded the attack rather than writing it: band contributions vs `|ΔP|/spread` quintiles (US100 2022-26, the only spread history we have). **h=2–8 shrinks as much as h=1 does** (+0.0645 vs +0.0559) → a single microstructure-noise amplitude explains both bands. So "the multi-lag part is a distinct phenomenon" **does not stand**, and the self-restraint from c119/rf119 — don't call κ a "market structure change" — holds for a third cycle.
+
+Also flagged: excess_y almost vanishes in 2018-19 then **returns** in 2020 (+0.1893), which fits badly with any irreversible-structure story.
+
+## Logged
+
+One entry appended to `findings/2026-12-17.md`; `backlog.md` gets H120-A…E plus methodology items 383-385 (incl. "don't inherit the previous cycle's verdict into your own null" — that's exactly how I missed P6, 60% confident lag-1 dominated, actual 16.7%); `DATA_MAP.md` gets the per-band placebo sd table and the spread-history limits. Prediction score 8/10.
+
+**Needs data (3rd consecutive cycle, same wall)**: XAU 2010-2019 M5 bid/ask — one dataset settles c119 §5, rf119 §5 and c120 §5 together. Next cycle's cheapest substitute is already registered: zero-bar rate as an in-environment relative-cost proxy (available for all years).
+
+Safety: no orders, no MT5, executors/8793/schtask untouched, prop and secrets unread, production files unedited, no new scan, `PROMOTED.md` unchanged, **R never computed** (appendix D2), writes confined to `AUREL_RESEARCH/`.
+2026/12/17 18:44:18.83 done

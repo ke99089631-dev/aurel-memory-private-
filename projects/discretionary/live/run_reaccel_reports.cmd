@@ -45,3 +45,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem Data freshness gaps - minutes when the engines refused to act on stale bars (2026-12-11 chairman GO). Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" data_gap_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem touch2sb (chairman main recipe) demo score - this lane had no daily table until 2026-12-17. Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" t2sb_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
