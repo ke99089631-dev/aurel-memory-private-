@@ -3308,3 +3308,25 @@ Done. Verdict appended to `AUREL_RESEARCH/findings/2026-12-17.md` under `## [REF
 事前の読みは **2/6**（核を壊す賭け①〜④は全部外れ、言い方を縮める賭け⑤⑥だけ的中）。安全: 発注ゼロ・MT5 非接続・新規 scan ゼロ・執行機/8793/schtask 不触・プロップ未読・書込は `AUREL_RESEARCH/` 配下のみ（スクリプト 5・data 10・findings・DATA_MAP）。
 2026/12/17 15:50:18.68 done
 ========== 2026/12/17 21:30:01.56 refute start ==========
+Verdict appended to `AUREL_RESEARCH/findings/2026-12-17.md` under `## [REFUTE] rf120`.
+
+**Target** — cycle120's two 採択 claims: (A) `κ<1` can't be made by a 1st-order Markov, excess +0.1315, 6/6 cells; (B) of Δκ=+0.1733, lag1 accounts for only 16.7%, and the resolvable 59.9% splits lag1 32.2% / lags 2-8 67.8%.
+
+**Judgment = A SURVIVED all 13 attacks (4 of them strengthened it) / B survives in direction only — the numbers break or shrink on 4 counts.** `PROMOTED.md` unchanged.
+
+What broke:
+- **The "67.8%" is an artifact of where the band edges were drawn** (not in c120's prereg). Three other reasonable partitions give 57.0% / 74.9% / **40.1%** — a 34.8-point range. Only `Δ(h=1)=+0.0334` is partition-invariant.
+- **The significance is an order of magnitude smaller than advertised.** Treating the year as the dependence unit (year-block permutation, 5,000 draws): 2.6 sd, p=0.0060. The window-level framing gives z≈10 for anyone who runs it — my own bootstrap got 10.3, *above* c120's 9.2.
+- **"6/6 cells" is ~1.8 independent tests** (Neff from the eigenvalues; XAU n=32/64/128/256 is the same gold data four times, r=+0.905).
+- **~27% of the raw era gap is time-of-day composition.** rf118's geometry applies here and c120 never controlled it: IS occupies 22 start-hour cells, OOS only 4 — and the IS-only hours carry the highest excess (+0.33 to +0.38). Within-cell Δexcess = −0.103, sign agrees in only 3 of 4 cells.
+
+**My main attack died before it started.** I bet on a window-span confound from the zero-bar splice. Measurement killed it: XAU's 33% zero bars are all market-closed time, the ≥12-run rule makes windows not cross them, and spans are flat at 10.6h in both eras (`Spearman(span, excess) = −0.064`). That also **deletes c120 §8-1's "next cycle first candidate"** — the zero-rate stratification it deferred is not worth running.
+
+**A6 gave something back to the research lane.** c120 §5 surrendered to the single-mechanism spread-bounce story and said it needs 2010-19 bid/ask. Instead of measuring the spread I *imposed* one: keeping only bars larger than 2× the typical gold spread ($0.40, 48% of bars) still leaves ρ1=−0.042 and excess=+0.110; at 2× the year's median move (24% of bars) excess=+0.071. A round-trip can't flip the sign of a bar twice the spread.
+
+**★ My most serious counter-refutation against myself**: A6 rests on an assumption I cannot check — that the 2010-19 effective spread was ~$0.20. If it was $1.00, my $0.40 filter removed nothing flippable in IS, which is exactly where excess is largest (+0.19). So A6 recovers the OOS side only; IS is undecided, and `needs data: XAU 2010-19 bid/ask` stays top priority for a 4th cycle. I also **withdraw A12** (M15/M30) — I shrank GAP by the same factor, so M30 windows span 64h across sessions and the IS/OOS split didn't even compute.
+
+**Pre-registration score: 1.5/10.** None of my nine pre-registered attacks landed; the three that did (band edges, time-of-day, pseudo-replication) were not in the prereg. I concentrated my bets on hunting confounders, and c120's weak point was aggregation freedom, not confounding.
+
+Safety: read-only, no orders, MT5 not connected, no new scans, executors/8793/schtask untouched, prop and secrets unread, writes confined to `AUREL_RESEARCH/` (4 scripts, 7 data files, findings append). R never computed.
+2026/12/17 21:54:30.29 done
