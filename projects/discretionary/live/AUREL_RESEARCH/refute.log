@@ -3330,3 +3330,4 @@ What broke:
 
 Safety: read-only, no orders, MT5 not connected, no new scans, executors/8793/schtask untouched, prop and secrets unread, writes confined to `AUREL_RESEARCH/` (4 scripts, 7 data files, findings append). R never computed.
 2026/12/17 21:54:30.29 done
+========== 2026/12/18  3:30:01.12 refute start ==========
