@@ -3331,3 +3331,27 @@ What broke:
 Safety: read-only, no orders, MT5 not connected, no new scans, executors/8793/schtask untouched, prop and secrets unread, writes confined to `AUREL_RESEARCH/` (4 scripts, 7 data files, findings append). R never computed.
 2026/12/17 21:54:30.29 done
 ========== 2026/12/18  3:30:01.12 refute start ==========
+Done. Verdict appended to `AUREL_RESEARCH/findings/2026-12-18.md` under `## [REFUTE] rf121`.
+
+**Target** — c121's four adopted/maintained claims: T1 tier(`seq`) stratification adopted as a tool (κ moves 0.09–0.13, 3/3 CIs non-overlapping); T2 the era gradient survives tier confounding (83–86% retention); T3 the common-support warning; T4 the "2025 spread halving was a median artifact" retraction.
+
+**Judgment: T1 BROKEN as an effect size (survives as existence) / T2 survives in direction but "83–86%, 3/3" is split-specific / T3 survives and c121 understated it / T4's attribution BROKEN.** `PROMOTED.md` unchanged.
+
+What broke:
+- **I ran the gate c121 set for itself and never ran** (H121-E, GAP sensitivity) → **fails**. At GAP=24 the object itself dissolves: the OOS "2 windows per session" rate goes 96% → **1.0–1.6%** (median 10 windows/session), and Δκ_tier drops to 0.33x/0.42x. At N=64 the effect is **4–8x smaller** (+0.015/+0.023/+0.034), one cell flips sign. The quoted 0.09–0.13 is an N=128 artifact.
+- **The spread-mechanism pillar is withdrawn.** c121's own §1-3 created a natural experiment — in US100 seq0 the spread split bimodally with the hour held fixed. Running it: κ(spread 3.46)=1.0571 vs κ(spread 1.15)=1.0093, **Δκ = −0.0478, wrong sign**, CI [−0.283, +0.197]. Cell-level Spearman(spread, κ) = −0.396, p=0.26.
+- **T4 inverts.** seq0's share is 0.505–0.510 across all five years; fixing 2025 at 2024's composition still yields median 1.50 — composition explains **0%**. Monthly: seq0's spread went 3.46 → 1.15 in a single step at **2025-09** (both tiers, same month). Annual mean −15.6%, not −56.6%. So the *number* was a median artifact, but the *event* is real and datable, and 2025-09 bisects the OOS period.
+- **"3/3 replication" ≈ ≤2 tests**: yearly κ correlates +0.910 between US500 and US100, Neff 1.27–1.51.
+- **T2's retention is split-specific**: across 18 split × asset cells, 13/18 clear 70%. US500@2015 is **−17.8%** (BROKEN by c121's own threshold); US100@2017/2019 are 47.9/50.3%. XAU is robust 6/6.
+
+What survived — and got stronger:
+- My pre-registered main attack (session-length common support, since OOS sessions are ~all 2 windows while IS runs 1–11) **failed**: XAU 82.9%, US100 122.1%; US500's sign flip rests on 112 IS windows with a CI that swallows the OOS estimate. Hour-cell matching also failed (92.5/112.9/127.9%). The κ-Oaxaca residual c121 never wrote down is 0.5–1.2% of Δκ — their decomposition is sound.
+- Hardened inference **does not** touch T1's existence: year-block and session-block bootstrap CIs exclude 0 in 3/3, widths 0.86–1.21x the window bootstrap; the exact placebo (swapping seq labels inside 2-window sessions) gives p=0.002/0.087/0.002, z≈3.1. **Contrary to rf120's finding on the era gradient, within-cluster contrasts are not pseudo-replicated** — the dependence cancels.
+- T3 is understated: measured by session length the gap is **55.0% (XAU) / 94.7% (US500) / 65.3% (US100)**, not 40.7/28.2/25.8. And it answers c121 §7's open question — the low-κ "IS-only tiers" are low-κ because they are **long sessions** (XAU IS: 11-window 0.6806 vs 2-window 0.7959), not because of position.
+
+**★ My most serious counter-refutation against myself**: my own A1 stratifier is look-ahead (session length isn't known at window open), so it can only ever be a diagnostic — and the window set itself has carried that flaw since c118 (`pos < (cnt//n)*n` drops session-tail remainders: 6.7/16.5/11.7% of non-zero bars). I showed it isn't survivorship, I did not fix it. Also A5's arms are 181/187 windows with ±0.24 resolution, so the honest claim is "the mechanism has no direct support and the point estimate has the wrong sign", not "the mechanism is false"; and US100's spread is one broker's feed, so 2025-09 may be a vendor schedule change.
+
+**Pre-registration score: 6/9.** Second cycle running where confounder-hunting whiffed and the hits came from aggregation freedom, the research lane's own deferred gate, and a direct mechanism test — logged as methodology candidates 389–391.
+
+Safety: read-only, no orders, MT5 not connected, no new scans, executors / serve_chart(8793) / schtask untouched, prop and secrets unread. Writes confined to `AUREL_RESEARCH/` (6 scripts, 13 data files, findings append, DATA_MAP §rf121, backlog §rf121). The other modified files in `git status` are the running executors' own logs, not mine.
+2026/12/18  3:49:31.23 done
