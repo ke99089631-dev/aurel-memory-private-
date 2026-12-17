@@ -1,0 +1,1 @@
+{"id": "S-0808", "kind": "standing_order", "ledger": "setup_ledger.jsonl", "bar_time": 1797519000, "bar_jst": "2026-12-17 14:50", "decided_at": "2026-12-17 23:55:09", "decided_epoch": 1797519309, "side": "BUY", "wall": 3674.718, "wall_kind": "mid", "trigger": 3676.11, "sl": 3671.323, "tp": 3685.006, "swing": 3672.15, "bars_since_retest": 0, "retest_time": 1797519000}
