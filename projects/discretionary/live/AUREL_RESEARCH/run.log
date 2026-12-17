@@ -2924,3 +2924,20 @@ rf117 が★自己反証で残した申し送り「記録不足は『年』で�
 書込は `AUREL_RESEARCH/` 配下のみ（スクリプト3・data7・findings/backlog/DATA_MAP 追記）。`PROMOTED.md` 無変更、本番・プロップ・執行機・MT5 いずれも不触。
 2026/12/17  6:44:44.10 done
 ========== 2026/12/17 12:30:02.89 cycle start ==========
+Cycle complete — one entry appended to `findings/2026-12-17.md` (cycle119), plus backlog and DATA_MAP updates. All writes under `AUREL_RESEARCH/`; no orders, no MT5, no new scans (existing npz reads only), `PROMOTED.md` unchanged, R never computed.
+
+**What I ran** (pure exploration — repaying the exploration debt the c118 backlog demanded): brought the **Lévy arcsine laws** (occupation time `f₊`, time-of-max) into the lane for the first time, pre-registered in `data/c119_prereg.md` before any code. 7 scripts, 226 s total.
+
+**Verdict: H119 = FALSE** — my own (S3) gate fired and (F3) fired. Predictions 1/5.
+
+The useful part is *how* it died:
+
+- **My sign reading was backwards.** The ρ-ladder under the N2 null runs 1.0428 (ρ=−0.4) → 0.8872 (ρ=+0.4), monotone. `Var(f₊)/N2 < 1` means sign *persistence*, not mean reversion.
+- **Then the statistic turned out to be structurally blind.** Under the correct null (N1 = sign randomization preserving the volatility path) the ladder is *flat*: range −0.0049 vs MC sd 0.7–0.9%. The apparent 0.156 range was the null moving, not the observation. The decomposition explains it: ordering effect × `k₊`-dispersion effect move oppositely and cancel (ρ=−0.4: 1.0559×0.9362=0.9885; ρ=+0.4: 0.9082×1.1016=1.0005).
+- **Retroactive hit on rf118.** Its "position = 4th axis" (record-count range 0.766→0.975) is **91.6% reproduced by a dependence-zero synthetic** (iid signs, same |Δ|, same argmax position); under a position-preserving null N3 the range shrinks 0.2125 → 0.1233. Cause: stratifying on a variable the null randomizes. **c118's own headline is clean**, though — N2→N3 leaves the era gap at +0.0930→+0.0929 and the vol gradient at +0.0503→+0.0587 (IS) / +0.1071→+0.1036 (OOS).
+- **One real tool came out of it**: `κ = Var(k₊/n) ÷ 1/(4n)` — analytic null, no Monte Carlo, 4.3 s for 17 years × 6 cells × 1,000 bootstraps, ladder range 1.86 (380× the sensitivity of `Var(f₊)`). Measured: XAU/128 **0.8081** [0.7594, 0.8601] (IS 0.7368 → OOS 0.9101), US500 0.8735, US100 0.8780 — **6/6 cells exclude 1.0**, fading monotonically to 2025's 1.0783. That independently reproduces cycle19's `VR(q)<1` finding with a tail- and scale-immune statistic.
+
+**Strongest counter-argument (logged, undecided)**: `κ<1` may just be discrete-price round-tripping (Roll bounce), and its fade just price growing against the 0.001 tick — supported by the new fact that exact revisits to the start price run **21–36× the null**. Against it: US100 has the largest tick multiple yet isn't closest to 1. Settlement condition (`κ` stratified by median|Δ|/tick × era, seconds on existing npz) is backlogged as the top item H119'. Until then `κ` stays "保留", not a market-structure claim.
+
+One caution on my own output: the `t_max` numbers in this cycle were only measured against the N2 null, which I showed is unfit for occupation-type statistics — I've flagged them as unreadable until redone, rather than quoting them.
+2026/12/17 12:56:13.58 done
