@@ -2971,3 +2971,4 @@ One entry appended to `findings/2026-12-17.md`; `backlog.md` gets H120-A…E plu
 
 Safety: no orders, no MT5, executors/8793/schtask untouched, prop and secrets unread, production files unedited, no new scan, `PROMOTED.md` unchanged, **R never computed** (appendix D2), writes confined to `AUREL_RESEARCH/`.
 2026/12/17 18:44:18.83 done
+========== 2026/12/18  0:30:02.21 cycle start ==========
