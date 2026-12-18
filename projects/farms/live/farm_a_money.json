@@ -1,40 +1,40 @@
 {
- "n_fire": 48,
- "n_closed": 45,
+ "n_fire": 50,
+ "n_closed": 47,
  "money": {
-  "total_usd": -140.54,
+  "total_usd": -35.71,
   "dd_usd": -314.71,
-  "avg_usd": -3.12
+  "avg_usd": -0.76
  },
  "R": {
-  "total_R": 6.2,
+  "total_R": 8.23,
   "dd_R": -8.51,
-  "avg_R": 0.138
+  "avg_R": 0.175
  },
  "risk_usd": {
-  "n": 45,
+  "n": 47,
   "min": 11.2,
-  "med": 25.25,
-  "mean": 30.01,
+  "med": 26.3,
+  "mean": 31.0,
   "max": 74.42,
   "spread_x": 6.6
  },
  "risk_skew": {
-  "win_n": 16,
-  "win_avg_risk": 23.55,
+  "win_n": 18,
+  "win_avg_risk": 26.84,
   "los_n": 29,
   "los_avg_risk": 33.58
  },
- "counterfactual_flat_risk_usd": 186.03,
+ "counterfactual_flat_risk_usd": 255.09,
  "min_lot_floor": {
-  "fires_with_new_fields": 16,
-  "floored": 16,
+  "fires_with_new_fields": 18,
+  "floored": 18,
   "note": "新しい列は2026-11-28以降の発注にだけ入る。それ以前は幅×ロットから再現。"
  },
  "design_risk_frac": 0.004,
  "design_vs_actual": {
   "design_dd_pct": 3.4,
-  "actual_dd_pct": 36.14,
-  "over_x": 10.62
+  "actual_dd_pct": 32.26,
+  "over_x": 9.48
  }
 }

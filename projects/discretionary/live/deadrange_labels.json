@@ -4,13 +4,13 @@
  "fake_th": 0.6,
  "streak_th": 3,
  "n_needed": 30,
- "generated": "2026-12-18 06:45",
+ "generated": "2026-12-19 06:45",
  "summary": {
   "all": {
-   "n": 562,
-   "avg_R": 0.112,
-   "sum_R": 62.97,
-   "win": 46.6,
+   "n": 570,
+   "avg_R": 0.105,
+   "sum_R": 60.05,
+   "win": 46.5,
    "max_dd_R": -15.94
   },
   "dead": {
@@ -21,11 +21,11 @@
    "max_dd_R": -9.84
   },
   "not_dead": {
-   "n": 480,
-   "avg_R": 0.105,
-   "sum_R": 50.4,
-   "win": 46.5,
-   "max_dd_R": -15.95
+   "n": 488,
+   "avg_R": 0.097,
+   "sum_R": 47.48,
+   "win": 46.3,
+   "max_dd_R": -17.9
   }
  },
  "labels": {
@@ -5086,6 +5086,78 @@
    "dead": false,
    "R": 0.96,
    "entry_jst": "2026-12-18 02:45"
+  },
+  "S-0811": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-18 10:15"
+  },
+  "S-0813": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-18 16:15"
+  },
+  "S-0814": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": 0.9,
+   "entry_jst": "2026-12-18 17:45"
+  },
+  "S-0815": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-18 19:30"
+  },
+  "S-0816": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-18 22:20"
+  },
+  "S-0819": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": 0.517,
+   "entry_jst": "2026-12-18 22:55"
+  },
+  "S-0820": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-19 00:00"
+  },
+  "S-0821": {
+   "version": "deadrange_v1",
+   "fake10": 0.6,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": 0.662,
+   "entry_jst": "2026-12-19 03:00"
   }
  }
 }
