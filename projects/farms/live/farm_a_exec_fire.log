@@ -49982,3 +49982,16 @@ RuntimeError: MT5Farm initialize失敗: (-6, 'Terminal: Authorization failed')
 [紙双子・新規] cid1797621900 BUY entry27811.74
 [observe・同時2本の枠が埋まり撃たず] BUY SL27570.36 TP28410.23
 [終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高929.04 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高929.04 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[時間切れクローズ] BUY bars=288 entry=27285.04 exit=27757.24 ok=True
+[終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高975.69 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[紙双子・決着] cid1797532500 BUY TIME R1.003
+[紙双子・新規] cid1797622800 BUY entry27775.24
+[発注OK] BUY lot0.10 SL27467.98 TP28231.44 ret=10009 | 1Rの値段30.73$ (予算3.9$ の7.87倍・最小ロットの床)
+[終了]
