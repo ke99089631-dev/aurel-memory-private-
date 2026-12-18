@@ -1,41 +1,41 @@
 {
  "summary": {
-  "n": 0,
+  "n": 2,
   "entry_slip_0.3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
+   "n": 2,
+   "median": -0.03,
+   "mean": -0.19,
+   "p90": -0.03,
    "adverse_share": 0.0
   },
   "entry_slip_1": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 0.13,
+   "mean": -0.085,
+   "p90": 0.13,
+   "adverse_share": 50.0
   },
   "entry_slip_3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 0.1,
+   "mean": 0.065,
+   "p90": 0.1,
+   "adverse_share": 100.0
   },
   "entry_slip_120": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 2.53,
+   "mean": -0.94,
+   "p90": 2.53,
+   "adverse_share": 50.0
   },
   "sl": {
-   "n": 0,
-   "measured": 0,
+   "n": 2,
+   "measured": 2,
    "not_triggered_on_tick": 0,
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.043,
+   "p90": 0.043,
+   "max": 0.043
   },
   "tp": {
    "n": 0,
@@ -43,13 +43,44 @@
    "fill_miss": 0
   },
   "spread_at_entry": {
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.16,
+   "p90": 0.16,
+   "max": 0.16
   },
-  "open_vs_tick_abs_median": null,
+  "open_vs_tick_abs_median": 0.0,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-18 22:07:27"
+  "generated": "2026-12-18 22:37:27"
  },
- "rows": []
+ "rows": [
+  {
+   "id": "S-0816",
+   "side": "SELL",
+   "risk": 0.48900000000003274,
+   "exit_reason": "SL",
+   "R": -1.0,
+   "bid0": 3656.88,
+   "spread_pt": 0.16,
+   "slip_0.3": -0.03,
+   "slip_1": 0.13,
+   "slip_3": 0.03,
+   "slip_120": 2.53,
+   "open_vs_tick": 0.0,
+   "sl_slip": 0.041
+  },
+  {
+   "id": "S-0817",
+   "side": "BUY",
+   "risk": 4.496999999999844,
+   "exit_reason": "SL",
+   "R": -1.0,
+   "bid0": 3655.45,
+   "spread_pt": 0.16,
+   "slip_0.3": -0.35,
+   "slip_1": -0.3,
+   "slip_3": 0.1,
+   "slip_120": -4.41,
+   "open_vs_tick": 0.0,
+   "sl_slip": 0.043
+  }
+ ]
 }
