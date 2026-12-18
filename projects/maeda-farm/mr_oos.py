@@ -17,8 +17,11 @@ def bars(s):
     return out
 rows = json.load(open(os.path.join(CIRC, "cost_table.json"), encoding="utf-8"))["rows"]
 def cost(s):
-    r = rows.get(s) or {}; e = r.get("estimate") or {}
-    return (r.get("cost_bps") or e.get("one_way_bps") or 3.0)/10000.0*2
+    """行の直下の one_way_bps が確定値。estimate の中の値は下書き（ETFでは数倍ちがう）。2026-12-18 修正。"""
+    r = rows.get(s) or {}
+    for k in ("cost_bps", "one_way_bps", "chosen_bps"):
+        if isinstance(r.get(k), (int, float)): return r[k]/10000.0*2
+    return (r.get("estimate") or {}).get("one_way_bps", 3.0)/10000.0*2
 def trades(ser, c):
     ds = [d for d, _ in ser]; px = [p for _, p in ser]; out = []
     for i in range(W+1, len(px)):
