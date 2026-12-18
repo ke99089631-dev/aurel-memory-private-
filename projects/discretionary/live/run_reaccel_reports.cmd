@@ -60,3 +60,6 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem R-09b sizing A/B - same trades, actual lot vs equal risk (2026-12-18 chairman GO). Read-only, executor untouched.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" sizing_ab.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Paper lane split - late-recorded bars kept in a separate column (2026-12-18 chairman GO). Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\tmp
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" paper_split_audit.py >> "C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log" 2>&1
