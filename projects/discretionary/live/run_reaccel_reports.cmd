@@ -48,18 +48,21 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem touch2sb (chairman main recipe) demo score - this lane had no daily table until 2026-12-17. Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" t2sb_report.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
-rem Order tickets - proof the order was decided BEFORE the fill bar (2026-12-17 chairman GO). Read-only.
+rem Order tickets - proof that the order was decided BEFORE the fill bar (2026-12-17 chairman GO). Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
-"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" order_ticket.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+"C:\Users\user\ImperialFlowenv\Scripts\python.exe" order_ticket.py >> C:\Users\user\.aurel\memory\projects\discretionary\liveeaccel_reports.log 2>&1
 rem Money scoring - paper reaccel in money, not R (2026-12-17 chairman GO). Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
-"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" money_score.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" money_score.py >> "C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log" 2>&1
 rem Money scoring part 2 - chairman discretionary + gold demo (2026-12-17 chairman GO). Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
-"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" money_score_2.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" money_score_2.py >> "C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log" 2>&1
 rem R-09b sizing A/B - same trades, actual lot vs equal risk (2026-12-18 chairman GO). Read-only, executor untouched.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
-"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" sizing_ab.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" sizing_ab.py >> "C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log" 2>&1
 rem Paper lane split - late-recorded bars kept in a separate column (2026-12-18 chairman GO). Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\tmp
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" paper_split_audit.py >> "C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log" 2>&1
+rem Same-bars reconciliation - broker live bars vs paper ledger, per trade (2026-12-18). Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\tmp
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" samebars_recon.py >> "C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log" 2>&1
