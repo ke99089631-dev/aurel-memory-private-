@@ -3,69 +3,93 @@
   "n": 1,
   "entry_slip_0.3": {
    "n": 1,
-   "median": -0.37,
-   "mean": -0.37,
-   "p90": -0.37,
+   "median": -0.21,
+   "mean": -0.21,
+   "p90": -0.21,
    "adverse_share": 0.0
+  },
+  "chase_slip_0.3": {
+   "n": 1,
+   "median": 0.18,
+   "p90": 0.18
   },
   "entry_slip_1": {
    "n": 1,
-   "median": -0.13,
-   "mean": -0.13,
-   "p90": -0.13,
+   "median": -0.41,
+   "mean": -0.41,
+   "p90": -0.41,
    "adverse_share": 0.0
+  },
+  "chase_slip_1": {
+   "n": 1,
+   "median": 0.17,
+   "p90": 0.17
   },
   "entry_slip_3": {
    "n": 1,
-   "median": 0.59,
-   "mean": 0.59,
-   "p90": 0.59,
-   "adverse_share": 100.0
+   "median": -0.4,
+   "mean": -0.4,
+   "p90": -0.4,
+   "adverse_share": 0.0
+  },
+  "chase_slip_3": {
+   "n": 1,
+   "median": -0.07,
+   "p90": -0.07
   },
   "entry_slip_120": {
    "n": 1,
-   "median": 0.98,
-   "mean": 0.98,
-   "p90": 0.98,
-   "adverse_share": 100.0
+   "median": -3.69,
+   "mean": -3.69,
+   "p90": -3.69,
+   "adverse_share": 0.0
+  },
+  "chase_slip_120": {
+   "n": 1,
+   "median": 3.3,
+   "p90": 3.3
   },
   "sl": {
-   "n": 0,
-   "measured": 0,
+   "n": 1,
+   "measured": 1,
    "not_triggered_on_tick": 0,
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.334,
+   "p90": 0.334,
+   "max": 0.334
   },
   "tp": {
-   "n": 1,
-   "fill_ok": 1,
+   "n": 0,
+   "fill_ok": 0,
    "fill_miss": 0
   },
   "spread_at_entry": {
-   "median": 0.15,
-   "p90": 0.15,
-   "max": 0.15
+   "median": 0.16,
+   "p90": 0.16,
+   "max": 0.16
   },
   "open_vs_tick_abs_median": 0.0,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-19 00:08:05"
+  "generated": "2026-12-19 00:38:19"
  },
  "rows": [
   {
-   "id": "S-0819",
+   "id": "S-0820",
    "side": "SELL",
-   "risk": 8.43600000000015,
-   "exit_reason": "TP",
-   "R": 0.632,
-   "bid0": 3638.58,
-   "spread_pt": 0.15,
-   "slip_0.3": -0.37,
-   "slip_1": -0.13,
-   "slip_3": 0.59,
-   "slip_120": 0.98,
+   "risk": 8.465999999999894,
+   "exit_reason": "SL",
+   "R": -1.0,
+   "bid0": 3630.05,
+   "spread_pt": 0.16,
+   "slip_0.3": -0.21,
+   "slip_1": -0.41,
+   "slip_3": -0.4,
+   "slip_120": -3.69,
    "open_vs_tick": 0.0,
-   "tp_fill_ok": true
+   "chase_slip_0.3": 0.18,
+   "chase_slip_1": 0.17,
+   "chase_slip_3": -0.07,
+   "chase_slip_120": 3.3,
+   "sl_slip": 0.334
   }
  ]
 }
