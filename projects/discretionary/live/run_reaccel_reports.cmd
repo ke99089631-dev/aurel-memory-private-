@@ -51,3 +51,12 @@ cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 rem Order tickets - proof the order was decided BEFORE the fill bar (2026-12-17 chairman GO). Read-only.
 cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
 "C:\Users\user\ImperialFlow\venv\Scripts\python.exe" order_ticket.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Money scoring - paper reaccel in money, not R (2026-12-17 chairman GO). Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" money_score.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem Money scoring part 2 - chairman discretionary + gold demo (2026-12-17 chairman GO). Read-only.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" money_score_2.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1
+rem R-09b sizing A/B - same trades, actual lot vs equal risk (2026-12-18 chairman GO). Read-only, executor untouched.
+cd /d C:\Users\user\.aurel\memory\projects\discretionary\live
+"C:\Users\user\ImperialFlow\venv\Scripts\python.exe" sizing_ab.py >> C:\Users\user\.aurel\memory\projects\discretionary\live\reaccel_reports.log 2>&1

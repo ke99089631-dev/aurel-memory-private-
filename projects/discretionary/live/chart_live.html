@@ -936,6 +936,23 @@ function levelRows(){
   for(const L of userLines) add(L.price,'会長の線','wht');
   return rows;
 }
+// ロット早見（R-09b 2026-12-18 会長GO）: 1本の負けを口座の2%に揃える。
+// ★残高は保存も送信もしない。残高ごとの列を出して会長が自分の列を見る（risk_sizer.py と同じ設計）。
+const LOT_BALS=[300,500,700,1000,2000,5000], LOT_RISK=0.02, LOT_CONTRACT=100;
+function lotFor(bal,slDist){ const raw=(bal*LOT_RISK)/(slDist*LOT_CONTRACT); return Math.floor(raw/0.01)*0.01; }
+function lotTableHtml(ka){
+  let h='<div class="sec">■ ロット早見（1本の負け＝口座の2%）</div>';
+  const sl=(ka&&ka.slRec!=null)?ka.slRec:null;
+  if(curPx==null||sl==null){ return h+'<span style="color:#8b949e">ブレイク後に算出</span>'; }
+  const d=Math.abs(curPx-sl);
+  if(!(d>0.01)){ return h+'<span style="color:#8b949e">損切り幅が出てから</span>'; }
+  h+='<span style="color:#8b949e">損切りまで <b>'+d.toFixed(2)+'ドル</b> → 残高ごとのロット（0.01刻み・切り捨て）</span>';
+  h+='<table><tr><td style="color:#8b949e">残高</td>'+LOT_BALS.map(b=>'<td class="r">'+b+'</td>').join('')+'</tr>';
+  h+='<tr><td style="color:#8b949e">ロット</td>'+LOT_BALS.map(b=>{const l=lotFor(b,d);
+      return '<td class="r" style="color:'+(l>=0.01?'#56d364':'#f85149')+'">'+(l>=0.01?l.toFixed(2):'見送り')+'</td>';}).join('')+'</tr></table>';
+  h+='<span style="color:#8b949e">「見送り」＝最小ロット0.01でも2%を超える。設計より大きくは賭けない（R-09b）。</span>';
+  return h;
+}
 function renderDecide(){
   const el=document.getElementById('decide'); if(!el) return;
   if(!decideOn){ el.style.display='none'; return; }
@@ -987,6 +1004,7 @@ function renderDecide(){
   h+=krow(ka.floor,'床/天井化(2タッチ)',ka.floorTxt);
   h+='<span class="ck">SL目安</span> <span style="color:#8b949e">'+(ka.slRec!=null?ka.slRec.toFixed(1)+'（壁の内側・狭め）':'ブレイク後に算出')+'</span><br>';
   h+='<span class="ck">TP目安</span> <span style="color:#8b949e">'+(ka.tpRec!=null?ka.tpRec.toFixed(1)+'（次壁/紫線の手前）':'ブレイク後に算出')+'</span>';
+  h+=lotTableHtml(ka);
   const bothOk=ka.brk&&ka.floor;
   let verdict, vc;
   if(!bothOk){ verdict='型 '+ka.nOk+'/2（ブレイク＋床化を待つ）'; vc='wa'; }
