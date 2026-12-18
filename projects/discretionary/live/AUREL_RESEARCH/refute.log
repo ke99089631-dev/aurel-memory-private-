@@ -3355,3 +3355,4 @@ What survived — and got stronger:
 
 Safety: read-only, no orders, MT5 not connected, no new scans, executors / serve_chart(8793) / schtask untouched, prop and secrets unread. Writes confined to `AUREL_RESEARCH/` (6 scripts, 13 data files, findings append, DATA_MAP §rf121, backlog §rf121). The other modified files in `git status` are the running executors' own logs, not mine.
 2026/12/18  3:49:31.23 done
+========== 2026/12/18  9:30:02.93 refute start ==========

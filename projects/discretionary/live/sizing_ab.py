@@ -62,6 +62,37 @@ def build():
     return d
 
 
+def paper_ab():
+    """紙の再加速レーン（562本）でも同じA/Bを出す。
+    紙にはロットが無いので A = もし実ロット0.01で撃っていたら / B = リスク定額（基準口座0.5%）。
+    区分は RESULTS_money.md と同じ（全部撃つ / トレンド避け / 外した側）。"""
+    import money_score as M
+    df = M.build()
+    df = df[df["risk_price"] > 0].copy()
+    df["risk_A"] = df["risk_price"] * LOT_A * CONTRACT
+    df["risk_B"] = df["risk_real"]
+    df["money_A"] = df["real"] * df["risk_A"]
+    df["money_B"] = df["money"]
+    lab = df[df["er"].notna()]
+    return [("全部撃つ", df),
+            ("トレンド避け（ER0.12未満）", lab[lab["er"] < M.ER_TREND]),
+            ("外した側（ER0.12以上）", lab[lab["er"] >= M.ER_TREND])]
+
+
+def ab_block(P, name, g, rng):
+    if len(g) < 2:
+        P("| %s | %d | — | — | — | — | — |" % (name, len(g))); return
+    r = g["real"].values
+    wA, wB = g["risk_A"].values, g["risk_B"].values
+    mA, mB = wmean(r, wA), wmean(r, wB)
+    n = len(g)
+    idx = rng.integers(0, n, size=(4000, n))
+    diffs = np.array([wmean(r[i], wB[i]) - wmean(r[i], wA[i]) for i in idx])
+    lo, hi = np.percentile(diffs, [2.5, 97.5])
+    P("| %s | %d | %+.4f R | %+.4f R | **%+.4f R** | %+.4f 〜 %+.4f | %s |"
+      % (name, n, mA, mB, mB - mA, lo, hi, "0をまたがない" if (lo > 0 or hi < 0) else "0をまたぐ"))
+
+
 def main():
     d = build()
     L = []
@@ -142,6 +173,38 @@ def main():
     P("")
     P("※ デモの決済は45日で消えるため、保全できた分だけ＝**古い本ほど抜けている**（勝ちだけ残る偏り）。")
     P("※ スワップは入っていない（不足として明記）。")
+
+    # ---------- 紙の再加速レーン ----------
+    P("")
+    P("## 6. 紙の再加速レーン（562本）でも同じ比べ方をする")
+    P("")
+    P("紙にはロットが無いので A ＝ **もし実ロット0.01で撃っていたら** / B ＝ **リスク定額（基準口座の0.5%）**。")
+    P("くらべるのは §1 と同じ「賭けた1ドルあたりの戻り」。")
+    P("")
+    P("| 区分 | 本数 | A 今のやり方 | B 揃えたやり方 | 差（B−A） | 差の95%区間 | |")
+    P("|---|---|---|---|---|---|---|")
+    rng2 = np.random.default_rng(SEED)
+    try:
+        groups = paper_ab()
+    except Exception as e:
+        groups = []
+        P("| 紙レーンの集計に失敗 | — | — | — | — | — | %s |" % str(e)[:60])
+    for name, g in groups:
+        ab_block(P, name, g, rng2)
+    P("")
+    if groups:
+        P("| 区分 | 本数 | A 合計 | B 合計 | A 落ち幅 | B 落ち幅 |")
+        P("|---|---|---|---|---|---|")
+        for name, g in groups:
+            if not len(g):
+                continue
+            P("| %s | %d | %+.0f USD | %+.0f USD | %+.0f USD | %+.0f USD |"
+              % (name, len(g), g["money_A"].sum(), g["money_B"].sum(),
+                 dd(g["money_A"].values), dd(g["money_B"].values)))
+        P("")
+        P("★ A と B は1本の賭け金の大きさが違うので、**合計の大小は比べない**（上の表は符号と落ち幅の形を見るため）。")
+    P("")
+    P("※ 紙レーンの562本には「注文の前に決めた証拠」が無い（証拠が付くのは2026-12-17より先の本だけ）。")
     txt = "\n".join(L) + "\n"
     io.open(OUT, "w", encoding="utf-8").write(txt)
     print(txt)
