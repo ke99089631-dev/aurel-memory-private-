@@ -1338,3 +1338,4 @@
 {"kind": "update", "target": "TF-0211", "logged_at": "2026-12-18 19:30:12", "status": "retest", "rtime": 1797588900, "rjst": "2026-12-18 19:15", "rlo": 3643.6, "rhi": 3647.75}
 {"kind": "update", "target": "TF-0209", "logged_at": "2026-12-18 19:45:13", "mfe_R": 1.02, "mae_R": 0.43, "hold_bars": 4}
 {"kind": "update", "target": "TF-0211", "logged_at": "2026-12-18 19:45:13", "status": "no_resume"}
+{"kind": "update", "target": "TF-0209", "logged_at": "2026-12-18 20:00:04", "mfe_R": 1.02, "mae_R": 0.65, "hold_bars": 5}
