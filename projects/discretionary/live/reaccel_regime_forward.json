@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-19 06:45",
+ "generated": "2026-12-20 06:45",
  "trend_th": 0.12,
  "coverage": {
-  "labeled_setups": 706,
-  "setups_total": 822,
+  "labeled_setups": 707,
+  "setups_total": 823,
   "reaccel_closed_labeled": 494,
   "reaccel_closed_total": 570,
   "bars_window": [
-   "2026-11-24 14:25",
-   "2026-12-18 21:40"
+   "2026-11-24 14:35",
+   "2026-12-18 21:50"
   ],
-  "added_now": 12
+  "added_now": 1
  },
  "lanes": {
   "再加速(全)": {
