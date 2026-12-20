@@ -3447,3 +3447,4 @@ All my writes are under `AUREL_RESEARCH/`. The other modified files are the runn
 
 **`PROMOTED.md` 無変更・昇格候補なし。** 発注ゼロ・MT5 非接続・新規 scan ゼロ・R 不使用。執行機とライブサーバ(8793)には読取りも含めて触れていません。書込は `AUREL_RESEARCH/` 配下のみ（scripts 3・data 7・findings/backlog/DATA_MAP 追記）。`git status` の farm_*/fert_*/spread_log/demo_positions は稼働中の執行機自身のログです。
 2026/12/18 21:52:33.31 done
+========== 2026/12/21  3:30:01.08 refute start ==========
