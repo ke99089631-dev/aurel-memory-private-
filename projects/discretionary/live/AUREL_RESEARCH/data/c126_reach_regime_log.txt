@@ -1,0 +1,25 @@
+[XAU] bars=1728576 flat=0.326 active=1165708 anchors_valid=97094  span=2010-01..2026-06  rho_mean=0.7657 (RW=0.7979)
+[US500] bars=1481760 flat=0.464 active=793882 anchors_valid=66108  span=2012-01..2026-06  rho_mean=0.7792 (RW=0.7979)
+[US100] bars=1521504 flat=0.451 active=835038 anchors_valid=69538  span=2012-01..2026-06  rho_mean=0.7903 (RW=0.7979)
+build t=1.8s
+[XAU] quarters=66  2010Q1..2026Q2  rho_q range 0.657..0.890
+[US500] quarters=58  2012Q1..2026Q2  rho_q range 0.650..1.325
+[US100] quarters=58  2012Q1..2026Q2  rho_q range 0.584..0.879
+[P1 XAU] r_xx day=0.441 half=0.103 parity=0.999 | real_frac naive=0.921 overlap-corr=0.000
+[P1 US500] r_xx day=0.590 half=0.198 parity=0.999 | real_frac naive=0.968 overlap-corr=0.233
+[P1 US100] r_xx day=0.492 half=0.059 parity=0.999 | real_frac naive=0.926 overlap-corr=0.000
+[P2 XAU] AR1 all=+0.050(p=0.6937,n=65) IS=-0.099(p=0.5681,n=35) OOS=+0.183(p=0.3256,n=30)
+[P2 US500] AR1 all=+0.042(p=0.7578,n=57) IS=-0.242(p=0.2129,n=27) OOS=-0.210(p=0.2562,n=30)
+[P2 US100] AR1 all=-0.154(p=0.2483,n=57) IS=-0.262(p=0.1748,n=27) OOS=-0.134(p=0.4738,n=30)
+[S1 XAU] AR1 raw=+0.050 -> partial(vol-change removed)=+0.190 | corr(rho_q, dlog vol)=+0.421 n=65
+[S1 US500] AR1 raw=+0.042 -> partial(vol-change removed)=+0.057 | corr(rho_q, dlog vol)=+0.213 n=57
+[S1 US100] AR1 raw=-0.154 -> partial(vol-change removed)=-0.140 | corr(rho_q, dlog vol)=+0.402 n=57
+[P3 XAU~US500] level rho=+0.128 (p=0.3351, nq=58)  diff rho=+0.080
+[P3 XAU~US100] level rho=+0.088 (p=0.5100, nq=58)  diff rho=+0.005
+[P3 US500~US100] level rho=+0.732 (p=0.0000, nq=58)  diff rho=+0.709
+[P4] geometry rho_q vs scan mean max(mfe_R): spearman=+0.4538 (p=0.00005, nq=66) pearson=+0.4517 | diff spearman=+0.4856
+placebo rep time=0.52s
+[PLACEBO B=200 XAU] AR1 null mean=-0.019 sd=0.133 p95=+0.184 -> obs +0.050 perm-p=0.2750
+[PLACEBO] r_xx null mean=0.272 p95=0.567 -> obs 0.441 perm-p=0.1900
+[PLACEBO] rho LEVEL null 0.7632 +-0.0034 vs obs 0.7660 (RW=0.7979)  z=+0.80
+VERDICT P1=False P2=False P3=False P4=False  (HIT 0/4)
