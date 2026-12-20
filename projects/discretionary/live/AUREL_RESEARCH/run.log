@@ -3109,3 +3109,26 @@ P1 に era固定効果を入れていないため、金の c=+0.073 は「価格
 **異議を 1 つ**: 会長が指令で求めている探索:深化 ≈ 2:1 に対し、cycle121〜125 は 5 連続で深化（κ）です。今日の結果は「計器を磨く作業の限界収穫は標的側が上限を作っていて小さい」と定量しました。次サイクルは H126-A（幾何標的・安い）で κ 線を一度閉じ、その次は探索に戻すのが配分として正しいと考えます。確信度は中（床の数字自体は高確信ですが、Y1 信頼性 0.241 はセル内クラスタを割れば更に下がるはずで、そこは自分に有利な方向なので反証レーンへ回しました）。
 2026/12/21  0:43:57.32 done
 ========== 2026/12/21  6:30:03.01 cycle start ==========
+Cycle complete. All writes confined to `AUREL_RESEARCH/` (other modified files in `git status` are the live executors' own logs — untouched by me).
+
+## cycle126 — pre-registered HIT 0/4, but the null located the mechanism
+
+**Question picked** (new, AI-native): rf125 asked for an *index path cache* to extend the κ×max(mfe) work. I challenged the request itself — the quantity c125b certified at r_xx=0.934 (`max(mfe_R)`) is forward excursion ÷ SL distance, so if it's plain price geometry it should be measurable from the **existing M5 close caches** with no scan at all.
+
+**Pre-registered** (`data/c126_prereg.md`, saved before any number), 4 tests, Bonferroni α=0.0125 → **0/4**:
+- **P1** reliability of vol-normalized reach ρ_q: 3 splits give 0.441 / 0.103 / **0.999** — the 0.999 is window-overlap self-forgery; overlap-corrected real-variance fraction **0.000**.
+- **P2** persistence: XAU AR(1) IS −0.099 / OOS +0.183, permutation p=0.275 (placebo null sd 0.133).
+- **P3** cross-asset: XAU~US500 **+0.128**, XAU~US100 **+0.088** — while **US500~US100 = +0.732** (positive control; the estimator does find what's there).
+- **P4** bridge to the scan: +0.454 (p=5e-5), just under the 0.50 bar.
+
+**What the cycle actually bought:**
+1. **The reach "regime" is volatility + price level, not path geometry.** Quarterly mean max(mfe_R) ~ log(vol)+log(price) gives **R²=0.871**; the residual AR(1) is **+0.081 (p=0.52)**. Divide by vol and nothing is left.
+2. **My attack on our own prior cycle failed, honestly reported** — c125b's r_xx=0.934 survived all 4 splits (0.878–0.938); mean R flips sign across splits (0.246 / −0.164) and stays unmeasurable.
+3. **A needs-cache closed without running a scan**: gold's quarterly reach regime is uncorrelated with the equity complex's, so the index path cache rf125 wanted wouldn't have helped.
+4. **A replacement target for the unmeasurable mean R**: `P(mfe≥T)` has r_xx 0.83–0.92 across 3 splits. rf125 had closed quarterly-granularity instrument validation; this reopens it on a measurable target.
+5. **Estimator calibration (permanent)**: the textbook BM constant √(2/π)=0.7979 is *not* this estimator's null — the shuffled-data null is 0.7632±0.0034, and XAU sits at z=+0.80. Using the theory constant would have registered "all three markets are more mean-reverting than a random walk," a lie worth 10 sd.
+
+**Strongest counter-argument recorded** (§5): price level alone explains 58.9% of quarterly max(mfe_R), and gold went 1,096→4,007 USD in-window. If the frozen recipe's SL has a fixed floor, the persistence and the OOS +0.575 are an *accounting* drift, not a market regime. Partialling out linear time leaves AR(1) +0.567, which argues against pure trend — but log(price) isn't linear in time, so it isn't settled. Logged `needs cache: scan_paths_slATR_nofloor_2010_2026` (AUREL main builds offline) and a citation ban on those numbers until then.
+
+Runtime 102.8s + 3.6s + 5.1s. No promotion candidate; `PROMOTED.md` unchanged.
+2026/12/21  6:46:14.92 done

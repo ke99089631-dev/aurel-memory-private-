@@ -1,0 +1,20 @@
+nq=66  2010Q1..2026Q2
+--- C1: decompose quarterly mean max(mfe_R) on log(vol) + log(price) ---
+  R^2 = 0.8713   (beta_logvol=+0.2756  beta_logprice=+0.2173)
+  R^2 vol only = 0.6377 ; price only = 0.5894
+  AR1 raw max(mfe)   = +0.619 (p=0.0000)
+  AR1 RESIDUAL       = +0.081 (p=0.5196, n=65) | IS -0.036 (p=0.8380) | OOS +0.107 (p=0.5690)
+  residual r_xx (3 splits): day=0.458  dayblk=0.499  index=0.432   <- is there a reach regime BEYOND vol+level?
+--- C2: ex-ante usable? prev-quarter instruments -> this-quarter MEASURABLE geometry ---
+  P(mfe>=1.0)  <- prev mean max(mfe)   all=+0.636(p=0.0000) IS=+0.575(p=0.0001) OOS=+0.544(p=0.0006)
+  P(mfe>=1.0)  <- prev vol             all=+0.423(p=0.0002) IS=+0.644(p=0.0000) OOS=+0.235(p=0.2005)
+  P(mfe>=1.5)  <- prev mean max(mfe)   all=+0.640(p=0.0000) IS=+0.572(p=0.0001) OOS=+0.575(p=0.0002)
+  P(mfe>=1.5)  <- prev vol             all=+0.409(p=0.0004) IS=+0.605(p=0.0000) OOS=+0.214(p=0.2458)
+  P(mfe>=2.0)  <- prev mean max(mfe)   all=+0.602(p=0.0000) IS=+0.516(p=0.0005) OOS=+0.608(p=0.0001)
+  P(mfe>=2.0)  <- prev vol             all=+0.371(p=0.0015) IS=+0.512(p=0.0006) OOS=+0.279(p=0.1246)
+  meanR        <- prev mean max(mfe)   all=+0.105(p=0.4007) IS=+0.099(p=0.5659) OOS=+0.040(p=0.8330)
+  meanR        <- prev vol             all=-0.024(p=0.8470) IS=+0.146(p=0.3968) OOS=-0.296(p=0.1009)
+--- C3: are the binary TP-hit targets themselves measurable at quarterly level? ---
+  P(mfe>=1.0)  r_xx: day=0.897  dayblk=0.891  index=0.924
+  P(mfe>=1.5)  r_xx: day=0.864  dayblk=0.883  index=0.896
+  P(mfe>=2.0)  r_xx: day=0.829  dayblk=0.880  index=0.871

@@ -1,0 +1,17 @@
+trades=19404 quarters=66 span=2010Q1..2026Q2  mean max(mfe)=0.7447 mean R=-0.0461
+--- B1: split-half reliability of quarterly means (4 splits) [POST-HOC attack on c125b] ---
+  [max_mfe ] r_xx index=0.935  day=0.934  dayblk=0.938  half=0.878 | real_frac n=trades 0.925 -> n=days 0.664 (n_tr=294 n_day=68)
+  [R       ] r_xx index=0.246  day=-0.164  dayblk=0.240  half=-0.046 | real_frac n=trades 0.000 -> n=days 0.000 (n_tr=294 n_day=68)
+  [hold    ] r_xx index=0.948  day=0.951  dayblk=0.921  half=0.855 | real_frac n=trades 0.929 -> n=days 0.731 (n_tr=294 n_day=68)
+--- B2: is quarterly max(mfe_R) just realized volatility? ---
+  rho(quarterly mean max(mfe_R), vol_level) = +0.7564 (p=0.00000, nq=66)
+  rho(quarterly mean max(mfe_R), ann_vol_pct) = +0.7564 (p=0.00000, nq=66)
+  rho(quarterly mean max(mfe_R), price_level) = +0.6564 (p=0.00000, nq=66)
+  rho(d mean max(mfe_R), dlog vol) = +0.7182 (p=0.00000)
+  rho(quarterly mean max(mfe_R), mean hold bars) = -0.9102 (p=0.00000)
+--- B3: THE operational test c125 never ran: does quarterly max(mfe_R) persist? ---
+  [max_mfe ] AR1 all=+0.619(p=0.0000,n=65)  IS=+0.573(p=0.0001,n=35)  OOS=+0.562(p=0.0003,n=30)
+  [R       ] AR1 all=+0.156(p=0.2098,n=65)  IS=+0.010(p=0.9538,n=35)  OOS=+0.283(p=0.1188,n=30)
+  [vol     ] AR1 all=+0.443(p=0.0001,n=65)  IS=+0.607(p=0.0000,n=35)  OOS=+0.244(p=0.1830,n=30)
+  [hold    ] AR1 all=+0.766(p=0.0000,n=65)  IS=+0.617(p=0.0000,n=35)  OOS=+0.786(p=0.0000,n=30)
+  rho(prev-quarter vol, this-quarter mean max(mfe_R)) = +0.3897 (p=0.0008, n=65)
