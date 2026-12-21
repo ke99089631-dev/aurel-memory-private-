@@ -1,0 +1,30 @@
+# rf127d — self-break: does the block-preserving null have POWER?  n=19404
+
+## 1. POWER: plant a true calendar-quarter effect of known size into |R|
+   (quarter-constant shift drawn once per quarter; target ICC_add = tau^2/(tau^2+var))
+   sd(|R|) = 0.5076   observed ICC_q(|R|) = +0.02735
+planted ICC  | tau       |  mean obs |    blk_mu |   blk_p95 |   p_blk | rejected at .05?
+0.000        | 0.0000    |  +0.02735 |  +0.02618 |  +0.02757 |   0.100 | 0/6
+0.005        | 0.0360    |  +0.03429 |  +0.02872 |  +0.03081 |   0.001 | 6/6
+0.010        | 0.0510    |  +0.03865 |  +0.03504 |  +0.03720 |   0.003 | 6/6
+0.020        | 0.0725    |  +0.05154 |  +0.05524 |  +0.05710 |   0.000 | 6/6
+0.027        | 0.0846    |  +0.05119 |  +0.04480 |  +0.04828 |   0.000 | 6/6
+0.050        | 0.1165    |  +0.07836 |  +0.05059 |  +0.05440 |   0.000 | 6/6
+
+## 2. is my null's geometry comparable to the observed cells? (off>0 drops a stub)
+   off=  0 -> k=66  n0=293.7  n=19404  ICC=+0.02735   (observed: k=66 n0=293.7 n=19404)
+   off= 50 -> k=67  n0=289.3  n=19404  ICC=+0.02748   (observed: k=66 n0=293.7 n=19404)
+   off=147 -> k=67  n0=289.3  n=19404  ICC=+0.02529   (observed: k=66 n0=293.7 n=19404)
+   off=293 -> k=67  n0=289.3  n=19404  ICC=+0.02601   (observed: k=66 n0=293.7 n=19404)
+   null with off=0 only (no stub, B=400): mu=+0.02624 p95=+0.02758  p=0.098  [obs +0.02735]
+
+## 3. the only quantity that BEAT the block null: 1[exit=TIME] (a MAX_HOLD=288 artifact)
+   ICC_q(1[TIME]) = +0.00555  blk_mu +0.00450  blk_p95 +0.00512  p_blk 0.0010  (B=1000)
+   Bonferroni over the ~44 ICC tests run in rf127a/b/c: alpha = 0.00114
+   calendar-quarter-of-year timeout rate (is it a season?):
+     Q1: n= 5050  P(TIME)=0.0422
+     Q2: n= 5132  P(TIME)=0.0431
+     Q3: n= 4607  P(TIME)=0.0434
+     Q4: n= 4615  P(TIME)=0.0516
+   month-of-year timeout rate:
+     01:0.037  02:0.049  03:0.041  04:0.042  05:0.042  06:0.045  07:0.047  08:0.042  09:0.041  10:0.039  11:0.056  12:0.061

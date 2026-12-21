@@ -1,0 +1,46 @@
+# rf127c — T3 overlap knife / T6 usability.  n=19404
+
+## T3. overlap knife applied to the DISPERSION functionals (c127 §6-2 omitted them)
+knife          | target       |   k(n0) |   obs ICC |   blk_p95 |   p_blk |  o/blk |     n
+none           | |R|          |  66( 294) |  +0.02735 |  +0.02761 |   0.105 |   1.04 | 19404
+none           | 1[R>=1]      |  66( 294) |  +0.00902 |  +0.00977 |   0.405 |   1.01 | 19404
+none           | 1[R<=-0.9]   |  66( 294) |  +0.00450 |  +0.00536 |   0.895 |   0.92 | 19404
+none           | mean R       |  66( 294) |  -0.00015 |  +0.00036 |   0.420 |   0.84 | 19404
+--------------------------------------------------------------------------------------------
+>4h            | |R|          |  66( 173) |  +0.03442 |  +0.03685 |   0.485 |   1.00 | 11452
+>4h            | 1[R>=1]      |  66( 173) |  +0.01076 |  +0.01332 |   0.785 |   0.93 | 11452
+>4h            | 1[R<=-0.9]   |  66( 173) |  +0.00414 |  +0.00591 |   0.955 |   0.83 | 11452
+>4h            | mean R       |  66( 173) |  -0.00169 |  +0.00025 |   1.000 |   2.57 | 11452
+--------------------------------------------------------------------------------------------
+>12h           | |R|          |  66(  92) |  +0.03281 |  +0.03580 |   0.530 |   1.00 |  6090
+>12h           | 1[R>=1]      |  66(  92) |  +0.01204 |  +0.01404 |   0.360 |   1.04 |  6090
+>12h           | 1[R<=-0.9]   |  66(  92) |  +0.00256 |  +0.00574 |   0.875 |   0.66 |  6090
+>12h           | mean R       |  66(  92) |  -0.00057 |  +0.00288 |   0.875 |  -0.69 |  6090
+--------------------------------------------------------------------------------------------
+>24h           | |R|          |  66(  59) |  +0.03266 |  +0.03580 |   0.320 |   1.04 |  3916
+>24h           | 1[R>=1]      |  66(  59) |  +0.00858 |  +0.01108 |   0.250 |   1.17 |  3916
+>24h           | 1[R<=-0.9]   |  66(  59) |  +0.00640 |  +0.01143 |   0.965 |   0.72 |  3916
+>24h           | mean R       |  66(  59) |  -0.00003 |  +0.00342 |   0.595 |  -0.10 |  3916
+--------------------------------------------------------------------------------------------
+
+## T6. is the dispersion regime KNOWABLE at the quarter's open?  (premise of §8-2)
+  (consecutive quarters only, n_pairs=65, OOS = quarters >= 2019Q1)
+  prevQ mean|R|  -> thisQ mean|R|              all=+0.640(p=0.0000,n=65)  IS=+0.556(p=0.000,n=35)  OOS=+0.626(p=0.000,n=30)
+  prevQ median sigma -> thisQ mean|R|          all=+0.728(p=0.0000,n=65)  IS=+0.661(p=0.000,n=35)  OOS=+0.685(p=0.000,n=30)
+  prevQ mean|R|  -> thisQ P(R>=1)              all=+0.613(p=0.0000,n=65)  IS=+0.488(p=0.001,n=35)  OOS=+0.536(p=0.001,n=30)
+  prevQ mean|R|  -> thisQ mean R  (THE payoff test) all=+0.108(p=0.3901,n=65)  IS=+0.101(p=0.561,n=35)  OOS=+0.058(p=0.760,n=30)
+  prevQ sigma    -> thisQ mean R  (THE payoff test) all=+0.086(p=0.4921,n=65)  IS=+0.070(p=0.686,n=35)  OOS=+0.138(p=0.460,n=30)
+  partial: prevQ mean|R| -> thisQ mean|R| GIVEN prevQ sigma : rho=+0.381 (p=0.0011, n=65)
+
+## T6b. §8-2's actual premise: does a LAGGED dispersion instrument move anything?
+   (tercile spread T3-T1 on the following quarter, vs the block-preserving null)
+   inst=prevQ mean|R| -> thisQ mean R   : T3-T1 = +0.00559  null mu +0.00017 p95 +0.03174  p=0.387 (n=65)
+   inst=prevQ mean|R| -> thisQ mean|R|  : T3-T1 = +0.11909  null mu -0.00038 p95 +0.04475  p=0.000 (n=65)
+   inst=prevQ mean|R| -> thisQ P(R>=1)  : T3-T1 = +0.05207  null mu -0.00006 p95 +0.02076  p=0.000 (n=65)
+
+## Holm over rf127's primary tests (alpha=0.05)  -- p from the FAIR (block) null
+test                 |       obs |    blk_mu |    p_blk | Holm alpha | verdict
+ICC_q(R^2)           |  +0.01575 |  +0.01475 |    0.072 |     0.0125 | NOT significant
+ICC_q(|R|)           |  +0.02735 |  +0.02628 |    0.115 |     0.0167 | NOT significant
+ICC_q(1[R>=1])       |  +0.00902 |  +0.00891 |    0.422 |     0.0250 | NOT significant
+ICC_q(1[R<=-0.9])    |  +0.00450 |  +0.00491 |    0.895 |     0.0500 | NOT significant

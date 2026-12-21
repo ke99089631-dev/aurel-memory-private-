@@ -1,0 +1,63 @@
+# rf127b — T2 denominator / T4 tails / T5 composition.  n=19404
+# scoring null = rf127a block-preserving (c127's iid null is shown once for scale)
+
+## T5-0. STRUCTURAL FACT c127 never stated: |R| is a constant for half the sample
+  SL    n= 9659 (49.8%)  R mean=-1.0000 sd=0.0000  |R| mean=1.0000 sd=0.0000
+  TP    n= 8873 (45.7%)  R mean=+0.9675 sd=0.7164  |R| mean=0.9675 sd=0.7164
+  TIME  n=  872 (4.5%)  R mean=+0.2063 sd=0.6687  |R| mean=0.4778 sd=0.5111
+  => SL exits are R = -1.000 EXACTLY (sd 0.000). All of |R|'s variance lives in
+     (a) the SL/TP/TIME mix and (b) the TP-side magnitude. 'Dispersion' is not a
+     property of R's distribution shape -- it is the exit-reason mix + reach size.
+
+## T2a. the denominator's own quarter structure (and era breakdown)
+  ICC_q(log risk) = +0.39280   blk_mu +0.39069  p_blk 0.400
+  risk: min 3.00  median 3.56  max 106.41   frac pinned at floor 3.0 = 0.2574
+    2010-2013: n= 4863  pinned=0.279  median risk=3.48
+    2014-2017: n= 3640  pinned=0.314  median risk=3.31
+    2018-2021: n= 4436  pinned=0.279  median risk=3.44
+    2022-2026: n= 6465  pinned=0.194  median risk=4.14
+
+## T2b. |R| with the denominator partialled out  (log|R| ~ log risk [, log sigma])
+  entry_sigma available for 1.000 of trades
+target                             |   obs ICC |    blk_mu |   blk_p95 |   p_blk |  o/blk |     n
+log|R| raw                         |  +0.01401 |  +0.01321 |  +0.01440 |   0.130 |   1.06 | 19404 
+log|R| ~ log risk  (R2=0.000)      |  +0.01530 |  +0.01439 |  +0.01535 |   0.070 |   1.06 | 19404 
+log|R| ~ log sigma (R2=0.013)      |  +0.00173 |  +0.00149 |  +0.00219 |   0.275 |   1.16 | 19403 
+log|R| ~ risk+sigma(R2=0.024)      |  -0.00005 |  -0.00015 |  +0.00047 |   0.405 |   0.32 | 19403 
+
+## T2c. c127 §8-1's own proposed test (risk==3.0 subset) + complement + era confound
+target                             |   obs ICC |    blk_mu |   blk_p95 |   p_blk |  o/blk |     n
+risk==3.0 (floor pinned)  |R|      |  +0.03283 |  +0.03028 |  +0.03562 |   0.200 |   1.08 |  4952 
+risk==3.0 (floor pinned)  1[R>=1]  |  +0.01088 |  +0.01027 |  +0.01313 |   0.345 |   1.06 |  4952 
+risk==3.0 (floor pinned)  1[R<=-0.9] |  +0.00313 |  +0.00305 |  +0.00511 |   0.495 |   1.03 |  4952 
+risk>3.0 (floor free)  |R|         |  +0.03660 |  +0.03551 |  +0.03687 |   0.115 |   1.03 | 14410 
+risk>3.0 (floor free)  1[R>=1]     |  +0.01173 |  +0.01196 |  +0.01298 |   0.655 |   0.98 | 14410 
+risk>3.0 (floor free)  1[R<=-0.9]  |  +0.00559 |  +0.00650 |  +0.00717 |   0.995 |   0.86 | 14410 
+  era share of floor-pinned trades (c127 did not state this confound):
+    2010-2013 holds 27.1% of all pinned trades
+    2014-2017 holds 22.9% of all pinned trades
+    2018-2021 holds 24.8% of all pinned trades
+    2022-2026 holds 25.2% of all pinned trades
+
+## T2d. FLOOR-FREE market-space dispersion:  |PnL_price| / sigma_entry
+target                             |   obs ICC |    blk_mu |   blk_p95 |   p_blk |  o/blk |     n
+|R|  (c127, SL-normalised)         |  +0.02734 |  +0.02615 |  +0.02776 |   0.135 |   1.05 | 19403 
+|R|*risk  (price space)            |  +0.23926 |  +0.23575 |  +0.25930 |   0.400 |   1.01 | 19403 
+|R|*risk/sigma (vol-norm)          |  +0.08917 |  +0.09044 |  +0.09280 |   0.825 |   0.99 | 19403 
+log(|R|*risk/sigma)                |  +0.06689 |  +0.06917 |  +0.07099 |   0.945 |   0.97 | 19403 
+
+## T4. tails: c127 reported rank(R)=0 but never rank(|R|)
+target                             |   obs ICC |    blk_mu |   blk_p95 |   p_blk |  o/blk |     n
+|R| (c127 star)                    |  +0.02735 |  +0.02608 |  +0.02737 |   0.060 |   1.05 | 19404 
+rank(|R|)                          |  +0.02711 |  +0.02686 |  +0.02817 |   0.370 |   1.01 | 19404 
+winsor p99 (2.93)                  |  +0.02847 |  +0.02766 |  +0.02926 |   0.170 |   1.03 | 19404 
+winsor p95 (1.81)                  |  +0.02865 |  +0.02813 |  +0.02952 |   0.285 |   1.02 | 19404 
+log|R|                             |  +0.01401 |  +0.01320 |  +0.01430 |   0.100 |   1.06 | 19404 
+
+## T5. exit-reason composition vs within-stratum dispersion
+target                             |   obs ICC |    blk_mu |   blk_p95 |   p_blk |  o/blk |     n
+1[exit=TP] (the mix itself)        |  +0.00058 |  +0.00112 |  +0.00156 |   0.970 |   0.51 | 19404 
+1[exit=TIME] (rule artifact)       |  +0.00555 |  +0.00450 |  +0.00518 |   0.000 |   1.23 | 19404 
+|R| | TP only                      |  +0.04832 |  +0.04674 |  +0.05003 |   0.245 |   1.03 |  8873 
+|R| | exclude TIME                 |  +0.02311 |  +0.02228 |  +0.02379 |   0.155 |   1.04 | 18532 
+hold | TP only                     |  +0.04462 |  +0.04185 |  +0.04501 |   0.090 |   1.07 |  8873 
