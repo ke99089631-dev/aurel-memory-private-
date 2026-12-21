@@ -1,0 +1,31 @@
+# c127b — POST-HOC addendum (not pre-registered)
+
+## b1. Exact noise ceiling of 'sort quarters by realised mean -> read T3-T1'
+     null = size-preserving label shuffle (B=400). This is the EXACT procedure used by c125 T1.
+outcome | sd_trade |  observed | null mean |  null p95 |       p |   obs/p95
+Y_R     |   1.0864 |   +0.1333 |   +0.1379 |   +0.1597 |   0.635 |      0.84
+Y_M     |   0.7169 |   +0.3081 |   +0.0897 |   +0.1035 |   0.000 |      2.98
+Y_P     |   0.3256 |   +0.1190 |   +0.0410 |   +0.0475 |   0.000 |      2.51
+Y_H     |  69.5009 |  +35.2257 |   +8.7666 |  +10.0743 |   0.000 |      3.50
+Y_psi   |   0.1762 |   +0.0551 |   +0.0219 |   +0.0254 |   0.000 |      2.17
+
+  => read: for Y_R the 'perfect oracle' gain is INSIDE its own noise band (p=0.635).
+     c125 T1 reported +0.0351 R for a REAL (kappa) tercile; the pure-noise ceiling of the same
+     procedure on the same cells is +0.1379 (null mean) / +0.1597 (null p95).
+
+## b2. psi — the only non-flat rung (day 0.1023 vs week 0.0226). C1 overlap knife + placebo.
+subset                     |   ICC_day |      k |     n0 |  null p95 |       p
+all trades / Y_psi         |   +0.1023 |   3904 |   4.83 |   +0.0086 |   0.000
+all trades / Y_M           |   +0.0377 |   3904 |   4.83 |   +0.0094 |   0.000
+sep>4h / Y_psi             |   +0.0331 |   3677 |   2.98 |   +0.0199 |   0.005
+sep>4h / Y_M               |   +0.0111 |   3677 |   2.98 |   +0.0183 |   0.145
+sep>12h / Y_psi            |   -0.0304 |   2463 |   2.00 |   +0.0335 |   0.935
+sep>12h / Y_M              |   +0.0350 |   2464 |   2.00 |   +0.0333 |   0.045
+
+## b3. What a PERFECT quarter call is worth per trade (sd of the true cell effect = sqrt(ICC)*sd)
+outcome |    ICC_q |  sqrt*sd | meaning
+Y_R     |  -0.0001 |   0.0000 | 1sd better quarter shifts the mean outcome by 0.0000 (= 0.0% of a trade sd)
+Y_M     |  +0.0369 |   0.1376 | 1sd better quarter shifts the mean outcome by 0.1376 (= 19.2% of a trade sd)
+Y_P     |  +0.0282 |   0.0546 | 1sd better quarter shifts the mean outcome by 0.0546 (= 16.8% of a trade sd)
+Y_H     |  +0.0456 |  14.8456 | 1sd better quarter shifts the mean outcome by 14.8456 (= 21.4% of a trade sd)
+Y_psi   |  +0.0155 |   0.0219 | 1sd better quarter shifts the mean outcome by 0.0219 (= 12.4% of a trade sd)

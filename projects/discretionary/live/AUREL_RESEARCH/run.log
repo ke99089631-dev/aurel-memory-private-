@@ -3133,3 +3133,29 @@ Cycle complete. All writes confined to `AUREL_RESEARCH/` (other modified files i
 Runtime 102.8s + 3.6s + 5.1s. No promotion candidate; `PROMOTED.md` unchanged.
 2026/12/21  6:46:14.92 done
 ========== 2026/12/21 12:30:02.73 cycle start ==========
+Cycle complete. One entry appended to `findings/2026-12-21.md`, with real numbers.
+
+## What I ran
+
+**cycle127 — "which *level* does the regime live at?"** Pre-registered in `data/c127_prereg.md` before seeing any number; three scripts, all post-processing of existing caches (`c1_reaccel_paths_2010_2026.json` + `XAU_m5_close.npz`). No new scan, no per-bar cache build, no MT5, nothing touched outside `AUREL_RESEARCH/`.
+
+The pick: cycles 121–126 all hunted *quarterly* regime instruments, and rf126 had just broken the last one as "significant but empty." Rather than swap in another instrument, I measured the ceiling every instrument shares — the per-trade intraclass correlation (ICC), i.e. what fraction of a trade's outcome variance the quarter explains at all. 19,404 trades instead of 66 cells.
+
+## Result — pre-registered HIT 2/5, but the yield is three numbers
+
+- **ICC_quarter(mean R) = −0.00015**, band [−0.0011, +0.0007], size-preserving-shuffle p=0.600, SE 0.0015. Zero in all 4 eras and all 7 levels. A *precise* zero, not an underpowered one — the same estimator returns p=0.000 for four geometry targets in the same table (positive control built in). So no quarterly instrument can move expected per-trade R; there is nothing to move.
+- **The "sort quarters by realised mean, read T3−T1" procedure has a pure-noise ceiling of +0.1379R** (p95 +0.1597). A *perfect* oracle scores +0.1333 — inside its own null band (p=0.635). c125's celebrated +0.0351 is 25% of the null mean. Same procedure is healthy on geometry (2.2–3.5× null p95).
+- **c125b's `r_xx(max mfe)=0.934` has no mechanism in it**: predicting OOS reliability from IS ICC alone via Spearman–Brown lands at 0.9116 vs 0.913 measured. The four-cycle argument over "is r_xx 0.24 or 0.00 or −0.21" was a cell-size accounting question.
+
+## The counter-argument changed the conclusion
+
+Charter §C requires breaking my own result in code, not prose. A one-way ICC decomposes only the *mean*, and R is fat-tailed. So I ran it on R's tails and scale: **win rate +0.0090, stop-out rate +0.0045, |R| +0.0274, R² +0.0158 — all p=0.000**, while mean R and rank(R) are flat (p=0.565/0.700). Both tails thicken together and cancel exactly in location.
+
+**The quarter is a dispersion regime, not a location regime.** That folds c126's "vol instrument in path clothing" and rf126's "τ_q is hold renamed" into one proposition — and it says the only place expected value can move is convexity (exit asymmetry), not sizing or entries.
+
+I logged the honest caveat against my own finding: |R|'s ICC may carry the known SL-floor scale drift (floor-stick rate 0.290→0.018), so it must not be cited as a market property until the `risk==3.0` subset re-test (backlog H128-A, ~10s).
+
+Also recorded: three flaws in my own prereg (a level-independent `minn` that degenerated `day`; the overlap knife not aimed at ψ, the one rung that turned out to matter and then died under it, 0.1023 → −0.0304; and an A4 threshold set at 0.10·sd when the null mean was 0.127·sd — unreachable by construction). Those became methodology 419–421.
+
+`PROMOTED.md` unchanged, no promotion candidate. `backlog.md` and `DATA_MAP.md` updated — DATA_MAP gained a new section type: not "what data can we read" but "where in the readable data is there information," as a reusable ICC ladder.
+2026/12/21 12:46:05.21 done
