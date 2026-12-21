@@ -1,0 +1,61 @@
+[R3] family-wise max-T over all 12 cells (4 windows x 3 K), shared relative shifts.
+   observed max-t = 3.338 at ('OOS_2018_26', 25)  (per-cell t: IS_/25:2.90, IS_/50:2.96, IS_/250:2.04, OOS/25:3.34, OOS/50:3.32, OOS/250:2.87, OOS/25:2.22, OOS/50:2.04, OOS/250:1.64, rec/25:1.72, rec/50:1.84, rec/250:1.47)
+   family null mean max-t = 0.960, p95 = 2.311
+   >>> FAMILY-WISE p = 0.0167   (c129 quoted per-cell p=0.0052 for the best cell)
+   mean off-diagonal cell correlation = 0.585; effective independent cells = 2.26 of 12
+
+[R4] double the transaction cost: R' = R - TRIG_SPREAD/risk (one extra spread per trade).
+   extra cost in R units: mean 0.0577, p10 0.0327, p90 0.0733
+   corr(cost_i, cost_(i-1)) = +0.4714  (an autocorrelated deterministic component injected straight into R)
+  IS_2010_17       n= 7503 meanR=-0.1052  K25: +2.77% p=0.0035 z=-2.83 | K50: +2.63% p=0.0068 z=-2.91 | K250: +1.63% p=0.0335 z=-2.04
+  OOS_2018_26      n=10901 meanR=-0.0999  K25: +3.93% p=0.0051 z=-3.36 | K50: +3.80% p=0.0076 z=-3.31 | K250: +3.20% p=0.0222 z=-2.85
+  OOS_2018_21      n= 4436 meanR=-0.1226  K25: +4.00% p=0.0086 z=-2.22 | K50: +3.64% p=0.0187 z=-2.05 | K250: +2.93% p=0.0566 z=-1.66
+  recent_2022_26   n= 6465 meanR=-0.0844  K25: +2.13% p=0.0166 z=-1.79 | K50: +2.10% p=0.0138 z=-1.86 | K250: +1.48% p=0.0466 z=-1.47
+
+[R5] placebos. P1/P2 use only `risk` (known at entry, contains zero realised R).
+     P3 uses only the SIGN of past R (specificity probe - it is NOT realised-R-free).
+   --- P1_risk_self ---
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: -2.19% p=0.9981 z=+2.61 | K50: -2.19% p=0.9981 z=+2.61 | K250: -2.19% p=0.9981 z=+2.61
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +0.91% p=0.2507 z=-0.50 | K50: +0.91% p=0.2507 z=-0.50 | K250: +0.91% p=0.2507 z=-0.50
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: -1.54% p=0.9139 z=+1.34 | K50: -1.54% p=0.9139 z=+1.34 | K250: -1.54% p=0.9139 z=+1.34
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +0.10% p=0.4633 z=-0.04 | K50: +0.10% p=0.4633 z=-0.04 | K250: +0.10% p=0.4633 z=-0.04
+   share of s-hat's alignment reduction reproduced: median -17.8% , OOS_2018_26 K25 +24.3%
+   --- P2_risk_trailK ---
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: +2.05% p=0.0161 z=-2.46 | K50: +1.97% p=0.0204 z=-2.33 | K250: +1.80% p=0.0440 z=-2.13
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +8.45% p=0.0014 z=-3.68 | K50: +8.31% p=0.0039 z=-3.58 | K250: +7.54% p=0.0171 z=-3.21
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +4.00% p=0.0027 z=-2.40 | K50: +3.96% p=0.0090 z=-2.27 | K250: +3.36% p=0.0392 z=-1.76
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +8.08% p=0.0025 z=-2.33 | K50: +7.80% p=0.0070 z=-2.23 | K250: +6.84% p=0.0311 z=-1.92
+   share of s-hat's alignment reduction reproduced: median +172.8% , OOS_2018_26 K25 +224.6%
+   --- P3_sign_only ---
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: -0.53% p=0.6949 z=+0.46 | K50: -0.27% p=0.6320 z=+0.36 | K250: +0.36% p=0.2030 z=-0.88
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +2.82% p=0.0058 z=-2.65 | K50: +1.82% p=0.0237 z=-2.15 | K250: +1.67% p=0.0226 z=-2.36
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +2.39% p=0.0737 z=-1.44 | K50: +2.06% p=0.0771 z=-1.53 | K250: +1.99% p=0.0609 z=-1.63
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +2.13% p=0.0394 z=-1.68 | K50: +0.91% p=0.2206 z=-0.93 | K250: +0.71% p=0.2396 z=-0.97
+   share of s-hat's alignment reduction reproduced: median +51.6% , OOS_2018_26 K25 +74.8%
+
+[R6] |R| by exit_reason:  SL is a POINT MASS at exactly 1.0 (sd 0) and is 49.8% of trades.
+   TP    n= 8873  mean R +0.9675  mean|R| 0.9675  sd|R| 0.7163
+   SL    n= 9659  mean R -1.0000  mean|R| 1.0000  sd|R| 0.0000
+   TIME  n=  872  mean R +0.2063  mean|R| 0.4778  sd|R| 0.5108
+   var(R)=1.1804 = var(comp)0.9256 + var(mag)0.2547 (sum 1.1804)
+   --- target = R6a_composition_only ---
+  IS_2010_17       n= 7503 meanR=-0.0148  K25: +0.07% p=0.1355 z=-1.02 | K50: +0.11% p=0.0461 z=-1.74 | K250: +0.11% p=0.0420 z=-2.05
+  OOS_2018_26      n=10901 meanR=-0.0702  K25: +0.20% p=0.0494 z=-2.25 | K50: +0.20% p=0.0592 z=-2.25 | K250: +0.24% p=0.0289 z=-2.74
+  OOS_2018_21      n= 4436 meanR=-0.0301  K25: +0.37% p=0.0509 z=-1.68 | K50: +0.32% p=0.0764 z=-1.50 | K250: +0.36% p=0.0622 z=-1.65
+  recent_2022_26   n= 6465 meanR=-0.0978  K25: -0.02% p=0.6040 z=+0.27 | K50: +0.02% p=0.3794 z=-0.36 | K250: +0.04% p=0.2733 z=-0.83
+   --- target = R6b_magnitude_only ---
+  IS_2010_17       n= 7503 meanR=-0.0287  K25: +4.89% p=0.0036 z=-2.62 | K50: +4.65% p=0.0068 z=-2.83 | K250: +1.97% p=0.0489 z=-1.49
+  OOS_2018_26      n=10901 meanR=+0.0248  K25: +6.16% p=0.0059 z=-2.95 | K50: +5.49% p=0.0081 z=-2.75 | K250: +5.10% p=0.0222 z=-2.71
+  OOS_2018_21      n= 4436 meanR=-0.0318  K25: +6.30% p=0.0086 z=-2.38 | K50: +4.31% p=0.0408 z=-1.73 | K250: +3.84% p=0.0566 z=-1.71
+  recent_2022_26   n= 6465 meanR=+0.0636  K25: +3.35% p=0.0540 z=-1.46 | K50: +3.18% p=0.0415 z=-1.52 | K250: +2.64% p=0.0492 z=-1.48
+   absolute variance removed by alignment (var_null_mean - var_aligned):
+   IS_2010_17       K25: tot 0.03111 comp 0.00068 (2%) mag 0.01117 (36%) | K50: tot 0.02941 comp 0.00100 (3%) mag 0.01057 (36%) | K250: tot 0.01778 comp 0.00100 (6%) mag 0.00445 (25%)
+   OOS_2018_26      K25: tot 0.04819 comp 0.00191 (4%) mag 0.01759 (37%) | K50: tot 0.04697 comp 0.00186 (4%) mag 0.01561 (33%) | K250: tot 0.03949 comp 0.00222 (6%) mag 0.01441 (36%)
+   OOS_2018_21      K25: tot 0.04127 comp 0.00348 (8%) mag 0.01264 (31%) | K50: tot 0.03724 comp 0.00303 (8%) mag 0.00862 (23%) | K250: tot 0.02976 comp 0.00335 (11%) mag 0.00765 (26%)
+   recent_2022_26   K25: tot 0.02882 comp -0.00017 (-1%) mag 0.01137 (39%) | K50: tot 0.02917 comp 0.00020 (1%) mag 0.01073 (37%) | K250: tot 0.02061 comp 0.00039 (2%) mag 0.00885 (43%)
+   --- predictor built from exit-reason group-mean |R| only, applied to real R ---
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: +0.31% p=0.0087 z=-2.61 | K50: +0.25% p=0.0109 z=-2.57 | K250: +0.13% p=0.0391 z=-1.86
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +0.33% p=0.0225 z=-2.39 | K50: +0.35% p=0.0135 z=-2.69 | K250: +0.35% p=0.0070 z=-2.83
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +0.49% p=0.0352 z=-1.76 | K50: +0.54% p=0.0083 z=-2.06 | K250: +0.44% p=0.0469 z=-1.73
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +0.10% p=0.2186 z=-0.85 | K50: +0.10% p=0.1930 z=-0.95 | K250: +0.15% p=0.0204 z=-1.68
+   share of s-hat reproduced by composition-only predictor: median +9.8%

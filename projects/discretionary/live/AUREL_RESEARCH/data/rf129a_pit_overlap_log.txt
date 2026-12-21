@@ -1,0 +1,42 @@
+[0] FFT-vs-bruteforce max abs diff = 1.554e-15  (aligned var 1.375763505 vs 1.375763505)
+[0] REPRODUCTION of c129d D1 (index-based s, exhaustive shift null):
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: +2.80% p=0.0035 z=-2.90 | K50: +2.66% p=0.0068 z=-2.96 | K250: +1.62% p=0.0335 z=-2.04
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +3.76% p=0.0052 z=-3.34 | K50: +3.69% p=0.0074 z=-3.32 | K250: +3.11% p=0.0228 z=-2.87
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +3.81% p=0.0072 z=-2.22 | K50: +3.45% p=0.0160 z=-2.04 | K250: +2.77% p=0.0566 z=-1.64
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +2.04% p=0.0190 z=-1.72 | K50: +2.08% p=0.0138 z=-1.84 | K250: +1.48% p=0.0495 z=-1.47
+[0] max |align% - c129d align%| = 0.0000 pp  -> reproduction OK
+[0] lag-1 autocorr(|R|) full = +0.07395  (c129 T0 = +0.06315)
+
+[R1] availability-time leak size (|R_j| is only known at exit_time_j):
+   K=  25: mean 0.100/25 unavailable, 9.3% of entries use >=1 unclosed trade
+   K=  50: mean 0.100/50 unavailable, 9.3% of entries use >=1 unclosed trade
+   K= 250: mean 0.100/250 unavailable, 9.3% of entries use >=1 unclosed trade
+   adjacent pair (i-1,i) still open at entry i: 6.92%
+[R1] POINT-IN-TIME rebuilt s (only trades closed before entry):
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: +2.80% p=0.0036 z=-2.90 | K50: +2.65% p=0.0069 z=-2.94 | K250: +1.61% p=0.0335 z=-2.03
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +3.76% p=0.0055 z=-3.35 | K50: +3.68% p=0.0075 z=-3.33 | K250: +3.11% p=0.0229 z=-2.87
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +3.72% p=0.0097 z=-2.18 | K50: +3.41% p=0.0178 z=-2.02 | K250: +2.76% p=0.0564 z=-1.63
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +2.09% p=0.0172 z=-1.77 | K50: +2.10% p=0.0131 z=-1.87 | K250: +1.48% p=0.0492 z=-1.47
+[R1] delta vs c129 (align%, pp):
+   IS_2010_17 K25:-0.001 K50:-0.013 K250:-0.005
+   OOS_2018_26 K25:-0.007 K50:-0.006 K250:-0.003
+   OOS_2018_21 K25:-0.088 K50:-0.044 K250:-0.011
+   recent_2022_26 K25:+0.050 K50:+0.020 K250:+0.002
+
+[R2a] lag-1 autocorr(|R|) of ADJACENT pairs, split by wall-clock gap entry_i - exit_(i-1):
+   overlap (<0)   n=  1342  corr(|R_i-1|,|R_i|) = +0.24096
+   0-1h           n=  5114  corr(|R_i-1|,|R_i|) = +0.06984
+   1-6h           n= 10456  corr(|R_i-1|,|R_i|) = +0.03556
+   6-24h          n=  1588  corr(|R_i-1|,|R_i|) = +0.02779
+   >24h           n=   903  corr(|R_i-1|,|R_i|) = +0.07884
+
+[R2b] episodes (time-disjoint clusters of overlapping trades): 17519 for 19404 trades (mean 1.11 trades/episode, max 13)
+   adjacent pairs inside the same episode: 9.71%
+   lag-1 autocorr WITHIN same episode : +0.22115 (n=1885)
+   lag-1 autocorr ACROSS episodes     : +0.05294 (n=17518)
+[R2b] thinned series (1 trade per episode): n=17519  lag-1 autocorr(|R|) = +0.05762
+[R2b] statistic on the time-disjoint (thinned) series:
+  IS_2010_17       n= 6665 meanR=-0.0473  K25: +2.86% p=0.0062 z=-2.82 | K50: +2.78% p=0.0077 z=-2.90 | K250: +1.78% p=0.0377 z=-2.08
+  OOS_2018_26      n= 9854 meanR=-0.0526  K25: +3.61% p=0.0053 z=-3.30 | K50: +3.47% p=0.0076 z=-3.24 | K250: +2.97% p=0.0255 z=-2.85
+  OOS_2018_21      n= 4016 meanR=-0.0720  K25: +3.08% p=0.0154 z=-1.95 | K50: +2.94% p=0.0212 z=-1.90 | K250: +2.43% p=0.0625 z=-1.57
+  recent_2022_26   n= 5838 meanR=-0.0392  K25: +2.22% p=0.0101 z=-1.89 | K50: +2.01% p=0.0132 z=-1.81 | K250: +1.42% p=0.0560 z=-1.44
