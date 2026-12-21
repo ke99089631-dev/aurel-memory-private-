@@ -1,0 +1,5 @@
+[T=1.0] OOS per-trade +0.0229R | affected 3004 (0.276) | giveback +0.0830R = 1.52 spreads | median -0.0740 | frac>0 0.451 | top10% share 2.407 | breakeven 1.52 spreads | net after 1 spread +0.0079
+[T=2.0] OOS per-trade +0.0110R | affected 705 (0.065) | giveback +0.1699R = 3.12 spreads | median -0.0070 | frac>0 0.498 | top10% share 1.753 | breakeven 3.12 spreads | net after 1 spread +0.0075
+[T=3.0] OOS per-trade +0.0086R | affected 191 (0.018) | giveback +0.4908R = 9.01 spreads | median +0.2150 | frac>0 0.618 | top10% share 0.811 | breakeven 9.01 spreads | net after 1 spread +0.0076
+[detail] {"mean_actual_R_given_touched_2R": 1.8303640226628897, "frac_ending_below_1R_after_touching_2R": 0.18413597733711048, "frac_ending_at_SL_after_touching_2R": 0.141643059490085, "frac_ending_above_2R": 0.5014164305949008, "mean_R_when_above_2R": 2.8435367231638415, "median_hold_affected": 19.0}
+[done] 2.1s -> C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\data\c130d_fix_cost_and_tail.json

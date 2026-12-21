@@ -1,0 +1,24 @@
+[A0] {"n": 19404, "path_cap": 49, "frac_hold_gt_49": 0.23381776953205524, "frac_plen_lt_hold": 0.23381776953205524, "plen_equals_min_hold_49": 0.23711605854462997, "frac_hold_gt_49_among_TIME": 1.0, "frac_hold_gt_49_among_TP": 0.18877493519666402, "frac_hold_gt_49_among_SL": 0.20602546847499742, "mean_hold": 43.86961451247166, "median_hold": 16.0, "backlog_claim": "92.1% (cycle128 needs-cache item) -> CHECK"}
+[A1] {"frac_mae_ge_1_in_path": 0.3423005565862709, "P(exit=SL | mae>=1 in path)": 1.0, "P(mae>=1 in path | exit=SL)": 0.687648824930117, "mean_actual_R_when_mae_ge_1": -1.0, "frac_actual_R_gt0_when_mae_ge_1": 0.0, "min_R_in_ledger": -1.0, "n_winners_killed_by_B": 0}
+[A2 T= 0.5] IS d=+0.0087 OOS d=+0.0225 REC d=+0.0225 fracTP=0.549
+[A2 T=0.75] IS d=+0.0053 OOS d=+0.0258 REC d=+0.0297 fracTP=0.376
+[A2 T= 1.0] IS d=+0.0103 OOS d=+0.0229 REC d=+0.0254 fracTP=0.257
+[A2 T=1.25] IS d=+0.0148 OOS d=+0.0228 REC d=+0.0291 fracTP=0.175
+[A2 T= 1.5] IS d=+0.0133 OOS d=+0.0172 REC d=+0.0205 fracTP=0.122
+[A2 T= 2.0] IS d=+0.0059 OOS d=+0.0110 REC d=+0.0152 fracTP=0.056
+[A2 T= 2.5] IS d=+0.0087 OOS d=+0.0102 REC d=+0.0169 fracTP=0.029
+[A2 T= 3.0] IS d=+0.0060 OOS d=+0.0086 REC d=+0.0136 fracTP=0.015
+[A2 T= 4.0] IS d=+0.0035 OOS d=+0.0070 REC d=+0.0096 fracTP=0.005
+[A3 T=1.0 IS] mean_D=+0.0103 z=+1.69 p=0.0787
+[A3 T=1.0 OOS] mean_D=+0.0229 z=+3.71 p=0.0000
+[A3 T=1.0 RECENT] mean_D=+0.0254 z=+2.77 p=0.0080
+[A3 T=2.0 IS] mean_D=+0.0059 z=+1.56 p=0.1133
+[A3 T=2.0 OOS] mean_D=+0.0110 z=+2.83 p=0.0040
+[A3 T=2.0 RECENT] mean_D=+0.0152 z=+2.61 p=0.0133
+[A4 T=1.0] TP=+0.0229 SL=+0.0000 fb=+0.0000 top1%share=-1.309 trimmed=+0.0044
+[A4 T=2.0] TP=+0.0110 SL=+0.0000 fb=+0.0000 top1%share=1.972 trimmed=+0.0000
+[A5] years with mean_D>0: 11/17
+[A6 T=1.0] OOS-full n=8708 mean_D=+0.0113
+[A6 T=2.0] OOS-full n=8708 mean_D=+0.0111
+[A7] {"c0.0_OOS": 0.010986423263920742, "c0.0_RECENT": 0.015211755607115237, "c0.02_OOS": 0.002378038712044765, "c0.02_RECENT": 0.005621655065738591, "c0.05_OOS": -0.010534538115769192, "c0.05_RECENT": -0.008763495746326367, "c0.1_OOS": -0.03205549949545913, "c0.1_RECENT": -0.032738747099767984}
+[done] 154.1s -> C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\data\c130b_counter.json

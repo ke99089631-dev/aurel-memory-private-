@@ -1,0 +1,160 @@
+{
+ "meta": {
+  "repairs": [
+   "c130b A7 / c130c breakeven: cost charged on SL branch (identity) -> wrong",
+   "c130b A4 mean_D_trimmed5pct: invalid, D==0 on 94.5% of trades"
+  ],
+  "runtime_s": 2.1
+ },
+ "corrected": {
+  "T1.0": {
+   "IS": {
+    "mean_D_per_trade": 0.010261761961881916,
+    "frac_R_actually_changed": 0.22817539650806345,
+    "n_affected": 1712,
+    "breakeven_cost_R_per_changed_exit": 0.0449731308411215,
+    "breakeven_in_spreads_CORRECTED": 0.7283391315496747,
+    "net_after_1_spread_on_changed": -0.0038275015657389874,
+    "net_after_2_spreads_on_changed": -0.01791676509335989,
+    "mean_giveback_R": 0.044973130841121485,
+    "median_giveback_R": -0.02499999999999991,
+    "frac_giveback_positive": 0.4772196261682243,
+    "p_sign_test": 0.06271721192089129,
+    "share_of_total_from_top10pct": 4.441904563992,
+    "mean_giveback_in_spreads": 0.7283391315496744
+   },
+   "OOS": {
+    "mean_D_per_trade": 0.022869644986698464,
+    "frac_R_actually_changed": 0.275571048527658,
+    "n_affected": 3004,
+    "breakeven_cost_R_per_changed_exit": 0.08299001331557922,
+    "breakeven_in_spreads_CORRECTED": 1.523807877089752,
+    "net_after_1_spread_on_changed": 0.007861424245396017,
+    "net_after_2_spreads_on_changed": -0.007146796495906431,
+    "mean_giveback_R": 0.08299001331557923,
+    "median_giveback_R": -0.07400000000000007,
+    "frac_giveback_positive": 0.45139813581890814,
+    "p_sign_test": null,
+    "share_of_total_from_top10pct": 2.406719561014352,
+    "mean_giveback_in_spreads": 1.5238078770897523
+   },
+   "RECENT": {
+    "mean_D_per_trade": 0.025442536736272232,
+    "frac_R_actually_changed": 0.30843000773395207,
+    "n_affected": 1994,
+    "breakeven_cost_R_per_changed_exit": 0.08249047141424272,
+    "breakeven_in_spreads_CORRECTED": 1.6451324484034984,
+    "net_after_1_spread_on_changed": 0.009977194258247026,
+    "net_after_2_spreads_on_changed": -0.00548814821977818,
+    "mean_giveback_R": 0.08249047141424272,
+    "median_giveback_R": -0.08850000000000002,
+    "frac_giveback_positive": 0.45135406218655966,
+    "p_sign_test": 1.5232186299545204e-05,
+    "share_of_total_from_top10pct": 2.419658815947862,
+    "mean_giveback_in_spreads": 1.6451324484034984
+   }
+  },
+  "T2.0": {
+   "IS": {
+    "mean_D_per_trade": 0.0059480207916833274,
+    "frac_R_actually_changed": 0.04384912701586032,
+    "n_affected": 329,
+    "breakeven_cost_R_per_changed_exit": 0.13564741641337388,
+    "breakeven_in_spreads_CORRECTED": 2.1968077298531727,
+    "net_after_1_spread_on_changed": 0.0032404462002187965,
+    "net_after_2_spreads_on_changed": 0.0005328716087542656,
+    "mean_giveback_R": 0.13564741641337386,
+    "median_giveback_R": 0.07400000000000007,
+    "frac_giveback_positive": 0.5379939209726444,
+    "p_sign_test": 0.18569784050332303,
+    "share_of_total_from_top10pct": 1.8962086582414626,
+    "mean_giveback_in_spreads": 2.1968077298531723
+   },
+   "OOS": {
+    "mean_D_per_trade": 0.010986423263920742,
+    "frac_R_actually_changed": 0.06467296578295569,
+    "n_affected": 705,
+    "breakeven_cost_R_per_changed_exit": 0.16987659574468086,
+    "breakeven_in_spreads_CORRECTED": 3.119161985727047,
+    "net_after_1_spread_on_changed": 0.007464187703794835,
+    "net_after_2_spreads_on_changed": 0.003941952143668928,
+    "mean_giveback_R": 0.16987659574468086,
+    "median_giveback_R": -0.007000000000000117,
+    "frac_giveback_positive": 0.4978723404255319,
+    "p_sign_test": 0.9399636999197295,
+    "share_of_total_from_top10pct": 1.7534630896019638,
+    "mean_giveback_in_spreads": 3.119161985727047
+   },
+   "RECENT": {
+    "mean_D_per_trade": 0.015211755607115237,
+    "frac_R_actually_changed": 0.08089713843774168,
+    "n_affected": 523,
+    "breakeven_cost_R_per_changed_exit": 0.18803824091778204,
+    "breakeven_in_spreads_CORRECTED": 3.7501035740371096,
+    "net_after_1_spread_on_changed": 0.011155399480732499,
+    "net_after_2_spreads_on_changed": 0.007099043354349759,
+    "mean_giveback_R": 0.188038240917782,
+    "median_giveback_R": -0.016999999999999904,
+    "frac_giveback_positive": 0.491395793499044,
+    "p_sign_test": 0.7265139394338729,
+    "share_of_total_from_top10pct": 1.5862686081509803,
+    "mean_giveback_in_spreads": 3.750103574037109
+   }
+  },
+  "T3.0": {
+   "IS": {
+    "mean_D_per_trade": 0.005989604158336665,
+    "frac_R_actually_changed": 0.012261761961881914,
+    "n_affected": 92,
+    "breakeven_cost_R_per_changed_exit": 0.4884782608695652,
+    "breakeven_in_spreads_CORRECTED": 7.910897588151159,
+    "net_after_1_spread_on_changed": 0.00523247083792713,
+    "net_after_2_spreads_on_changed": 0.004475337517517596,
+    "mean_giveback_R": 0.4884782608695652,
+    "median_giveback_R": 0.5150000000000001,
+    "frac_giveback_positive": 0.6521739130434783,
+    "p_sign_test": 0.004609105461459266,
+    "share_of_total_from_top10pct": 0.625923453493547,
+    "mean_giveback_in_spreads": 7.910897588151159
+   },
+   "OOS": {
+    "mean_D_per_trade": 0.008599027612145675,
+    "frac_R_actually_changed": 0.01752132831850289,
+    "n_affected": 191,
+    "breakeven_cost_R_per_changed_exit": 0.49077486910994766,
+    "breakeven_in_spreads_CORRECTED": 9.011284388925883,
+    "net_after_1_spread_on_changed": 0.007644776559686032,
+    "net_after_2_spreads_on_changed": 0.006690525507226389,
+    "mean_giveback_R": 0.49077486910994766,
+    "median_giveback_R": 0.21499999999999986,
+    "frac_giveback_positive": 0.6178010471204188,
+    "p_sign_test": 0.0013902601073185607,
+    "share_of_total_from_top10pct": 0.8107704452836629,
+    "mean_giveback_in_spreads": 9.011284388925883
+   },
+   "RECENT": {
+    "mean_D_per_trade": 0.013580665119876255,
+    "frac_R_actually_changed": 0.024129930394431554,
+    "n_affected": 156,
+    "breakeven_cost_R_per_changed_exit": 0.5628141025641025,
+    "breakeven_in_spreads_CORRECTED": 11.224372059867195,
+    "net_after_1_spread_on_changed": 0.012370738627111997,
+    "net_after_2_spreads_on_changed": 0.011160812134347737,
+    "mean_giveback_R": 0.5628141025641026,
+    "median_giveback_R": 0.24950000000000006,
+    "frac_giveback_positive": 0.6217948717948718,
+    "p_sign_test": 0.002930581611216729,
+    "share_of_total_from_top10pct": 0.6833790817663071,
+    "mean_giveback_in_spreads": 11.224372059867198
+   }
+  }
+ },
+ "detail_T2_OOS": {
+  "mean_actual_R_given_touched_2R": 1.8303640226628897,
+  "frac_ending_below_1R_after_touching_2R": 0.18413597733711048,
+  "frac_ending_at_SL_after_touching_2R": 0.141643059490085,
+  "frac_ending_above_2R": 0.5014164305949008,
+  "mean_R_when_above_2R": 2.8435367231638415,
+  "median_hold_affected": 19.0
+ }
+}

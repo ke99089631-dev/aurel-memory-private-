@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "frozen_spread_price_units": 0.22,
+  "runtime_s": 1.6
+ },
+ "spread_in_R": {
+  "mean": 0.057679598403729784,
+  "median": 0.06179775280898876,
+  "p10": 0.032697224315221436,
+  "p90": 0.07333333333333333,
+  "risk_median_price": 3.56
+ },
+ "pricing": {
+  "T1.0": {
+   "IS": {
+    "mean_D": 0.010261761961881916,
+    "frac_changed": 0.5191256830601093,
+    "breakeven_cost_R_per_changed_exit": 0.019767394094993583,
+    "breakeven_in_spreads": 0.32013262983646806,
+    "gain_in_spreads_per_trade": 0.1661890701336856,
+    "share_top1pct_absD": 5.346715328467152,
+    "share_top5pct_absD": 4.128750292230563,
+    "share_top10pct_absD": 1.2319401511806114
+   },
+   "OOS": {
+    "mean_D": 0.022869644986698464,
+    "frac_changed": 0.6101275112375012,
+    "breakeven_cost_R_per_changed_exit": 0.03748338595699894,
+    "breakeven_in_spreads": 0.6882452056499195,
+    "gain_in_spreads_per_trade": 0.41991733444432755,
+    "share_top1pct_absD": -1.3094519899559574,
+    "share_top5pct_absD": 4.017328380839304,
+    "share_top10pct_absD": 2.3567600741269628
+   },
+   "RECENT": {
+    "mean_D": 0.025442536736272232,
+    "frac_changed": 0.6686774941995359,
+    "breakeven_cost_R_per_changed_exit": 0.03804904001850567,
+    "breakeven_in_spreads": 0.7588235258192404,
+    "gain_in_spreads_per_trade": 0.5074082137844664,
+    "share_top1pct_absD": -1.3292255875880015,
+    "share_top5pct_absD": 4.294772807412182,
+    "share_top10pct_absD": 3.5108884646717655
+   }
+  },
+  "T2.0": {
+   "IS": {
+    "mean_D": 0.0059480207916833274,
+    "frac_changed": 0.34852725576436094,
+    "breakeven_cost_R_per_changed_exit": 0.017066156787762906,
+    "breakeven_in_spreads": 0.27638613503697657,
+    "gain_in_spreads_per_trade": 0.09632810117575553,
+    "share_top1pct_absD": 0.9564174957425832,
+    "share_top5pct_absD": 1.0,
+    "share_top10pct_absD": 1.0
+   },
+   "OOS": {
+    "mean_D": 0.010986423263920742,
+    "frac_changed": 0.43041922759379875,
+    "breakeven_cost_R_per_changed_exit": 0.025524936061381075,
+    "breakeven_in_spreads": 0.46867203749735037,
+    "gain_in_spreads_per_trade": 0.20172545637442144,
+    "share_top1pct_absD": 1.971552148827267,
+    "share_top5pct_absD": 0.9941551230346602,
+    "share_top10pct_absD": 1.0
+   },
+   "RECENT": {
+    "mean_D": 0.015211755607115237,
+    "frac_changed": 0.4795050270688322,
+    "breakeven_cost_R_per_changed_exit": 0.031723870967741936,
+    "breakeven_in_spreads": 0.6326787642649704,
+    "gain_in_spreads_per_trade": 0.30337264798474994,
+    "share_top1pct_absD": 2.0470491336532985,
+    "share_top5pct_absD": 0.9983222158952247,
+    "share_top10pct_absD": 1.0
+   }
+  },
+  "T3.0": {
+   "IS": {
+    "mean_D": 0.005989604158336665,
+    "frac_changed": 0.3184059709449554,
+    "breakeven_cost_R_per_changed_exit": 0.018811218082879864,
+    "breakeven_in_spreads": 0.30464737467974323,
+    "gain_in_spreads_per_trade": 0.09700154313073525,
+    "share_top1pct_absD": 1.0081664441477527,
+    "share_top5pct_absD": 1.0,
+    "share_top10pct_absD": 1.0
+   },
+   "OOS": {
+    "mean_D": 0.008599027612145675,
+    "frac_changed": 0.38721218236859006,
+    "breakeven_cost_R_per_changed_exit": 0.022207533759772566,
+    "breakeven_in_spreads": 0.40776008488150767,
+    "gain_in_spreads_per_trade": 0.15788967234977008,
+    "share_top1pct_absD": 0.9252384305191064,
+    "share_top5pct_absD": 1.0,
+    "share_top10pct_absD": 1.0
+   },
+   "RECENT": {
+    "mean_D": 0.013580665119876255,
+    "frac_changed": 0.42861562258314,
+    "breakeven_cost_R_per_changed_exit": 0.031684951281125945,
+    "breakeven_in_spreads": 0.6319025771704376,
+    "gain_in_spreads_per_trade": 0.27084331652579774,
+    "share_top1pct_absD": 0.9302497750543854,
+    "share_top5pct_absD": 1.0,
+    "share_top10pct_absD": 1.0
+   }
+  }
+ },
+ "year_sign_test_T2": {
+  "pos": 11,
+  "n_years": 17,
+  "p_one_sided_binom": 0.1661529541015625,
+  "by_year": {
+   "2010": -0.0056329113924050616,
+   "2011": 0.023774425287356328,
+   "2012": 0.0027475649350649357,
+   "2013": 0.000664655172413793,
+   "2014": 0.006116150442477876,
+   "2015": 0.011323819978046101,
+   "2016": -0.010165281625115418,
+   "2017": 0.004025606469002695,
+   "2018": 0.007686299615877081,
+   "2019": -0.00010178970917225923,
+   "2020": -0.003254940711462447,
+   "2021": 0.016450522928399033,
+   "2022": 0.018573353293413176,
+   "2023": -0.00826779359430605,
+   "2024": -0.0008137254901960815,
+   "2025": 0.02338176470588235,
+   "2026": 0.05044013683010262
+  }
+ },
+ "verdict_by_product": {
+  "gain_OOS_R": 0.010986423263920742,
+  "gain_RECENT_R": 0.015211755607115237,
+  "one_spread_in_R_mean": 0.057679598403729784,
+  "gain_OOS_as_fraction_of_one_spread": 0.1904732967629386,
+  "survives_half_spread_extra_cost": false,
+  "survives_one_spread_extra_cost": false
+ }
+}

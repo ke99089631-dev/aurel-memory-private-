@@ -1,0 +1,7 @@
+[spread] {"mean": 0.057679598403729784, "median": 0.06179775280898876, "p10": 0.032697224315221436, "p90": 0.07333333333333333, "risk_median_price": 3.56}
+[T=1.0] OOS gain=+0.0229R = 0.42 spreads/trade | breakeven=0.69 spreads per changed exit | top5%share=4.02
+[T=2.0] OOS gain=+0.0110R = 0.20 spreads/trade | breakeven=0.47 spreads per changed exit | top5%share=0.99
+[T=3.0] OOS gain=+0.0086R = 0.16 spreads/trade | breakeven=0.41 spreads per changed exit | top5%share=1.00
+[years T=2] 11/17 positive, binom p=0.1662
+[verdict] {"gain_OOS_R": 0.010986423263920742, "gain_RECENT_R": 0.015211755607115237, "one_spread_in_R_mean": 0.057679598403729784, "gain_OOS_as_fraction_of_one_spread": 0.1904732967629386, "survives_half_spread_extra_cost": false, "survives_one_spread_extra_cost": false}
+[done] 1.6s -> C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\data\c130c_price_the_gain.json
