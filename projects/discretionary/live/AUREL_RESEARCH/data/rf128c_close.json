@@ -1,0 +1,73 @@
+{
+ "C1": {
+  "corr_all": 0.07163010918170677,
+  "corr_excl_novdec": -0.34119184057300606,
+  "n_all": 365,
+  "n_far": 241
+ },
+ "C2": {
+  "raw D": {
+   "typeI05": 0.27945205479452057,
+   "median_p": 0.11506849315068493,
+   "p0": 0.0027397260273972603
+  },
+  "jh-adjusted (==FE)": {
+   "typeI05": 0.043835616438356165,
+   "median_p": 0.3863013698630137,
+   "p0": 0.00821917808219178
+  }
+ },
+ "C3": {
+  "obs_count": 12,
+  "n_years": 16,
+  "null_mean": 8.282191780821918,
+  "p_rot": 0.07671232876712329,
+  "p_rot_selection_aware": 0.6794520547945205
+ },
+ "C4": {
+  "jh-adj risk diff": {
+   "obs": 0.01082727390626991,
+   "p_naive": 0.0027397260273972603,
+   "typeI_naive": 0.5232876712328767,
+   "p_sel_corrected": 0.043835616438356165
+  },
+  "jh-adj log-odds": {
+   "obs": 0.32722365933418734,
+   "p_naive": 0.0027397260273972603,
+   "typeI_naive": 0.5095890410958904,
+   "p_sel_corrected": 0.057534246575342465
+  }
+ },
+ "C5": [
+  [
+   "T1 raw D, naive rotation p",
+   "0.0027",
+   "0.0411"
+  ],
+  [
+   "T1 FE-adjusted, naive rotation p",
+   "0.0027",
+   "0.0466"
+  ],
+  [
+   "T2 'out-of-sample' (raw)",
+   "0.0027",
+   "type-I 0.280 -> uninformative"
+  ],
+  [
+   "T2 half-agreement on Nov-Dec",
+   "(implicit)",
+   "0.364 by chance"
+  ],
+  [
+   "T3 per-year sign test",
+   "0.0384",
+   "0.0767 / 0.6795 (sel-aware)"
+  ],
+  [
+   "family-wise over 10 outcomes x 12 windows",
+   "(never done)",
+   "1.0000"
+  ]
+ ]
+}

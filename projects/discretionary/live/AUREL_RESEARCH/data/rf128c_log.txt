@@ -1,0 +1,33 @@
+# rf128c -- closing pass.  n=19404  IS=8503 OOS=10901  years=17
+
+precomputing (month x jh) and (month x year) aggregates for 729 shifts ...
+done.
+
+## C1 -- is the IS/OOS persistence caused by Nov-Dec, or generic?
+   corr(D_IS(s), D_OOS(s)) over all 365 window positions   = +0.0716  (n=365)
+   same, with every window touching Nov-Dec removed        = -0.3412  (n=241)
+   => persistence is localised to Nov-Dec: benign explanation survives.
+
+## C2 -- does c128's own jh adjustment fix the IS->OOS calibration?
+   raw D                honest IS->OOS type-I at 0.05 = 0.2795   median p = 0.1151   p(delta*=0) = 0.0027
+   jh-adjusted (==FE)   honest IS->OOS type-I at 0.05 = 0.0438   median p = 0.3863   p(delta*=0) = 0.0082
+
+## C3 -- T3 (per-year sign test) has never had a rotation null
+   observed: 12 positive of 16 years (c128 T3: 12/16, binomial p=0.0384)
+   rotation null of the count: mean 8.28  sd 1.92  p95 12.0  P(count>=12) = 0.0767
+   selection-aware (argmax over 12 pairs at each shift): mean 11.89  P(>=12) = 0.6795
+   => the binomial 0.0384 assumes years are independent coin flips under H0;
+      the rotation null says the honest p is 0.077 (naive) / 0.679 (selection-aware).
+
+## C4 -- log-odds scale (c128's own open item H131-B), jh strata, 100% of data
+   jh-adj risk diff   obs=+0.01083  naive p=0.0027  type-I of naive=0.5233  SELECTION-CORRECTED p=0.0438
+   jh-adj log-odds    obs=+0.32722  naive p=0.0027  type-I of naive=0.5096  SELECTION-CORRECTED p=0.0575
+
+## C5 -- calibrated-p summary (everything c128 reported, re-priced)
+   statistic / path                           c128 said    honest      
+   T1 raw D, naive rotation p                 0.0027       0.0411      
+   T1 FE-adjusted, naive rotation p           0.0027       0.0466      
+   T2 'out-of-sample' (raw)                   0.0027       type-I 0.280 -> uninformative
+   T2 half-agreement on Nov-Dec               (implicit)   0.364 by chance
+   T3 per-year sign test                      0.0384       0.0767 / 0.6795 (sel-aware)
+   family-wise over 10 outcomes x 12 windows  (never done) 1.0000      

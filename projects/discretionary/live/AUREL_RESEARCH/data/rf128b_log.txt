@@ -1,0 +1,40 @@
+# rf128b -- repair/verify pass.  n=19404  IS=8503 OOS=10901
+
+## B1 -- exact calibration of the HONEST procedure (select on IS, test on OOS)
+   if this is calibrated, the Nov-Dec p_rot(OOS)=0.0027 from rf128a is a REAL p-value
+   and c128's conclusion survives on a footing c128 never actually claimed.
+   rejection rate at 0.05 over 365 exact shifts = 0.2795   (nominal 0.05)
+   rejection rate at 0.10 = 0.4137 ;  median p = 0.1151
+   published shift (delta*=0) p = 0.0027
+   PASS window [0.02,0.12] -> NOT calibrated
+
+## B2 -- is the IS/OOS agreement on the SAME month-pair surprising?
+   agreement rate over 365 exact shifts = 0.3644  (delta*=0 agreed: True)
+   => chance level of 'both halves pick the same pair' under H0 is 36.4%, so the
+      Nov-Dec double-hit is worth p ~ 0.364 on its own, no more.
+
+## B3 -- diagnose rf128a/A5 (MH p=0.23) against c128's FE (+0.00853, p=0.0027)
+   strata=year x jh   FE(Frisch-Waugh) beta=+0.00888   MH=+0.00305  (MH used 8088/19404 trades, 116 strata)
+   strata=jh only     FE(Frisch-Waugh) beta=+0.01083   MH=+0.01083  (MH used 19404/19404 trades, 24 strata)
+   strata=year only   FE(Frisch-Waugh) beta=+0.01546   MH=+0.01546  (MH used 18527/19404 trades, 16 strata)
+   => c128's +0.00853 is the FE estimator; rf128a/A5's MH silently dropped most
+      of the sample, so A5's p=0.23 is MY artefact and must be withdrawn.
+
+   selection-corrected p of the FE-ADJUSTED statistic (argmax over 12 pairs, exact shifts):
+     FE obs=+0.00888  (c128: +0.00853)   naive p_rot=0.0027  (c128: 0.0027)
+     exact type-I rate of that naive p at 0.05 = 0.4849
+     SELECTION-CORRECTED p = 0.0466
+     HONEST IS->OOS on FE statistic: IS argmax=11-12  OOS beta=+0.01039  p_rot=0.0082
+
+## B4 -- outcome-only family max-T (rf128a/A3 was contaminated by entry composition)
+   family = 10 OUTCOME targets x 12 pairs = 120 cells
+   observed family max |z| = 4.613 at 1[hold<=6] / 04-05   (1[TIME]/Nov-Dec |z|=3.519, rank 2)
+   exact max-T p for 1[exit=TIME]/Nov-Dec = 1.0000   (null max|z|: mean 4.66 p95 5.28)
+
+## B5 -- does the surviving effect do anything? (supp.D2: no 16y mean-R as edge evidence)
+   Nov-Dec  n= 2948  P(TP)=0.4406 P(SL)=0.5007 P(TIME)=0.0587  mean hold=47.6  R|TIME=+0.1454
+   rest     n=16456  P(TP)=0.4603 P(SL)=0.4973 P(TIME)=0.0425  mean hold=43.2  R|TIME=+0.2214
+   per-year Nov-Dec D (FE-free), sign test material:
+     2010:-0.0022  2011:-0.0044  2012:+0.0122  2013:-0.0077  2014:+0.0093  2015:+0.0338  2016:+0.0029  2017:+0.0767  2018:+0.0395  2019:+0.0731  2020:+0.0143  2021:+0.0259  2022:+0.0142  2023:+0.0392  2024:+0.0125  2025:-0.0065
+     positive 12 / 16
+   recent-only (2019-2026): D=+0.01934   FE(yearxjh)=+0.00868

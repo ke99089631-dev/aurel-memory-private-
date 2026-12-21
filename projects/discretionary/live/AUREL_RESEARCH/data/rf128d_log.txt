@@ -1,0 +1,24 @@
+# rf128d -- verdict arithmetic
+
+## D1 -- exact calibrated p of the ONE path that survived calibration
+   IS->OOS   IS-argmax=11-12  raw procedure p=0.0082   type-I@0.05=0.0438
+             EXACT CALIBRATED p = P(p<=0.0082) = 0.0082
+   OOS->IS   IS-argmax=11-12  raw procedure p=0.0411   type-I@0.05=0.0932
+             EXACT CALIBRATED p = P(p<=0.0411) = 0.0932
+
+## D2 -- Holm over c128's OWN primary family {T1, T2_OOS, T3}, honest p-values
+   c128 as published  : T1 p=0.0082 vs a=0.0167 PASS | T2_OOS p=0.0082 vs a=0.0250 PASS | T3 p=0.0384 vs a=0.0500 PASS
+   honest             : T2_OOS (calibrated jh-adj) p=0.0082 vs a=0.0167 PASS | T1 (sel-corrected, FE) p=0.0466 vs a=0.0250 FAIL | T3 (rotation null) p=0.0767 vs a=0.0500 FAIL
+
+## D3 -- 'double the cost' is structurally inapplicable to this target
+   exit_reason is decided by path vs {TP, SL, MAX_HOLD}; spread/commission enter R only.
+   doubling cost changes mean R by a constant and leaves P(exit=TIME) EXACTLY unchanged.
+   TIME-exit conditional R: Nov-Dec +0.1454 vs rest +0.2214 (n=173 vs 699)
+   => a finding immune to cost by construction cannot be an edge; it can only
+      relocate P&L already earned.  This corroborates c128's own T4 null.
+
+## D4 -- regime subset (supp.D2: size the effect on a recent window, not 16y)
+   2010-2017  n= 8503  jh-adj D=+0.00727  naive p=0.0411  SELECTION-CORRECTED p=0.4438
+   2018-2026  n=10901  jh-adj D=+0.01268  naive p=0.0082  SELECTION-CORRECTED p=0.1123
+   2019-2026  n=10120  jh-adj D=+0.01126  naive p=0.0137  SELECTION-CORRECTED p=0.1836
+   2022-2026  n= 6465  jh-adj D=+0.00586  naive p=0.0164  SELECTION-CORRECTED p=0.1918
