@@ -1,0 +1,28 @@
+{
+ "IS_2010_17": {
+  "typeI_at_05": 0.05,
+  "typeI_at_01": 0.026,
+  "align_pct_mean": -0.05250748070962504,
+  "align_pct_p95": 4.251918914676538,
+  "align_pct_max": 7.438226167941686
+ },
+ "OOS_2018_26": {
+  "typeI_at_05": 0.047,
+  "typeI_at_01": 0.02,
+  "align_pct_mean": -0.06542752245792706,
+  "align_pct_p95": 4.471720195397924,
+  "align_pct_max": 11.42441854546371
+ },
+ "recent_2022_26": {
+  "typeI_at_05": 0.051,
+  "typeI_at_01": 0.029,
+  "align_pct_mean": -0.06952567685678454,
+  "align_pct_p95": 5.791798541915913,
+  "align_pct_max": 10.880887394914417
+ },
+ "E2_s_hat_obs_align_pct": 3.762657934570446,
+ "C1_retracted": true,
+ "meta": {
+  "runtime_sec": 38.6
+ }
+}

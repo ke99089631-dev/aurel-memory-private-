@@ -1,0 +1,53 @@
+[C1] deterministic weights (ZERO market information) vs the SAME exhaustive-shift null.
+     If these 'reduce variance significantly', the null is not calibrated for smooth w.
+   ramp_down  IS_2010_17: -1.72% p=0.8992 | OOS_2018_26: +8.79% p=0.0002 | OOS_2018_21: +1.88% p=0.0609 | recent_2022_: +5.47% p=0.0034
+   ramp_up    IS_2010_17: +3.26% p=0.0885 | OOS_2018_26: -5.51% p=0.9997 | OOS_2018_21: -1.55% p=0.9279 | recent_2022_: -2.44% p=0.9969
+   sine_3cyc  IS_2010_17: -0.68% p=0.5558 | OOS_2018_26: +6.79% p=0.0002 | OOS_2018_21: +9.63% p=0.0005 | recent_2022_: +8.12% p=0.0071
+   corr(w_hat_K50, trade index)   = -0.3505
+   corr(w_P2risk_K50, trade index)= -0.5416
+
+[C2] c129 section 4 compared |R| against the CONTEMPORANEOUS risk_i only.
+     The fair comparison is the same K-window smoothing applied to risk.
+   K=  25: corr(log s_hat, log risk_i)      = +0.3508  (c129 reported +0.228 for K=250)
+            corr(log s_hat, log trailing risk)= +0.5091
+   K=  50: corr(log s_hat, log risk_i)      = +0.4013  (c129 reported +0.228 for K=250)
+            corr(log s_hat, log trailing risk)= +0.5990
+   K= 250: corr(log s_hat, log risk_i)      = +0.4326  (c129 reported +0.228 for K=250)
+            corr(log s_hat, log trailing risk)= +0.7293
+   IS 2010-17 regression of |R| (n=7503), K=250:
+      R^2 log risk_i               = 0.00145
+      R^2 log s_hat                = 0.01026
+      R^2 log trailing risk        = 0.01079
+      R^2 risk_i + s_hat           = 0.01420
+      R^2 trailing risk + s_hat    = 0.01185
+      R^2 risk_i + trailing risk   = 0.01541
+      R^2 all three                = 0.01663
+      incremental R^2 of s_hat OVER trailing risk = +0.00105
+      incremental R^2 of trailing risk OVER s_hat = +0.00159
+      (c129 claimed s_hat's incremental R^2 over risk_i = +0.01275 = 8.8x risk_i alone)
+
+[C2b] orthogonalise: s_hat regressed on trailing risk, weights rebuilt from the RESIDUAL.
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: +2.38% p=0.0035 z=-2.87 | K50: +2.23% p=0.0068 z=-3.00 | K250: +1.18% p=0.0335 z=-1.92
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +0.61% p=0.2692 z=-0.64 | K50: +0.53% p=0.3031 z=-0.57 | K250: +0.41% p=0.3705 z=-0.46
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +2.81% p=0.0097 z=-2.10 | K50: +2.47% p=0.0228 z=-1.91 | K250: +1.98% p=0.0566 z=-1.57
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: -1.03% p=0.9077 z=+1.19 | K50: -0.98% p=0.9104 z=+1.26 | K250: -1.00% p=0.9992 z=+1.54
+   share of s-hat's reduction left in the risk-orthogonal residual: median +43.8%
+
+[C3] gold price level trend: risk is a PRICE-unit stop width over 2010-2026.
+   2010: median risk =   3.413  (n=1079)
+   2013: median risk =   3.457  (n=1160)
+   2016: median risk =   3.360  (n=1083)
+   2019: median risk =   3.355  (n=894)
+   2022: median risk =   3.572  (n=1336)
+   2025: median risk =   5.004  (n=1700)
+   trailing DETRENDED risk (risk / causal 1000-trade mean):
+  IS_2010_17       n= 7503 meanR=-0.0434  K25: +0.60% p=0.2925 z=-0.68 | K50: +0.56% p=0.3272 z=-0.65 | K250: +0.57% p=0.3575 z=-0.68
+  OOS_2018_26      n=10901 meanR=-0.0455  K25: +1.99% p=0.0083 z=-2.32 | K50: +2.29% p=0.0051 z=-2.72 | K250: +2.56% p=0.0128 z=-2.85
+  OOS_2018_21      n= 4436 meanR=-0.0618  K25: +1.31% p=0.1776 z=-1.05 | K50: +1.30% p=0.1700 z=-1.09 | K250: +0.87% p=0.3248 z=-0.74
+  recent_2022_26   n= 6465 meanR=-0.0342  K25: +2.15% p=0.0209 z=-2.04 | K50: +2.50% p=0.0093 z=-2.48 | K250: +2.77% p=0.0215 z=-2.57
+   share of s-hat's reduction reproduced by DETRENDED trailing risk: median +45.3%
+
+[C4] R4 made the effect slightly STRONGER. Is that the risk channel, or anything autocorrelated?
+   real_cost_per_trade    OOS_2018_26 K25: +3.93% p=0.0051  (baseline no extra cost: +3.76%)
+   shuffled_cost          OOS_2018_26 K25: +3.92% p=0.0052  (baseline no extra cost: +3.76%)
+   flat_cost(mean)        OOS_2018_26 K25: +3.96% p=0.0051  (baseline no extra cost: +3.76%)

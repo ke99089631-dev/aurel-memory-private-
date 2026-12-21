@@ -1,0 +1,201 @@
+{
+ "D1_typeI_and_honest_p": {
+  "s_hat_K25_IS_2010_17": {
+   "typeI_at_05": 0.045,
+   "typeI_at_01": 0.0075,
+   "surrogate_align_pct_mean": 0.0368355696314743,
+   "surrogate_align_pct_p95": 1.5014086263755448,
+   "observed_align_pct": 2.8024764033082628,
+   "shift_p_c129": 0.0034652805544448887,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "s_hat_K25_OOS_2018_26": {
+   "typeI_at_05": 0.0575,
+   "typeI_at_01": 0.015,
+   "surrogate_align_pct_mean": -0.0990204993654114,
+   "surrogate_align_pct_p95": 1.841301391949407,
+   "observed_align_pct": 3.762657934570446,
+   "shift_p_c129": 0.005228878084579397,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "s_hat_K25_recent_2022_26": {
+   "typeI_at_05": 0.05,
+   "typeI_at_01": 0.005,
+   "surrogate_align_pct_mean": 0.0036537419125790027,
+   "surrogate_align_pct_p95": 1.8717476824482224,
+   "observed_align_pct": 2.0403329651591084,
+   "shift_p_c129": 0.019025522041763342,
+   "honest_p_vs_surrogates": 0.03740648379052369
+  },
+  "s_hat_K250_IS_2010_17": {
+   "typeI_at_05": 0.0675,
+   "typeI_at_01": 0.0125,
+   "surrogate_align_pct_mean": 0.0028489106663573114,
+   "surrogate_align_pct_p95": 1.2913471800365206,
+   "observed_align_pct": 1.6174951654094993,
+   "shift_p_c129": 0.033453285352525654,
+   "honest_p_vs_surrogates": 0.012468827930174564
+  },
+  "s_hat_K250_OOS_2018_26": {
+   "typeI_at_05": 0.0625,
+   "typeI_at_01": 0.0175,
+   "surrogate_align_pct_mean": 0.041132699646723,
+   "surrogate_align_pct_p95": 1.6909762593628523,
+   "observed_align_pct": 3.1136066769748783,
+   "shift_p_c129": 0.02284194110632052,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "s_hat_K250_recent_2022_26": {
+   "typeI_at_05": 0.0475,
+   "typeI_at_01": 0.0125,
+   "surrogate_align_pct_mean": 0.0866082827287093,
+   "surrogate_align_pct_p95": 1.4796143327108062,
+   "observed_align_pct": 1.4753981080040335,
+   "shift_p_c129": 0.04949729311678268,
+   "honest_p_vs_surrogates": 0.05486284289276808
+  },
+  "trailing_risk_P2_K25_IS_2010_17": {
+   "typeI_at_05": 0.0525,
+   "typeI_at_01": 0.0,
+   "surrogate_align_pct_mean": -0.03394676963101811,
+   "surrogate_align_pct_p95": 1.31136020074354,
+   "observed_align_pct": 2.051969062052339,
+   "shift_p_c129": 0.016126882580301212,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "trailing_risk_P2_K25_OOS_2018_26": {
+   "typeI_at_05": 0.045,
+   "typeI_at_01": 0.0075,
+   "surrogate_align_pct_mean": -0.031758849559461816,
+   "surrogate_align_pct_p95": 3.527661847238679,
+   "observed_align_pct": 8.451138654211487,
+   "shift_p_c129": 0.0013760205485735253,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "trailing_risk_P2_K25_recent_2022_26": {
+   "typeI_at_05": 0.0425,
+   "typeI_at_01": 0.0175,
+   "surrogate_align_pct_mean": 0.03927212679172097,
+   "surrogate_align_pct_p95": 4.964464056017588,
+   "observed_align_pct": 8.080396574218685,
+   "shift_p_c129": 0.0024748646558391337,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "trailing_risk_P2_K250_IS_2010_17": {
+   "typeI_at_05": 0.0575,
+   "typeI_at_01": 0.0075,
+   "surrogate_align_pct_mean": -0.008897671344746219,
+   "surrogate_align_pct_p95": 1.4024250852160567,
+   "observed_align_pct": 1.8003264251807538,
+   "shift_p_c129": 0.043982407037185124,
+   "honest_p_vs_surrogates": 0.00997506234413965
+  },
+  "trailing_risk_P2_K250_OOS_2018_26": {
+   "typeI_at_05": 0.05,
+   "typeI_at_01": 0.005,
+   "surrogate_align_pct_mean": 0.13236421852618446,
+   "surrogate_align_pct_p95": 3.6303741562956673,
+   "observed_align_pct": 7.544807427042,
+   "shift_p_c129": 0.017062654802311714,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  },
+  "trailing_risk_P2_K250_recent_2022_26": {
+   "typeI_at_05": 0.05,
+   "typeI_at_01": 0.0075,
+   "surrogate_align_pct_mean": -0.25176728361228745,
+   "surrogate_align_pct_p95": 5.187765509864901,
+   "observed_align_pct": 6.840588959934257,
+   "shift_p_c129": 0.031090487238979118,
+   "honest_p_vs_surrogates": 0.0024937655860349127
+  }
+ },
+ "D1_sine_anchor": {
+  "shift_p": 0.00018346940647647004,
+  "align_pct": 6.794103533280338,
+  "honest_p": 0.03482587064676617,
+  "surrogate_mean": 0.3286385000439176
+ },
+ "D2_effective_shifts": {
+  "s_hat_K25": {
+   "tau": 462.3724081487484,
+   "eff_shifts": 23.57623380609051,
+   "nominal": 10900
+  },
+  "s_hat_K250": {
+   "tau": 1053.4159371725068,
+   "eff_shifts": 10.348239109861558,
+   "nominal": 10900
+  },
+  "trailing_risk_K250": {
+   "tau": 1031.2687731383935,
+   "eff_shifts": 10.570474239053794,
+   "nominal": 10900
+  }
+ },
+ "D3_honest_table": {
+  "IS_2010_17_K25": {
+   "align_pct": 2.8024764033082628,
+   "honest_p": 0.0033222591362126247,
+   "surr_mean": -0.09829398776830345
+  },
+  "IS_2010_17_K50": {
+   "align_pct": 2.6626089544145803,
+   "honest_p": 0.0033222591362126247,
+   "surr_mean": 0.06395515751197718
+  },
+  "IS_2010_17_K250": {
+   "align_pct": 1.6174951654094993,
+   "honest_p": 0.019933554817275746,
+   "surr_mean": 0.0720913480872191
+  },
+  "OOS_2018_26_K25": {
+   "align_pct": 3.762657934570446,
+   "honest_p": 0.0033222591362126247,
+   "surr_mean": 0.040132884550782136
+  },
+  "OOS_2018_26_K50": {
+   "align_pct": 3.6851692453141016,
+   "honest_p": 0.0033222591362126247,
+   "surr_mean": 0.07421373032902857
+  },
+  "OOS_2018_26_K250": {
+   "align_pct": 3.1136066769748783,
+   "honest_p": 0.0033222591362126247,
+   "surr_mean": -0.06706066461806963
+  },
+  "OOS_2018_21_K25": {
+   "align_pct": 3.812242078941541,
+   "honest_p": 0.006644518272425249,
+   "surr_mean": -0.1593542620676735
+  },
+  "OOS_2018_21_K50": {
+   "align_pct": 3.4548470477092974,
+   "honest_p": 0.013289036544850499,
+   "surr_mean": 0.06122294262055213
+  },
+  "OOS_2018_21_K250": {
+   "align_pct": 2.772952361286496,
+   "honest_p": 0.016611295681063124,
+   "surr_mean": -0.13041600960313585
+  },
+  "recent_2022_26_K25": {
+   "align_pct": 2.0403329651591084,
+   "honest_p": 0.053156146179401995,
+   "surr_mean": 0.022859906471460852
+  },
+  "recent_2022_26_K50": {
+   "align_pct": 2.076340815389588,
+   "honest_p": 0.029900332225913623,
+   "surr_mean": 0.06243198363166587
+  },
+  "recent_2022_26_K250": {
+   "align_pct": 1.4753981080040335,
+   "honest_p": 0.07308970099667775,
+   "surr_mean": 0.04028931906791174
+  }
+ },
+ "D3_n_sig_honest": 10,
+ "meta": {
+  "runtime_sec": 161.5
+ }
+}

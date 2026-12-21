@@ -1,0 +1,27 @@
+[D1] type-I error of c129's exhaustive-shift test. 400 AAFT surrogates per cell.
+     Surrogates carry NO information about R, so a calibrated test rejects 5% of them.
+   s_hat            K25   IS_2010_17    : shift-p(c129)=0.0035  TYPE-I@0.05=  4.5%  @0.01=  0.8%  | obs +2.80% vs surrogate mean +0.04% p95 +1.50%  => HONEST p=0.0025
+   s_hat            K25   OOS_2018_26   : shift-p(c129)=0.0052  TYPE-I@0.05=  5.8%  @0.01=  1.5%  | obs +3.76% vs surrogate mean -0.10% p95 +1.84%  => HONEST p=0.0025
+   s_hat            K25   recent_2022_26: shift-p(c129)=0.0190  TYPE-I@0.05=  5.0%  @0.01=  0.5%  | obs +2.04% vs surrogate mean +0.00% p95 +1.87%  => HONEST p=0.0374
+   s_hat            K250  IS_2010_17    : shift-p(c129)=0.0335  TYPE-I@0.05=  6.8%  @0.01=  1.2%  | obs +1.62% vs surrogate mean +0.00% p95 +1.29%  => HONEST p=0.0125
+   s_hat            K250  OOS_2018_26   : shift-p(c129)=0.0228  TYPE-I@0.05=  6.2%  @0.01=  1.8%  | obs +3.11% vs surrogate mean +0.04% p95 +1.69%  => HONEST p=0.0025
+   s_hat            K250  recent_2022_26: shift-p(c129)=0.0495  TYPE-I@0.05=  4.8%  @0.01=  1.2%  | obs +1.48% vs surrogate mean +0.09% p95 +1.48%  => HONEST p=0.0549
+   trailing_risk_P2 K25   IS_2010_17    : shift-p(c129)=0.0161  TYPE-I@0.05=  5.2%  @0.01=  0.0%  | obs +2.05% vs surrogate mean -0.03% p95 +1.31%  => HONEST p=0.0025
+   trailing_risk_P2 K25   OOS_2018_26   : shift-p(c129)=0.0014  TYPE-I@0.05=  4.5%  @0.01=  0.8%  | obs +8.45% vs surrogate mean -0.03% p95 +3.53%  => HONEST p=0.0025
+   trailing_risk_P2 K25   recent_2022_26: shift-p(c129)=0.0025  TYPE-I@0.05=  4.2%  @0.01=  1.8%  | obs +8.08% vs surrogate mean +0.04% p95 +4.96%  => HONEST p=0.0025
+   trailing_risk_P2 K250  IS_2010_17    : shift-p(c129)=0.0440  TYPE-I@0.05=  5.8%  @0.01=  0.8%  | obs +1.80% vs surrogate mean -0.01% p95 +1.40%  => HONEST p=0.0100
+   trailing_risk_P2 K250  OOS_2018_26   : shift-p(c129)=0.0171  TYPE-I@0.05=  5.0%  @0.01=  0.5%  | obs +7.54% vs surrogate mean +0.13% p95 +3.63%  => HONEST p=0.0025
+   trailing_risk_P2 K250  recent_2022_26: shift-p(c129)=0.0311  TYPE-I@0.05=  5.0%  @0.01=  0.8%  | obs +6.84% vs surrogate mean -0.25% p95 +5.19%  => HONEST p=0.0025
+   sine_3cyc(no info) ---- OOS_2018_26: shift-p(c129)=0.0002  | obs +6.79% vs surrogate mean +0.33%  => HONEST p=0.0348
+
+[D2] why the shift null fails: a smooth w has far fewer independent phases than m-1.
+   s_hat_K25            integrated autocorr time =    462.4 trades  -> effective independent shifts ~   23.6 (nominal m-1 = 10900)
+   s_hat_K250           integrated autocorr time =   1053.4 trades  -> effective independent shifts ~   10.3 (nominal m-1 = 10900)
+   trailing_risk_K250   integrated autocorr time =   1031.3 trades  -> effective independent shifts ~   10.6 (nominal m-1 = 10900)
+
+[D3] honest p (AAFT surrogates) across the full 12-cell table, s_hat:
+   IS_2010_17       K25: +2.80% honest-p=0.0033 | K50: +2.66% honest-p=0.0033 | K250: +1.62% honest-p=0.0199
+   OOS_2018_26      K25: +3.76% honest-p=0.0033 | K50: +3.69% honest-p=0.0033 | K250: +3.11% honest-p=0.0033
+   OOS_2018_21      K25: +3.81% honest-p=0.0066 | K50: +3.45% honest-p=0.0133 | K250: +2.77% honest-p=0.0166
+   recent_2022_26   K25: +2.04% honest-p=0.0532 | K50: +2.08% honest-p=0.0299 | K250: +1.48% honest-p=0.0731
+   cells with honest p <= 0.05: 10/12   (c129 reported 9/12 at p <= 0.023)

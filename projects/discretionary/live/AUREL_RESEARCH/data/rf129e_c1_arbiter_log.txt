@@ -1,0 +1,8 @@
+[E1] 1000 random information-free SMOOTH weights (1-10 cycles, random phase/amp/offset),
+     scored with c129's exhaustive circular-shift test. Calibrated => 5% at p<=0.05.
+   IS_2010_17     type-I@0.05 =   5.0%  @0.01 =   2.6%  | no-info align%: mean -0.05 p95 +4.25 max +7.44
+   OOS_2018_26    type-I@0.05 =   4.7%  @0.01 =   2.0%  | no-info align%: mean -0.07 p95 +4.47 max +11.42
+   recent_2022_26 type-I@0.05 =   5.1%  @0.01 =   2.9%  | no-info align%: mean -0.07 p95 +5.79 max +10.88
+
+[E2] s_hat K25 OOS_2018_26 observed align% = +3.76%  vs the no-information smooth-weight distribution above (p95 = +4.47%, max = +11.42%)
+   VERDICT on my own C1: C1 WAS WRONG - the shift test is calibrated; my 3 hand-picked shapes were a lucky draw.
