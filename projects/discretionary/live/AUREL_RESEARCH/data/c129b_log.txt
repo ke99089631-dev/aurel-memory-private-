@@ -1,0 +1,15 @@
+C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\scripts\c129b_counter.py:91: RuntimeWarning: invalid value encountered in log1p
+  obs[(K, f)] = float(np.mean(np.log1p(f * wk * r_o)) - np.mean(np.log1p(f * r_o)))
+C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\scripts\c129b_counter.py:96: RuntimeWarning: invalid value encountered in log1p
+  nk[f][j] = np.mean(np.log1p(f * ws * r_o)) - np.mean(np.log1p(f * r_o))
+[B1] K250 OOS var: const=1.2579 aligned=1.1169 nullmean=1.1528 p=0.0228 z=-2.87  t=3.6s
+[B1] K50  OOS p=0.0074 z=-3.32 ratio_vs_null=0.9631
+[B2] grid 35 cells best=K250_f0.5 obsmax=+1.7473e-02 nullmax_mean=+nan p_sel=0.0005 cells_above_own_nullmean=29/35 t=46.3s
+[B3] 2022-26 f0.01: n=6465 meanR=-0.0342 dG=+3.8597e-05 nullmean=+3.8416e-05 z=+0.01 p=0.5369
+[B3] 2022-26 f0.25: n=6465 meanR=-0.0342 dG=+7.0334e-03 nullmean=+6.6982e-03 z=+1.22 p=0.1154
+[B4] f=0.01: mean_term=+1.6684e-05 var_term=+7.0581e-06 |mean/var|=2.36 exact_dG=+2.3650e-05
+[B4] f=0.05: mean_term=+8.3418e-05 var_term=+1.7645e-04 |mean/var|=0.47 exact_dG=+2.5013e-04
+[B4] f=0.1: mean_term=+1.6684e-04 var_term=+7.0581e-04 |mean/var|=0.24 exact_dG=+8.0767e-04
+[B4] f=0.25: mean_term=+4.1709e-04 var_term=+4.4113e-03 |mean/var|=0.09 exact_dG=+4.2275e-03
+[B4] f=0.5: mean_term=+8.3418e-04 var_term=+1.7645e-02 |mean/var|=0.05 exact_dG=+1.7473e-02
+[done] C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\data\c129b_counter.json 54.0s
