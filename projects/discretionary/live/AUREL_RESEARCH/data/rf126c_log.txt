@@ -1,0 +1,31 @@
+=== A  is the 'instrument' anything other than the lagged target? ===
+  rho(mean max(mfe)  vs  P(mfe>=1.5)  SAME quarter) = +0.9768 (p=2.38e-291, n=66)
+  rho(mean max(mfe)  vs  P(mfe>=2.0)  SAME quarter) = +0.9385 (p=9.12e-105, n=66)
+  rho(mean psi       vs  P(psi>=T)    SAME quarter) = +0.9284 (p=7e-89, n=66)
+  -> the C2 'prev-quarter instrument' and the 'target' are the same quarterly statistic.
+
+=== B  encompassing: rank-OLS  y ~ x(lagged inst) + ylag(lagged target) ===
+  all    n=65  R2(inst only)=0.410  R2(target lag only)=0.450  R2(both)=0.455
+         incremental R2 of INST over target-lag = +0.0045 | of target-lag over INST = +0.0452
+         betas: inst=-0.306  target_lag=+0.970
+  OOS    n=30  R2(inst only)=0.330  R2(target lag only)=0.374  R2(both)=0.407
+         incremental R2 of INST over target-lag = +0.0329 | of target-lag over INST = +0.0767
+         betas: inst=-1.133  target_lag=+1.730
+  IS     n=35  R2(inst only)=0.327  R2(target lag only)=0.324  R2(both)=0.333
+         incremental R2 of INST over target-lag = +0.0092 | of target-lag over INST = +0.0057
+         betas: inst=+0.326  target_lag=+0.257
+
+=== C  does the sigma-unit (floor-free) version ALSO collapse against its own lag? ===
+  psi C2 all  rho=+0.684 (p=0.0000, n=65)  |  partial vs own lag = +0.446 (p=0.0001)
+  psi C2 OOS  rho=+0.454 (p=0.0070, n=30)  |  partial vs own lag = +0.232 (p=0.2145)
+
+=== D  is my own T4a fold-median criterion fair? (power check) ===
+  observed fold rho = ['+0.225', '+0.434', '-0.038', '+0.022', '+0.538']  median=+0.225
+  iid-resample null (relation present & HOMOGENEOUS, B=4000): fold-median mean=+0.629 sd=0.111 p05=+0.433
+  P(fold-median <= observed 0.225 | homogeneous relation) = 0.0020
+  -> fold collapse is NOT explained by low power: the relation is time-INHOMOGENEOUS
+
+=== E  how much of the OOS result is the last 6 quarters? ===
+  OOS full         rho=+0.575 (n=30)  partial vs target-lag=-0.229
+  OOS w/o 2025-26  rho=+0.296 (n=24)  partial vs target-lag=-0.378
+  floor-bound share phi: 2010-2024 mean=0.290  2025-26 mean=0.085

@@ -2004,3 +2004,31 @@ US500~US100 の +0.73 が**陽性対照**なので、金の null は検出力不
 `c126c_residual_reach.json`（vol+price 分解・残差 AR(1) と残差 r_xx・前Q 計器 × 二値標的の IS/OOS・二値標的の r_xx）／
 `c126d_trend_control.json`（四半期インデックス偏相関・階差版）。
 **「四半期の計器 × 幾何標的」の問いは今後 scan 不要・後処理 5〜10 秒。**
+
+### 【rf126 追記 2026-12-21】`c1_reaccel_paths_2010_2026.json` のスキーマ 2 件（どちらも c125b/c126 が未記載）
+
+**① ★path 配列は長さ 49 で打ち切られている（検閲 23.7%）**
+`mfe` / `mae` / `cl` は **max len = 49**。一方 `hold` は最大 288（= `frozen.MAX_HOLD`）。
+`len(mfe) == hold+1` は **76.3%** のみ、残り **23.7% は検閲**（`len(mfe) > hold+1` は 0%）。
+⇒ **`max(t["mfe"])` は「トレードの MFE」ではなく「最初 ≤48 本（≒4 時間）の到達」。**
+c125b が r_xx=0.934 で登記し c126 が全面的に依拠した量は、この**検閲つき**の定義である。
+- 四半期の検閲率 τ_q 自体が強いレジーム変数: **r_xx 0.951/0.910/0.947・AR(1) +0.818**（max(mfe) の +0.619 より強い）、
+  **ρ(τ_q, 平均 max(mfe)) = −0.908**。
+- **対処**: 検閲の不均一性を消すには**一様 K 本到達** `max(mfe[:K+1])`（K≤48）を全トレードに当てる。
+  K=12/24/48 で C2 OOS は +0.641/+0.630/+0.575（＝検閲は結論を変えない）。**だが定義は必ず明記すること。**
+
+**② ★per-trade `risk`（SL 幅 USD）が入っている ⇒ SL 床の分離に新 scan は不要**
+`frozen.MIN_SL_W = 3.0`・`TRIG_SPREAD = 0.22`・`MAX_HOLD = 288`。`risk` は n_uniq=4,654・min 3.000・max 106.408・median 3.560。
+**床張り付き率 `risk==3.0` = 0.2574**（2010-2024 平均 0.290 → **2025 年 0.115 → 2026 年 0.018**、median risk 3.5→5.0→9.72）。
+⇒ `mfe_price = mfe_R × risk` で床を割り算でき、**σ 単位の床フリー到達 ψ = mfe_R × risk / s_entry** が**新規 scan ゼロ・4.6 秒**で作れる。
+**c126 §5 の `needs cache: scan_paths_slATR_nofloor_2010_2026` は不要**（backlog から落とす）。
+- 併せて `entry_time` → XAU npz の active 足 index は `searchsorted` で 99.99% マップでき、
+  c126 の s_t（直近 288 active 足 sd × price × √288・median 15.17 USD）を**トレード単位で**付けられる。
+  再利用ヘルパ = `scripts/rf126_common.py` の `entry_sigma()` / `quarterly_vol_level()`。
+
+### 【再利用キャッシュ（rf126・新 4 本）】
+`data/rf126a_censoring_floor.json`（検閲率 τ_q・床率 φ_q・risk/price 推移・ψ 変換の C2・両辺残差化）／
+`rf126b_inference_splits.json`（n_eff・巡回シフト代理・AR 整合代理 B=5000・ブロック bootstrap CI・Holm 24 セル・分割総当たり・5 fold・部分集合・jackknife・コスト倍率）／
+`rf126c_tautology_power.json`（同一四半期 ρ・包含回帰の増分 R²・fold 基準の検出力検査）／
+`rf126_series.npy`（四半期系列 10 本: qs/m_mfe/hit15/hit20/m_psi/h_psi/tau_q/phi_q/rel_q/vol_q/lvl_q）。
+**「四半期の計器 × 幾何標的」の反証は今後 scan 不要・後処理 3〜5 秒。**

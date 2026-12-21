@@ -1,0 +1,60 @@
+target of attack: C2  all=+0.6402 (n=65)   OOS=+0.5746 (n=30)
+
+=== T2d (post-hoc) do the R-unit and sigma-unit reach measures agree across quarters? ===
+  rho(mean max(mfe_R), mean psi)      = -0.665 (p=1.11e-12)
+  rho(P(mfe_R>=1.5), P(psi>=T_psi))   = -0.555 (p=9.571e-08)
+  rho(mean max(mfe_R), log vol)=+0.756   rho(mean psi, log vol)=-0.524
+
+=== T3  inference under autocorrelation ===
+  T3a AR1: inst=+0.602 target=+0.670 (OOS: +0.521 / +0.570)
+      n_eff all = 27.7 (naive 65) -> p = 0.0000   [naive p=3.7e-11]
+      n_eff OOS = 16.3 (naive 30) -> p = 0.0086   [naive p=0.0002]
+  T3b-1 circular-shift surrogate (B=64): all p=0.0156 (null p95=+0.377) | OOS p=0.0312 (null p95=+0.469)
+  T3b-2 AR-matched surrogate (phi=0.60, B=5000): all p=0.0002 (null sd=0.196 p95=+0.326) | OOS p=0.0108 (null sd=0.269 p95=+0.434)
+  T3b-3 moving-block bootstrap (L=5, B=4000) OOS rho 95% CI = [-0.032, +0.694]  frac<=0: 0.0413
+  T3c Holm over the 24 post-hoc C2 cells of c126 §1-8
+      P(mfe>=1.5)<-prev mean max(mfe)[all] rho=+0.640 raw p=3.7e-11  Holm p=0.0000 OK
+      P(mfe>=1.0)<-prev mean max(mfe)[all] rho=+0.636 raw p=6.3e-11  Holm p=0.0000 OK
+      P(mfe>=2.0)<-prev mean max(mfe)[all] rho=+0.602 raw p=2.1e-09  Holm p=0.0000 OK
+      P(mfe>=1.0)<-prev vol[IS]          rho=+0.644 raw p=1.4e-06  Holm p=0.0000 OK
+      P(mfe>=1.5)<-prev vol[IS]          rho=+0.605 raw p=1.2e-05  Holm p=0.0002 OK
+      P(mfe>=2.0)<-prev mean max(mfe)[OOS] rho=+0.608 raw p=5.1e-05  Holm p=0.0010 OK
+      P(mfe>=1.0)<-prev mean max(mfe)[IS] rho=+0.575 raw p=5.5e-05  Holm p=0.0010 OK
+      P(mfe>=1.5)<-prev mean max(mfe)[IS] rho=+0.572 raw p=6.1e-05  Holm p=0.0010 OK
+      -> the registered cell P(mfe>=1.5)<-prevQ mean max(mfe)[OOS]: raw p=0.0002 Holm p=0.0032  survives Holm
+
+=== T4  split and regime robustness ===
+  T4a split>=2014 : rho=+0.694 (p=0.0000, n=50)
+  T4a split>=2015 : rho=+0.724 (p=0.0000, n=46)
+  T4a split>=2016 : rho=+0.719 (p=0.0000, n=42)
+  T4a split>=2017 : rho=+0.742 (p=0.0000, n=38)
+  T4a split>=2018 : rho=+0.695 (p=0.0000, n=34)
+  T4a split>=2019 : rho=+0.575 (p=0.0002, n=30)
+  T4a split>=2020 : rho=+0.487 (p=0.0063, n=26)
+  T4a split>=2021 : rho=+0.593 (p=0.0010, n=22)
+  T4a split>=2022 : rho=+0.552 (p=0.0081, n=18)
+  T4a fold1 (2010Q2..2013Q2, n=13): rho=+0.225
+  T4a fold2 (2013Q3..2016Q3, n=13): rho=+0.434
+  T4a fold3 (2016Q4..2019Q4, n=13): rho=-0.038
+  T4a fold4 (2020Q1..2023Q1, n=13): rho=+0.022
+  T4a fold5 (2023Q2..2026Q2, n=13): rho=+0.538
+  T4a -> fold median=+0.225  min=-0.038  n_neg=1/5
+  T4b OOS drop 2020            rho=+0.641 (p=0.0000, n=26)
+  T4b OOS drop 2025-26         rho=+0.296 (p=0.1466, n=24)
+  T4b OOS 2025-26 only         rho=+0.200 (p=0.6831, n=6)
+  T4b OOS drop 2020+2025-26    rho=+0.320 (p=0.1514, n=20)
+  T4b jackknife OOS: most influential drops -> 2019Q1:+0.530, 2019Q2:+0.530, 2026Q1:+0.531   (full +0.575)
+  T4b drop 3 most influential quarters: rho=+0.419 (n=27)
+
+=== T5  placebo (shuffle target within OOS, B=2000): null mean=+0.010 p95=+0.307 -> p=0.0010 (positive control)
+
+=== T6  cost doubling (TRIG_SPREAD 0.22 -> per-trade R cost, threshold raised by 2x) ===
+  no cost (base) median thr=1.500 : all=+0.640(p=0.0000,n=65) IS=+0.572(p=0.0001,n=35) OOS=+0.575(p=0.0002,n=30)
+  1x cost        median thr=1.562 : all=+0.643(p=0.0000,n=65) IS=+0.576(p=0.0001,n=35) OOS=+0.579(p=0.0002,n=30)
+  2x cost        median thr=1.624 : all=+0.638(p=0.0000,n=65) IS=+0.564(p=0.0001,n=35) OOS=+0.592(p=0.0001,n=30)
+  4x cost        median thr=1.747 : all=+0.633(p=0.0000,n=65) IS=+0.554(p=0.0001,n=35) OOS=+0.623(p=0.0000,n=30)
+
+=== T7 (post-hoc) does the instrument add anything over the target's OWN lag-1? ===
+  target self-AR1: all=+0.671  OOS=+0.612   (vs instrument all=+0.640 OOS=+0.575)
+  partial rho(inst, target | target_lag1): all=-0.091 (p=0.4738)  OOS=-0.229 (p=0.2211)
+  partial rho(inst, target | prevQ log vol): all=+0.551 (p=0.0000)  OOS=+0.626 (p=0.0000)
