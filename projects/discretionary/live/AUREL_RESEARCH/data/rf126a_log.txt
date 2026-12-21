@@ -1,0 +1,28 @@
+ntr=19404  nq=66  2010Q1..2026Q2  frozen={'MIN_SL_W': 3.0, 'FEED_TOL': 0.1, 'TRIG_SPREAD': 0.22, 'MAX_HOLD': 288}
+
+=== BASELINE (replicate c126c) ===
+  P(mfe>=1.5) <- prevQ mean max(mfe): all=+0.640(p=0.0000,n=65) IS=+0.572(p=0.0001,n=35) OOS=+0.575(p=0.0002,n=30)
+  P(mfe>=2.0) <- prevQ mean max(mfe): all=+0.602(p=0.0000,n=65) IS=+0.516(p=0.0005,n=35) OOS=+0.608(p=0.0001,n=30)
+
+=== T1  censoring of the mfe path (len(mfe) capped at 49; hold up to 288) ===
+  censored share overall = 0.2371 ; max len = 49 ; hold max = 288
+  T1a tau_q r_xx (day/5dblk/index) = 0.951/0.910/0.947   AR1 = +0.818
+      rho(tau_q, mean max(mfe)) = -0.908  (p=1.286e-67)
+  T1b  P(mfe>=1.5) <- prevQ tau_q ALONE: all=-0.704(p=0.0000,n=65) IS=-0.623(p=0.0000,n=35) OOS=-0.675(p=0.0000,n=30)
+  T1c(i)  uncensored-only (n=14803, 76.3%): all=+0.523(p=0.0000,n=65) IS=+0.444(p=0.0045,n=35) OOS=+0.501(p=0.0022,n=30)
+  T1c(ii) uniform K=12 bars: all=+0.667(p=0.0000,n=65) IS=+0.597(p=0.0000,n=35) OOS=+0.641(p=0.0000,n=30)
+  T1c(ii) uniform K=24 bars: all=+0.656(p=0.0000,n=65) IS=+0.527(p=0.0004,n=35) OOS=+0.630(p=0.0000,n=30)
+  T1c(ii) uniform K=48 bars: all=+0.640(p=0.0000,n=65) IS=+0.572(p=0.0001,n=35) OOS=+0.575(p=0.0002,n=30)
+
+=== T2  SL floor (MIN_SL_W=3.0) and price-scale drift  [cycle126 §5, settled WITHOUT a new scan] ===
+  T2a floor-bound share phi_q: first8=[0.244, 0.257, 0.325, 0.264, 0.327, 0.376, 0.18, 0.202] ... last8=[0.255, 0.214, 0.181, 0.078, 0.156, 0.059, 0.013, 0.023]
+      median risk/price by quarter: first=0.00331 last=0.00233  rho(rel_q, time)=-0.628
+      rho(phi_q, mean max(mfe)) = -0.633 (p=5.874e-11)
+      rho(rel_q (risk/price), mean max(mfe)) = -0.256 (p=0.03439)
+  T2b entry sigma mapped for 99.99% of trades (median sigma=15.169 USD)
+      base rate P(mfe_R>=1.5)=0.1205  ->  T_psi=0.3678 (quantile-matched)
+  T2b  P(psi>=T) <- prevQ mean psi : all=+0.684(p=0.0000,n=65) IS=+0.478(p=0.0018,n=35) OOS=+0.454(p=0.0070,n=30)
+       cross: old inst -> psi target : OOS=-0.623(p=0.0000,n=30) | psi inst -> old target : OOS=-0.574(p=0.0002,n=30)
+       AR1 mean max(mfe_R) = +0.619 | AR1 mean psi = +0.801
+       R^2 of mean psi ~ log(vol)+log(price) = 0.6271   (c126 got 0.8713 for mean max(mfe_R))
+  T2c  residualised both sides (R2 inst=0.871 tgt=0.860): all=+0.087(p=0.4881,n=65) IS=-0.063(p=0.7156,n=35) OOS=+0.260(p=0.1541,n=30)
