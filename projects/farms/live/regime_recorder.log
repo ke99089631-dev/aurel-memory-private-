@@ -276,3 +276,13 @@ TypeError: 'NoneType' object is not subscriptable
 [regime] 2026-12-21T21:19:08 金ER=0.068(chop) US100ER=0.0218(chop)
 [regime] 2026-12-21T21:49:08 金ER=0.0666(chop) US100ER=0.0257(chop)
 [regime] 2026-12-21T22:19:08 金ER=0.0553(chop) US100ER=0.0191(chop)
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\farms\live\regime_recorder.py", line 85, in <module>
+    main()
+  File "C:\Users\user\.aurel\memory\projects\farms\live\regime_recorder.py", line 67, in main
+    ge = er(gold_closes()) if True else None
+         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\.aurel\memory\projects\farms\live\regime_recorder.py", line 30, in er
+    seg = np.asarray(closes[-win:], dtype=float)
+                     ~~~~~~^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
