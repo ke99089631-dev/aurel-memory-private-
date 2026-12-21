@@ -286,3 +286,4 @@ Traceback (most recent call last):
     seg = np.asarray(closes[-win:], dtype=float)
                      ~~~~~~^^^^^^^
 TypeError: 'NoneType' object is not subscriptable
+[regime] 2026-12-21T23:19:08 金ER=0.0522(chop) US100ER=0.0329(chop)
