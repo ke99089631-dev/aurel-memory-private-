@@ -1,0 +1,8 @@
+[C0] minR=-1.0 -> f must be < 0.250; c129b B2 RETRACTED (NaN)
+[C1] 42 cells best=K250_f0.2 obsmax=+2.7891e-03 nullmax_mean=+2.3851e-03 p_sel=0.0065 raw_sig=16 (chance 2.1)  t=30.8s
+[C2] K25 lev-matched: var 1.2579->1.2325 (null 1.2807) alignment-attributable +3.76% p=0.0052 z=-3.34 | f=0.01 dG_vs_misal=+6.33e-06 p=0.3613
+[C2] K50 lev-matched: var 1.2579->1.2277 (null 1.2746) alignment-attributable +3.69% p=0.0074 z=-3.32 | f=0.01 dG_vs_misal=-1.42e-06 p=0.5882
+[C2] K250 lev-matched: var 1.2579->1.2287 (null 1.2682) alignment-attributable +3.11% p=0.0228 z=-2.87 | f=0.01 dG_vs_misal=-3.00e-06 p=0.6777
+[C3] f=0.01: alignment-attributable log-growth +0.813%/yr (2nd-order approx +0.309%/yr), 1284 trades/yr
+[C3] f=0.02: alignment-attributable log-growth +2.199%/yr (2nd-order approx +1.237%/yr), 1284 trades/yr
+[done] C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\data\c129c_fix_and_value.json 39.6s

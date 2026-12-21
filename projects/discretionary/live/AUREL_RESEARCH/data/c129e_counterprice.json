@@ -1,0 +1,36 @@
+{
+ "K50": {
+  "mean_flat": -0.04545913218970736,
+  "mean_aligned_levmatched": -0.045777902268305685,
+  "mean_cost_abs": -0.00031877007859832523,
+  "mean_cost_pct_of_|mean|": -0.701223413742376,
+  "mean_null_mean": -0.045459102944746026,
+  "p_mean_vs_null": 0.36978258875332537,
+  "var_aligned": 1.2276722990116424,
+  "var_null_mean_ALL": 1.2746451293036343,
+  "p_var_ALL": 0.007430510962297037,
+  "var_null_mean_FAR": 1.2779392015270463,
+  "p_var_FAR_only": 0.000100999899000101,
+  "mean_w_on_top1pct_absR": 0.954098906712505,
+  "mean_w_on_top10pct_absR": 0.9675767980736234,
+  "mean_w_on_rest": 1.0036095561732699,
+  "sum_wR_top10pct_vs_flat": 0.9648246296354599
+ },
+ "K250": {
+  "mean_flat": -0.04545913218970736,
+  "mean_aligned_levmatched": -0.045931660170866646,
+  "mean_cost_abs": -0.0004725279811592861,
+  "mean_cost_pct_of_|mean|": -1.0394566688764764,
+  "mean_null_mean": -0.04545908883851643,
+  "p_mean_vs_null": 0.26437941473259335,
+  "var_aligned": 1.2287395378393628,
+  "var_null_mean_ALL": 1.2682271428379734,
+  "p_var_ALL": 0.02284194110632052,
+  "var_null_mean_FAR": 1.2716379234325594,
+  "p_var_FAR_only": 0.000100999899000101,
+  "mean_w_on_top1pct_absR": 0.9518460570887334,
+  "mean_w_on_top10pct_absR": 0.9758868101128675,
+  "mean_w_on_rest": 1.0026844330060913,
+  "sum_wR_top10pct_vs_flat": 0.9721302246333273
+ }
+}

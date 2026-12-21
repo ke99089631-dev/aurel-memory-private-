@@ -1,0 +1,6 @@
+[E] K50: mean -0.04546 -> -0.04578 (cost -0.00032 = -0.70% of |mean|, p_vs_null=0.3698)
+      var p ALL shifts=0.0074 | FAR shifts only (|s|>500) =0.0001 (contamination check, rf128 sec.8)
+      lev-matched w: top1%|R|=0.954 top10%=0.968 rest=1.004 -> top-decile R sum retained 96.5%
+[E] K250: mean -0.04546 -> -0.04593 (cost -0.00047 = -1.04% of |mean|, p_vs_null=0.2644)
+      var p ALL shifts=0.0228 | FAR shifts only (|s|>500) =0.0001 (contamination check, rf128 sec.8)
+      lev-matched w: top1%|R|=0.952 top10%=0.976 rest=1.003 -> top-decile R sum retained 97.2%
