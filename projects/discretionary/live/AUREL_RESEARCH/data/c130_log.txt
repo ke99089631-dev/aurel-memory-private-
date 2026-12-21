@@ -1,0 +1,32 @@
+[load] n=19404 meanR=-0.0461 mean|R|=0.9617 pathlen<= 49 frac(hold>cap)=0.234 t=0.9s
+[regime] built 5x3 t=2.2s
+[ruleB] T=2.0 TP=0.055 SL=0.338 fallback=0.607 t=3.1s
+[T0/T1 IS] R2risk=0.00047 inc_s=+0.01168 coef=+0.3113 p_shift=0.0335 nullmean=0.00185
+[T0/T1 OOS] R2risk=0.00018 inc_s=+0.01693 coef=+0.3724 p_shift=0.0195 nullmean=0.00170
+[T3a IS] delta=-0.0029 nullmean=+0.00000 z=-0.407 p=0.6585
+[T3a OOS] delta=-0.0008 nullmean=+0.00000 z=-0.061 p=0.4768
+[T3a RECENT] delta=+0.0062 nullmean=-0.00000 z=+0.232 p=0.3903
+[T3b IS] A=-0.0434 B=-0.0375 C=-0.0410 C-best=-0.0035 (seC=0.0120)
+[T3b OOS] A=-0.0455 B=-0.0345 C=-0.0433 C-best=-0.0088 (seC=0.0107)
+[T3b RECENT] A=-0.0342 B=-0.0190 C=-0.0324 C-best=-0.0134 (seC=0.0147)
+[T4] zmax_obs=-0.061 p_sel=0.8190 best={'K': 250, 'q': 0.5, 'delta': -0.0008311416473167771, 'z': -0.060782323302233675}
+[T5 risk-cond OOS] delta=+0.0108 z=+1.359 p=0.0907
+[T6 full-path OOS] n=8708 delta=-0.0089 z=-0.718 p=0.7499
+[sec T=1.0] delta=+0.0124 z=+0.652 meanB=-0.0226 meanC=-0.0386
+[sec T=1.5] delta=+0.0036 z=+0.268 meanB=-0.0282 meanC=-0.0412
+[sec T=2.0] delta=-0.0008 z=-0.061 meanB=-0.0345 meanC=-0.0433
+[sec T=3.0] delta=-0.0092 z=-0.995 meanB=-0.0369 meanC=-0.0452
+
+=== VERDICT ===
+  T0_pass: True
+  T1_pass: True
+  T2_pass: True
+  T3a_pass: False
+  T3b_pass: False
+  T4_pass: False
+  T5_pass: False
+  T6_pass: True
+  CONFIRMED: False
+  promotion_candidate: False
+  hits: 4
+[done] 6.5s -> C:\Users\user\.aurel\memory\projects\discretionary\live\AUREL_RESEARCH\data\c130_dispersion_exit.json

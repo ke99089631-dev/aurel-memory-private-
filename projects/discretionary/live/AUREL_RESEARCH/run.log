@@ -3234,3 +3234,4 @@ c129b の f 掃引に f=0.5 を入れて `log1p` が NaN → `np.max` が伝播 
 
 安全: 発注ゼロ・MT5非接続・執行機/ライブサーバ未接触・本番ファイル無変更・プロップ未読・秘密未読。書込は `AUREL_RESEARCH/` 配下のみ（scripts 5・data 10・findings 1・backlog/DATA_MAP 追記）。**PROMOTED.md 無変更＝昇格候補なし。**
 2026/12/22  0:45:20.52 done
+========== 2026/12/22  6:30:01.41 cycle start ==========
