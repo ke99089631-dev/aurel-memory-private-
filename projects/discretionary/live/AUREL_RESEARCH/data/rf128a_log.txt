@@ -1,0 +1,65 @@
+# rf128a -- refutation of cycle128.  n=19404  span 2010-01-04..2026-06-30  frozen={'MIN_SL_W': 3.0, 'FEED_TOL': 0.1, 'TRIG_SPREAD': 0.22, 'MAX_HOLD': 288}
+  P(TIME) overall = 0.04494   (c128 quotes 0.04494)
+
+## 0. reproduction check (must match c128 T1)
+   D_obs(Nov-Dec, raw) = +0.01621   z = +3.5191   [c128: +0.01621 / +3.519]
+   p_rot (365 shifts, c128 convention) = 0.0027   [c128: 0.0027]  null_max=+0.01621
+
+## A1 (DECISIVE) -- EXACT type-I rate of the PUBLISHED procedure
+   procedure P = argmax over the 12 adjacent month-pairs, then 365-rotation p_rot.
+   evaluated exhaustively on all 365 shifted copies of the data (delta*=0 = published).
+
+   12 adjacent month-pairs at delta*=0 (c128 sec.2-1 table):
+     11-12 +0.01621  12-01 +0.00406  10-11 +0.00248  06-07 +0.00121  02-03 -0.00027  07-08 -0.00031
+     05-06 -0.00191  01-02 -0.00254  04-05 -0.00320  03-04 -0.00395  08-09 -0.00416  09-10 -0.00610
+   argmax at delta*=0 = 11-12  (Nov-Dec is rank 1 of 12)
+
+   EXACT null distribution of the published p_rot over 365 shifts:
+     P(p_rot <= 0.05)        = 0.5973    <-- nominal 0.05
+     P(p_rot <= 0.01)        = 0.1041    <-- nominal 0.01
+     P(p_rot == floor 1/365) = 0.0411
+     median p_rot = 0.0438   q25 = 0.0192   q75 = 0.0740
+     published p_rot (delta*=0) = 0.0027  -> its rank among the 365 = 4
+     => SELECTION-CORRECTED p for the published analysis = 0.0411
+
+   BREAK CRITERION (pre-fixed): rejection rate > 0.15 => T1 BROKEN.  rate = 0.5973  -> BROKEN
+
+   (D-curve autocorrelation first crosses 0 at lag 57 days => ~6.4 independent
+    2-month windows in the 365-member 'null family'. The 12 analyst candidates
+    therefore already cover the independent peaks.)
+
+## A2 -- HONEST out-of-sample SELECTION (c128's T2 selected on the full span)
+   IS(2010-17) -> OOS(2018-26)
+     selection half argmax pair = 11-12   (D_sel=+0.00992)   Nov-Dec rank in sel half = 1
+     carried to test half: D=+0.02080  p_rot=0.0027
+     (Nov-Dec on test half: D=+0.02080  p_rot=0.0027)
+   OOS(2018-26) -> IS(2010-17)
+     selection half argmax pair = 11-12   (D_sel=+0.02080)   Nov-Dec rank in sel half = 1
+     carried to test half: D=+0.00992  p_rot=0.0082
+     (Nov-Dec on test half: D=+0.00992  p_rot=0.0082)
+
+## A3 -- FAMILY-WISE exact max-T over the target space x 12 windows
+   family = 16 binary targets x 12 adjacent month-pairs = 192 cells
+   observed family max |z| = 7.2005  at  1[jh in 0-6] / 01-02
+   |z| for 1[exit=TIME] / Nov-Dec = 3.5191  (rank 11 of 192 in the family)
+   exact max-T rotation p (whole family)                 = 0.5753
+   exact max-T rotation p for 1[exit=TIME]/Nov-Dec       = 1.0000
+   null max |z| : mean 7.309  p95 8.282  max 8.330
+   BREAK CRITERION: p_joint > 0.05 => BROKEN.  -> BROKEN
+
+## A4 -- PLACEBO through the full pipeline (serial dependence preserved)
+   surrogate = circularly shift the TARGET against the calendar by a random amount
+   (identical to A1's group, but reported as 'how often is CONFIRMED manufactured').
+   trade-index roll surrogate (B=200): P(p_rot<=0.05) = 0.5800   median p = 0.0438
+
+## A5 -- scale robustness (c128 H131-B: log-odds) + jh-stratified MH, honestly selected
+   MH risk-diff (c128 scale)  obs=+0.00305  null mean -0.00157 sd 0.00550 p95 +0.00756  p_rot(73 shifts)=0.2329
+   log-odds (H131-B)          obs=+0.57589  null mean +0.53369 sd 0.11319 p95 +0.73558  p_rot(73 shifts)=0.3425
+
+## A6 -- look-ahead / right-truncation
+   TIME-exits with hold==288: 872 / 872   (hold range for TIME: 288..288)
+   entries in last   5 days of cache: n=  24  P(TIME)=0.0000  (rest 0.0450)
+   entries in last  10 days of cache: n=  53  P(TIME)=0.0000  (rest 0.0451)
+   entries in last  30 days of cache: n= 143  P(TIME)=0.0280  (rest 0.0451)
+   entries in last  60 days of cache: n= 281  P(TIME)=0.0214  (rest 0.0453)
+   years with Nov-Dec trades: 2010:212, 2011:241, 2012:181, 2013:179, 2014:187, 2015:142, 2016:172, 2017:88, 2018:111, 2019:119, 2020:240, 2021:167, 2022:220, 2023:161, 2024:243, 2025:285, 2026:0
