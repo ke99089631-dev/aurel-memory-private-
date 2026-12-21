@@ -1,0 +1,83 @@
+# c127 — per-trade variance decomposition ladder
+generated=2026-11-04 16:13:32  trades=19404  frozen={'MIN_SL_W': 3.0, 'FEED_TOL': 0.1, 'TRIG_SPREAD': 0.22, 'MAX_HOLD': 288}
+K (uniform reach window) = 48 bars ; mfe array len: min=1 max=49  (rf126/418: 49-truncated)
+entry_sigma available for 19403/19404 trades (1.000)
+
+## 0. MDE printed BEFORE results (methodology 408)
+quarter cells (minn=30): k=66  n0=293.7  N=19404
+  SE(ICC | ICC=0.005) = 0.00147   -> 1.645*SE = 0.00241
+  SE(ICC | ICC=0.050) = 0.00889   -> 1.645*SE = 0.01462
+  prereg A1 threshold 0.01 (band upper <0.03): reachable? YES
+  prereg A2 lower bound 0.01: reachable? YES
+
+## 1. ICC ladder (minn=2 ; prereg said minn=30 which is degenerate for day/week -> DEVIATION, see §6)
+outcome                | day           | week          | month         | quarter       | half          | year          | era4y        
+Y_R  (R)               | +0.0045(k3904) | -0.0038(k861) | -0.0010(k198) | -0.0001(k66)  | +0.0003(k33)  | +0.0001(k17)  | -0.0000(k5)  
+Y_M  (max mfe K48)     | +0.0377(k3904) | +0.0384(k861) | +0.0402(k198) | +0.0369(k66)  | +0.0331(k33)  | +0.0303(k17)  | +0.0219(k5)  
+Y_P  (1[mfe>=1.5])     | +0.0228(k3904) | +0.0285(k861) | +0.0315(k198) | +0.0282(k66)  | +0.0260(k33)  | +0.0238(k17)  | +0.0169(k5)  
+Y_H  (hold)            | +0.0819(k3904) | +0.0608(k861) | +0.0509(k198) | +0.0456(k66)  | +0.0427(k33)  | +0.0399(k17)  | +0.0256(k5)  
+Y_psi(mfe*risk/sig)    | +0.1023(k3904) | +0.0226(k861) | +0.0175(k198) | +0.0155(k66)  | +0.0151(k33)  | +0.0153(k17)  | +0.0115(k5)  
+
+cell sizes n0 by level: day=4.8  week=22.5  month=98.0  quarter=293.7  half=586.8  year=1137.6  era4y=3709.9
+
+## 1b. prereg-literal minn=30 (coarse levels only)
+Y_R  (R)               | --            | -0.0016(k164) | -0.0010(k198) | -0.0001(k66)  | +0.0003(k33)  | +0.0001(k17)  | -0.0000(k5)  
+Y_M  (max mfe K48)     | --            | +0.0187(k164) | +0.0402(k198) | +0.0369(k66)  | +0.0331(k33)  | +0.0303(k17)  | +0.0219(k5)  
+Y_P  (1[mfe>=1.5])     | --            | +0.0174(k164) | +0.0315(k198) | +0.0282(k66)  | +0.0260(k33)  | +0.0238(k17)  | +0.0169(k5)  
+Y_H  (hold)            | --            | -0.0054(k164) | +0.0509(k198) | +0.0456(k66)  | +0.0427(k33)  | +0.0399(k17)  | +0.0256(k5)  
+Y_psi(mfe*risk/sig)    | --            | +0.0107(k164) | +0.0175(k198) | +0.0155(k66)  | +0.0151(k33)  | +0.0153(k17)  | +0.0115(k5)  
+
+## 2. A1 / A2 — quarter-level ICC with 90% band and size-preserving placebo (C2)
+outcome                |    ICC_q | 90% band             | null mean | null p95 |      p
+Y_R  (R)               |  -0.0001 | [-0.0011,+0.0007] |  -0.0000 |  +0.0010 |  0.600
+Y_M  (max mfe K48)     |  +0.0369 | [+0.0270,+0.0452] |  -0.0000 |  +0.0009 |  0.000
+Y_P  (1[mfe>=1.5])     |  +0.0282 | [+0.0187,+0.0358] |  -0.0000 |  +0.0011 |  0.000
+Y_H  (hold)            |  +0.0456 | [+0.0336,+0.0560] |  +0.0000 |  +0.0011 |  0.000
+Y_psi(mfe*risk/sig)    |  +0.0155 | [+0.0112,+0.0193] |  +0.0001 |  +0.0011 |  0.000
+
+A1 (ICC_q(R) < 0.010 and band upper < 0.030): ICC=-0.00015 upper=0.00073 -> HIT
+A2 (0.010 <= ICC_q(Y_M) <= 0.200 and band lower > null p95): ICC=0.03685 lower=0.02698 nullp95=0.00092 -> HIT
+
+## 3. A3 ★ — IS-only ICC  --SB-->  predicted OOS cell-mean reliability  vs  measured OOS reliability
+outcome                |   ICC_IS |  n0_OOS | r_hat(SB) |  oddeven   random   halves |   median |  |diff|
+Y_R  (R)               |  -0.0002 |   336.8 |   -0.0736 |   -0.082   +0.332   +0.133 |   +0.133 |   0.207
+Y_M  (max mfe K48)     |  +0.0297 |   336.8 |   +0.9116 |   +0.913   +0.946   +0.846 |   +0.913 |   0.001
+Y_P  (1[mfe>=1.5])     |  +0.0237 |   336.8 |   +0.8910 |   +0.887   +0.870   +0.780 |   +0.870 |   0.021
+Y_H  (hold)            |  +0.0330 |   336.8 |   +0.9201 |   +0.914   +0.892   +0.792 |   +0.892 |   0.028
+Y_psi(mfe*risk/sig)    |  +0.0094 |   336.8 |   +0.7611 |   +0.744   +0.747   +0.653 |   +0.744 |   0.017
+
+A3 (|r_hat - measured median| <= 0.15 for BOTH Y_R and Y_M): Y_R=0.207 Y_M=0.001 -> MISS
+C3 (3-split spread; >0.3 => 'not measurable'): Y_R=0.414  Y_M=0.100  Y_P=0.107  Y_H=0.122  Y_psi(mfe*risk/sig)=0.095
+
+## 4. A4 — ceiling of a PERFECT quarterly oracle (most generous: terciles cut on realised cell means)
+outcome                | sd_trade | orac T3-T1 | in sd units | theory(ICC) | noise infl.
+Y_R  (R)               |   1.0864 |   +0.1333 |   +0.1227 |   +0.0000 |       infx
+Y_M  (max mfe K48)     |   0.7169 |   +0.3081 |   +0.4297 |   +0.3001 |      1.03x
+Y_P  (1[mfe>=1.5])     |   0.3256 |   +0.1190 |   +0.3655 |   +0.1191 |      1.00x
+Y_H  (hold)            |  69.5009 |  +35.2257 |   +0.5068 |  +32.3679 |      1.09x
+Y_psi(mfe*risk/sig)    |   0.1762 |   +0.0551 |   +0.3127 |   +0.0478 |      1.15x
+
+A4 (oracle T3-T1 for Y_R <= 0.10*sd): 0.1227 sd -> MISS
+
+## 5. A5 — ladder slope, and C1 (the pre-declared main refutation): is the fine level overlap, not regime?
+ICC_day(Y_M)=0.0377  ICC_quarter(Y_M)=0.0369  ratio=1.02 -> A5 (ratio>=3) MISS
+monotone non-increasing across 7 levels? False   (0.0377 > 0.0384 > 0.0402 > 0.0369 > 0.0331 > 0.0303 > 0.0219)
+
+C1 sep>4h (=48 M5 bars clock): kept 11727/19404 trades (0.604) | Y_M ICC_day=+0.0111(k3677,n0=2.98)  Y_R ICC_day=-0.0294(k3677,n0=2.98)  Y_H ICC_day=+0.0266(k3677,n0=2.98)
+C1 sep>12h (conservative): kept 6923/19404 trades (0.357) | Y_M ICC_day=+0.0350(k2464,n0=2.00)  Y_R ICC_day=-0.0308(k2464,n0=2.00)  Y_H ICC_day=+0.0467(k2464,n0=2.00)
+
+## 6. C4 — ICC_quarter by era (D2: never read a 16y pooled number as the edge)
+outcome                | 2010-2013        | 2014-2017        | 2018-2021        | 2022-2026       
+Y_R  (R)               | -0.0006(k16)     | +0.0012(k16)     | -0.0010(k16)     | +0.0003(k18)    
+Y_M  (max mfe K48)     | +0.0253(k16)     | +0.0162(k16)     | +0.0293(k16)     | +0.0247(k18)    
+Y_P  (1[mfe>=1.5])     | +0.0201(k16)     | +0.0100(k16)     | +0.0188(k16)     | +0.0211(k18)    
+Y_H  (hold)            | +0.0124(k16)     | +0.0221(k16)     | +0.0590(k16)     | +0.0221(k18)    
+Y_psi(mfe*risk/sig)    | +0.0008(k16)     | +0.0001(k16)     | +0.0255(k16)     | +0.0062(k18)    
+
+## 7. pre-registered verdict table
+  A1 ICC_q(R)<0.01 & upper<0.03        HIT
+  A2 0.01<=ICC_q(Y_M)<=0.20 & >null    HIT
+  A3 SB reconstruction both <=0.15     MISS
+  A4 oracle(Y_R)<=0.10sd               MISS
+  A5 ICC_day/ICC_q(Y_M)>=3             MISS
+  TOTAL HIT = 2 / 5
