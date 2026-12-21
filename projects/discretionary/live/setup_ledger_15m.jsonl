@@ -2933,3 +2933,4 @@
 {"kind": "update", "target": "S-0335", "logged_at": "2026-12-21 22:00:18", "chase": {"entry": 3638.63, "status": "open", "exit_reason": null, "R": null, "mfe_R": 0.95, "mae_R": 0.19}, "chase_frozen": true}
 {"kind": "update", "target": "S-0335", "logged_at": "2026-12-21 22:15:06", "chase": {"entry": 3638.63, "status": "closed", "exit_reason": "SL", "R": -1.0, "mfe_R": 0.95, "mae_R": 1.91}, "chase_frozen": true}
 {"kind": "update", "target": "S-0335", "logged_at": "2026-12-21 22:15:06", "reaccel": {"retest_time": 1797858000, "retest_jst": "2026-12-21 22:00", "retest_tol": 0.82, "status": "waiting"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0335", "logged_at": "2026-12-21 22:30:25", "waiting_resolved": true, "entry": 3646.32, "entry_time": 1797858900, "entry_jst": "2026-12-21 22:15", "status": "invalid"}
