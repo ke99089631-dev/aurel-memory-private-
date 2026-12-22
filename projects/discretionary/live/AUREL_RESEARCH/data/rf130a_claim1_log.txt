@@ -1,0 +1,59 @@
+[load] n=19404 t=1.1s
+[target] Y=1[mfe>=2.0R] rate=0.0570
+[assert] look-ahead PASS (s_hat / trailing risk / causal MA1000, 200 idx each)
+[repro c130 IS] R2_risk=0.00047 inc_s=+0.01168 coef=+0.3113 n=7503
+[repro c130 OOS] R2_risk=0.00018 inc_s=+0.01693 coef=+0.3724 n=10901
+[repro c130] corr(log risk_i, log s_250) IS = +0.2277
+[selfcheck] reproduces c130 within 1e-4: True  (max|diff| = 0.00e+00)
+
+=== A1  control = trailing risk (SAME K smoothing as s_hat) ===
+  K= 25 IS      | c130-style: inc_s=+0.01134 vs R2(raw risk)=0.00047 (ratio 24.3x) || symmetric: R2(trail risk)=0.00879 inc_s=+0.00377 (ratio 0.43) | rev inc_trailrisk|s=+0.00290 | corr raw=+0.238 trail=+0.471
+  K= 25 OOS     | c130-style: inc_s=+0.01104 vs R2(raw risk)=0.00018 (ratio 62.3x) || symmetric: R2(trail risk)=0.01828 inc_s=+0.00148 (ratio 0.08) | rev inc_trailrisk|s=+0.00919 | corr raw=+0.358 trail=+0.517
+  K= 25 RECENT  | c130-style: inc_s=+0.00555 vs R2(raw risk)=0.00003 (ratio 206.2x) || symmetric: R2(trail risk)=0.01345 inc_s=+0.00028 (ratio 0.02) | rev inc_trailrisk|s=+0.00898 | corr raw=+0.319 trail=+0.467
+  K= 50 IS      | c130-style: inc_s=+0.01311 vs R2(raw risk)=0.00047 (ratio 28.2x) || symmetric: R2(trail risk)=0.01024 inc_s=+0.00320 (ratio 0.31) | rev inc_trailrisk|s=+0.00225 | corr raw=+0.244 trail=+0.597
+  K= 50 OOS     | c130-style: inc_s=+0.01625 vs R2(raw risk)=0.00018 (ratio 91.7x) || symmetric: R2(trail risk)=0.01827 inc_s=+0.00247 (ratio 0.14) | rev inc_trailrisk|s=+0.00601 | corr raw=+0.418 trail=+0.605
+  K= 50 RECENT  | c130-style: inc_s=+0.01042 vs R2(raw risk)=0.00003 (ratio 387.2x) || symmetric: R2(trail risk)=0.01342 inc_s=+0.00099 (ratio 0.07) | rev inc_trailrisk|s=+0.00603 | corr raw=+0.399 trail=+0.566
+  K=250 IS      | c130-style: inc_s=+0.01168 vs R2(raw risk)=0.00047 (ratio 25.1x) || symmetric: R2(trail risk)=0.01269 inc_s=+0.00040 (ratio 0.03) | rev inc_trailrisk|s=+0.00303 | corr raw=+0.228 trail=+0.779
+  K=250 OOS     | c130-style: inc_s=+0.01693 vs R2(raw risk)=0.00018 (ratio 95.5x) || symmetric: R2(trail risk)=0.01741 inc_s=+0.00139 (ratio 0.08) | rev inc_trailrisk|s=+0.00387 | corr raw=+0.450 trail=+0.735
+  K=250 RECENT  | c130-style: inc_s=+0.01276 vs R2(raw risk)=0.00003 (ratio 474.0x) || symmetric: R2(trail risk)=0.01337 inc_s=+0.00013 (ratio 0.01) | rev inc_trailrisk|s=+0.00415 | corr raw=+0.479 trail=+0.774
+
+=== A2  same, but risk detrended by causal MA1000 (price-level trend removed) ===
+  K= 25 IS      | R2(detrended trail risk)=0.00400 inc_s=+0.00674 | inc_s over BOTH risk terms=+0.00343
+  K= 25 OOS     | R2(detrended trail risk)=0.00455 inc_s=+0.00757 | inc_s over BOTH risk terms=+0.00134
+  K= 25 RECENT  | R2(detrended trail risk)=0.00290 inc_s=+0.00305 | inc_s over BOTH risk terms=+0.00027
+  K= 50 IS      | R2(detrended trail risk)=0.00493 inc_s=+0.00712 | inc_s over BOTH risk terms=+0.00304
+  K= 50 OOS     | R2(detrended trail risk)=0.00495 inc_s=+0.01064 | inc_s over BOTH risk terms=+0.00234
+  K= 50 RECENT  | R2(detrended trail risk)=0.00311 inc_s=+0.00583 | inc_s over BOTH risk terms=+0.00099
+  K=250 IS      | R2(detrended trail risk)=0.00847 inc_s=+0.00396 | inc_s over BOTH risk terms=+0.00050
+  K=250 OOS     | R2(detrended trail risk)=0.00721 inc_s=+0.00886 | inc_s over BOTH risk terms=+0.00132
+  K=250 RECENT  | R2(detrended trail risk)=0.00539 inc_s=+0.00474 | inc_s over BOTH risk terms=+0.00011
+
+=== A3  circular-shift null p of inc_R2(s | trailing risk)  [prereg BROKEN trigger 2] ===
+  K= 25 IS      | c130-style inc=+0.01134 p=0.0033   ->   symmetric inc=+0.00377 p=0.0033 (null mean 0.00040)
+  K= 25 OOS     | c130-style inc=+0.01104 p=0.0050   ->   symmetric inc=+0.00148 p=0.0117 (null mean 0.00029)
+  K= 25 RECENT  | c130-style inc=+0.00555 p=0.0150   ->   symmetric inc=+0.00028 p=0.3800 (null mean 0.00042)
+  K=250 IS      | c130-style inc=+0.01168 p=0.0333   ->   symmetric inc=+0.00040 p=0.3650 (null mean 0.00044)
+  K=250 OOS     | c130-style inc=+0.01693 p=0.0200   ->   symmetric inc=+0.00139 p=0.0967 (null mean 0.00052)
+  K=250 RECENT  | c130-style inc=+0.01276 p=0.0400   ->   symmetric inc=+0.00013 p=0.7467 (null mean 0.00088)
+
+=== A4  placebo: swap s_hat for trailing `risk` (no realised R at all), c130's own control ===
+  K= 25 IS      | s_hat inc=+0.01134  placebo(trail risk) inc=+0.01083  = 95.5% of s_hat
+  K= 25 OOS     | s_hat inc=+0.01104  placebo(trail risk) inc=+0.02889  = 261.8% of s_hat
+  K= 25 RECENT  | s_hat inc=+0.00555  placebo(trail risk) inc=+0.02657  = 478.8% of s_hat
+  K= 50 IS      | s_hat inc=+0.01311  placebo(trail risk) inc=+0.01247  = 95.1% of s_hat
+  K= 50 OOS     | s_hat inc=+0.01625  placebo(trail risk) inc=+0.02878  = 177.2% of s_hat
+  K= 50 RECENT  | s_hat inc=+0.01042  placebo(trail risk) inc=+0.02621  = 251.5% of s_hat
+  K=250 IS      | s_hat inc=+0.01168  placebo(trail risk) inc=+0.01507  = 129.0% of s_hat
+  K=250 OOS     | s_hat inc=+0.01693  placebo(trail risk) inc=+0.02508  = 148.1% of s_hat
+  K=250 RECENT  | s_hat inc=+0.01276  placebo(trail risk) inc=+0.02316  = 181.6% of s_hat
+
+=== A1c  target censoring: Y=0 is forced for paths truncated at 49 bars ===
+  K= 25 IS      full-path n= 5439 | c130-style inc=+0.00719 (R2 raw risk 0.00021) | symmetric inc=+0.00205 (R2 trail risk 0.00635)
+  K= 25 OOS     full-path n= 8708 | c130-style inc=+0.00877 (R2 raw risk 0.00007) | symmetric inc=+0.00105 (R2 trail risk 0.01528)
+  K= 25 RECENT  full-path n= 5388 | c130-style inc=+0.00451 (R2 raw risk 0.00007) | symmetric inc=+0.00016 (R2 trail risk 0.01155)
+  K=250 IS      full-path n= 5439 | c130-style inc=+0.00806 (R2 raw risk 0.00021) | symmetric inc=+0.00026 (R2 trail risk 0.00883)
+  K=250 OOS     full-path n= 8708 | c130-style inc=+0.01353 (R2 raw risk 0.00007) | symmetric inc=+0.00078 (R2 trail risk 0.01443)
+  K=250 RECENT  full-path n= 5388 | c130-style inc=+0.01000 (R2 raw risk 0.00007) | symmetric inc=+0.00000 (R2 trail risk 0.01139)
+  [censoring] frac truncated=0.2313 Y rate full-path=0.0638 truncated=0.0343
+
+=== CLAIM-1 VERDICT: BROKEN (triggers: ratio<1 True / OOS p>=.05 True / placebo>=70% True) ===
