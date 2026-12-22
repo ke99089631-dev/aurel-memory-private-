@@ -1,0 +1,33 @@
+=== 1. why P1 failed: MID == UPPER is an IDENTITY of the running-max array ===
+  X=0.5: identical first-hit bar in 10629/10629 triggered trades (1.000000)
+  X=1.0: identical first-hit bar in 4921/4921 triggered trades (1.000000)
+  X=1.5: identical first-hit bar in 2316/2316 triggered trades (1.000000)
+  PROOF: while nothing has fired, mae[j-1] == mae[k] == base (no new extreme yet),
+  so 'mae[j] > mae[j-1]' and 'mae[j] > base' are the SAME predicate. rf130's detector
+  was NOT lenient post-trigger. The whole degree of freedom sits on the TRIGGER BAR.
+
+=== 2. how big is the bar-internal-order ambiguity? ===
+  X=0.5 | triggered 10111 | trigger bar PROVABLY crossed entry too  1460 (0.144) | additionally could have (unprovable) 0.851
+        of the ambiguous set: prototype mean R +0.4426, SL rate 0.337, UPPER's value for them +0.5662
+  X=1.0 | triggered  4723 | trigger bar PROVABLY crossed entry too   271 (0.057) | additionally could have (unprovable) 0.938
+        of the ambiguous set: prototype mean R +0.8968, SL rate 0.210, UPPER's value for them +1.0292
+  X=1.5 | triggered  2244 | trigger bar PROVABLY crossed entry too    86 (0.038) | additionally could have (unprovable) 0.959
+        of the ambiguous set: prototype mean R +1.2389, SL rate 0.140, UPPER's value for them +1.3343
+
+=== 3. rule E gain across the ORDER interval (OOS) ===
+  X=0.5 OOS | UPPER +0.04831  COIN +0.02192 (sd 0.00158)  LOWER -0.00421  LOOSE -0.25878
+  X=1.0 OOS | UPPER +0.02112  COIN +0.01226 (sd 0.00094)  LOWER +0.00325  LOOSE -0.25246
+  X=1.5 OOS | UPPER +0.00810  COIN +0.00427 (sd 0.00061)  LOWER +0.00041  LOOSE -0.18578
+
+=== 3b. rule B gain across its order interval (same-bar tie), OOS ===
+  T=1.0 OOS | tieSL +0.02287 tieTP +0.02691 span +0.00404 = 17.6% of the gain | ties n=31
+  T=2.0 OOS | tieSL +0.01099 tieTP +0.01346 span +0.00248 = 22.5% of the gain | ties n=14
+  T=3.0 OOS | tieSL +0.00860 tieTP +0.00970 span +0.00110 = 12.8% of the gain | ties n=4
+
+=== 4. year-by-year sign of rule E (X=0.5) at the two ends ===
+  years n=17 | UPPER positive in 17/17 | LOWER positive in 9/17
+
+=== 5. HEADLINE: fraction of each rule's measured gain that lives inside bar-internal order ===
+  rule E X=0.5 : reported +0.04831  order span +0.05252  = 109% of the reported gain (sign flips inside the interval)
+  rule B T=2.0 : reported +0.01099  order span +0.00248  = 23% of the reported gain (sign does NOT flip; c130 already sat at the pessimistic end)
+  exposure ratio E/B = 4.8x

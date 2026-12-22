@@ -1,0 +1,59 @@
+[load] n=19404 t=1.2s  windows IS/OOS/RECENT=7503/10901/6465  full_path=0.7629
+
+=== A0  IDENTITY AUDIT - a trade that reached +X and then ended at -1R MUST have crossed entry ===
+  X=0.5 UPPER | triggered 10629 | provably crossed entry 1776 | MISSED by the detector    0 (0.000)   [full-path only: 0/1776 = 0.000]
+  X=0.5 MID   | triggered 10629 | provably crossed entry 1776 | MISSED by the detector    0 (0.000)   [full-path only: 0/1776 = 0.000]
+  X=0.5 LOWER | triggered 10629 | provably crossed entry 1776 | MISSED by the detector    0 (0.000)   [full-path only: 0/1776 = 0.000]
+  X=1.0 UPPER | triggered  4921 | provably crossed entry  541 | MISSED by the detector    0 (0.000)   [full-path only: 0/541 = 0.000]
+  X=1.0 MID   | triggered  4921 | provably crossed entry  541 | MISSED by the detector    0 (0.000)   [full-path only: 0/541 = 0.000]
+  X=1.0 LOWER | triggered  4921 | provably crossed entry  541 | MISSED by the detector    0 (0.000)   [full-path only: 0/541 = 0.000]
+  X=1.5 UPPER | triggered  2316 | provably crossed entry  190 | MISSED by the detector    0 (0.000)   [full-path only: 0/190 = 0.000]
+  X=1.5 MID   | triggered  2316 | provably crossed entry  190 | MISSED by the detector    0 (0.000)   [full-path only: 0/190 = 0.000]
+  X=1.5 LOWER | triggered  2316 | provably crossed entry  190 | MISSED by the detector    0 (0.000)   [full-path only: 0/190 = 0.000]
+
+=== A1  rule E (breakeven SL, the KNOWN LOSER) at three detection resolutions ===
+  E X=0.5 UPPER | IS +0.03147  OOS +0.04831  RECENT +0.06024 | changed 0.216 | OOS z=+8.36 p=0.0000
+  E X=0.5 MID   | IS +0.03147  OOS +0.04831  RECENT +0.06024 | changed 0.216 | OOS z=+8.36 p=0.0000
+  E X=0.5 LOWER | IS -0.00238  OOS -0.00421  RECENT -0.00606 | changed 0.258 | OOS z=-0.64 p=0.5060
+  E X=1.0 UPPER | IS +0.00848  OOS +0.02112  RECENT +0.02844 | changed 0.057 | OOS z=+6.13 p=0.0000
+  E X=1.0 MID   | IS +0.00848  OOS +0.02112  RECENT +0.02844 | changed 0.057 | OOS z=+6.13 p=0.0000
+  E X=1.0 LOWER | IS -0.00273  OOS +0.00325  RECENT +0.00522 | changed 0.068 | OOS z=+0.84 p=0.3990
+  E X=1.5 UPPER | IS +0.00251  OOS +0.00810  RECENT +0.01065 | changed 0.017 | OOS z=+3.95 p=0.0000
+  E X=1.5 MID   | IS +0.00251  OOS +0.00810  RECENT +0.01065 | changed 0.017 | OOS z=+3.95 p=0.0000
+  E X=1.5 LOWER | IS -0.00162  OOS +0.00041  RECENT +0.00113 | changed 0.021 | OOS z=+0.17 p=0.8380
+
+=== A2  rule B (fixed TP cap, c130's finding) - same-bar tie span ===
+  B T=1.0 tie->SL | IS +0.01026  OOS +0.02287  RECENT +0.02544 | changed 0.256 | OOS z=+3.60
+  B T=1.0 tie->TP | IS +0.01266  OOS +0.02691  RECENT +0.03008 | changed 0.258 | OOS z=+4.21
+  B T=2.0 tie->SL | IS +0.00595  OOS +0.01099  RECENT +0.01521 | changed 0.056 | OOS z=+3.08
+  B T=2.0 tie->TP | IS +0.00795  OOS +0.01346  RECENT +0.01800 | changed 0.057 | OOS z=+3.68
+  B T=3.0 tie->SL | IS +0.00599  OOS +0.00860  RECENT +0.01358 | changed 0.015 | OOS z=+3.61
+  B T=3.0 tie->TP | IS +0.00652  OOS +0.00970  RECENT +0.01420 | changed 0.016 | OOS z=+3.96
+
+=== A3  pre-registered comparison (P1 / P2 / P3) ===
+  rule E X=0.5 OOS: UPPER +0.04831 -> MID +0.04831 (reduction 0.0%) -> LOWER -0.00421
+  span_E = +0.05252   |   rule B T=2 OOS: tieSL +0.01099 tieTP +0.01346 span_B = +0.00248   ratio |span_B|/|span_E| = 0.0472
+  P1 (E drops >=50% on MID)          = False
+  P2 (E LOWER <= +0.01R)             = True
+  P3 (|span_B|/|span_E| < 1/5)       = True
+
+=== A4  mechanism: where does the UPPER detector put its stop? (P4) ===
+  X=0.5 | mae at trigger bar: median 0.314R mean 0.363R IQR [0.180,0.514] | frac > 0.25R = 0.613  (n=10111)
+  X=1.0 | mae at trigger bar: median 0.364R mean 0.406R IQR [0.213,0.580] | frac > 0.25R = 0.687  (n=4723)
+  X=1.5 | mae at trigger bar: median 0.392R mean 0.427R IQR [0.227,0.605] | frac > 0.25R = 0.715  (n=2244)
+  P4 (median mae at trigger > 0.25R) = True
+
+=== A5  cost charged ONLY to trades whose R actually changed (methodology 434) ===
+  E UPPER  OOS gain +0.04831 | changed 0.238 | 1sp cost 0.01401 -> net +0.03430 | breakeven 3.45 sp | median_D +1.0000 improved 0.674
+  E MID    OOS gain +0.04831 | changed 0.238 | 1sp cost 0.01401 -> net +0.03430 | breakeven 3.45 sp | median_D +1.0000 improved 0.674
+  E LOWER  OOS gain -0.00421 | changed 0.285 | 1sp cost 0.01642 -> net -0.02063 | breakeven -0.26 sp | median_D +1.0000 improved 0.564
+
+=== A6  EXTERNAL CHECK on the production ledger (forward, real fills) - P5 ===
+  ledger closed trades n=571  SL rate overall 0.539
+  mfe>=0.5R | LEDGER n=370 ended SL 0.359  ||  CACHE(2024+) n=2431 ended SL 0.341 | UPPER detector flagged 0.461 of them as breakeven-stopped
+  mfe>=1.0R | LEDGER n=255 ended SL 0.255  ||  CACHE(2024+) n=1350 ended SL 0.251 | UPPER detector flagged 0.277 of them as breakeven-stopped
+  mfe>=1.5R | LEDGER n=158 ended SL 0.158  ||  CACHE(2024+) n= 770 ended SL 0.199 | UPPER detector flagged 0.195 of them as breakeven-stopped
+  P5 (ledger giveback >= cache giveback) = True
+
+=== VERDICT (frozen rule: CONFIRMED = P1 and P3 and hits>=3) ===
+  {'P1': False, 'P2': True, 'P3': True, 'P4': True, 'P5': True}  -> HIT 4/5   CONFIRMED=False  H145A_REJECTED=False
