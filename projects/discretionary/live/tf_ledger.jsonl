@@ -1419,3 +1419,7 @@
 {"kind": "update", "target": "TF-0232", "logged_at": "2026-12-22 16:30:05", "status": "no_resume"}
 {"id": "TF-0233", "kind": "tf", "tf": 5, "logged_at": "2026-12-22 18:40:28", "btime": 1797932100, "bjst": "2026-12-22 18:35", "dir": -1, "side": "SELL", "wall": 3588.91, "width": 62.81, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0233", "logged_at": "2026-12-22 18:45:03", "status": "retest", "rtime": 1797932400, "rjst": "2026-12-22 18:40", "rlo": 3587.75, "rhi": 3592.63}
+{"kind": "update", "target": "TF-0233", "logged_at": "2026-12-22 19:00:20", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3588.71, "sl": 3592.83, "tp": 3526.1, "risk": 4.12, "entry_time": 1797933300, "entry_jst": "2026-12-22 18:55", "rr": 15.2}
+{"kind": "update", "target": "TF-0233", "logged_at": "2026-12-22 19:00:20", "mfe_R": 0.41, "mae_R": 0.2, "hold_bars": 1}
+{"id": "TF-0234", "kind": "tf", "tf": 15, "logged_at": "2026-12-22 19:00:20", "btime": 1797932700, "bjst": "2026-12-22 18:45", "dir": -1, "side": "SELL", "wall": 3587.61, "width": 64.11, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0233", "logged_at": "2026-12-22 19:05:26", "mfe_R": 0.6, "mae_R": 0.21, "hold_bars": 2}
