@@ -5,7 +5,7 @@
   "K_MAIN": 250,
   "T_MAIN": 2.0,
   "target_rate": 0.05699847859161052,
-  "runtime_s": 5.6
+  "runtime_s": 5.8
  },
  "selfcheck_repro_c130": {
   "IS": {
@@ -335,54 +335,54 @@
   }
  },
  "A1c_target_censoring": {
-  "frac_hold_gt_cap": 0.23130841121495327,
-  "Y_rate_fullpath": 0.06382978723404255,
-  "Y_rate_truncated": 0.034296452901104064,
+  "frac_hold_gt_cap": 0.23467724407737448,
+  "Y_rate_fullpath": 0.06368477103301384,
+  "Y_rate_truncated": 0.03519333178976615,
   "cells": {
    "K25": {
     "IS": {
-     "n": 5439,
-     "c130_style_inc": 0.007190725507983698,
-     "c130_style_R2_rawrisk": 0.00021370994830283152,
-     "R2_trailrisk_alone": 0.006350235559161522,
-     "inc_s_over_trailrisk": 0.0020543678892720606
+     "n": 5416,
+     "c130_style_inc": 0.007171689883731297,
+     "c130_style_R2_rawrisk": 0.000198200199821974,
+     "R2_trailrisk_alone": 0.00648262678768603,
+     "inc_s_over_trailrisk": 0.0020267750407687375
     },
     "OOS": {
-     "n": 8708,
-     "c130_style_inc": 0.008773479692571402,
-     "c130_style_R2_rawrisk": 7.310197930621154e-05,
-     "R2_trailrisk_alone": 0.015278937612043882,
-     "inc_s_over_trailrisk": 0.0010495567099715612
+     "n": 8669,
+     "c130_style_inc": 0.008840874257199871,
+     "c130_style_R2_rawrisk": 8.184120610588153e-05,
+     "R2_trailrisk_alone": 0.015179696936990988,
+     "inc_s_over_trailrisk": 0.0011065639789564156
     },
     "RECENT": {
-     "n": 5388,
-     "c130_style_inc": 0.004514722267401206,
-     "c130_style_R2_rawrisk": 6.871195601598767e-05,
-     "R2_trailrisk_alone": 0.011553397767279603,
-     "inc_s_over_trailrisk": 0.00015531807476449792
+     "n": 5367,
+     "c130_style_inc": 0.004575237438165999,
+     "c130_style_R2_rawrisk": 5.554570313226481e-05,
+     "R2_trailrisk_alone": 0.011496679847058766,
+     "inc_s_over_trailrisk": 0.00017929500233966302
     }
    },
    "K250": {
     "IS": {
-     "n": 5439,
-     "c130_style_inc": 0.008059128052306725,
-     "c130_style_R2_rawrisk": 0.00021370994830283152,
-     "R2_trailrisk_alone": 0.008827484771216627,
-     "inc_s_over_trailrisk": 0.0002620962136531393
+     "n": 5416,
+     "c130_style_inc": 0.007844559024186248,
+     "c130_style_R2_rawrisk": 0.000198200199821974,
+     "R2_trailrisk_alone": 0.008897515802045463,
+     "inc_s_over_trailrisk": 0.00020056252739890468
     },
     "OOS": {
-     "n": 8708,
-     "c130_style_inc": 0.01352973331065823,
-     "c130_style_R2_rawrisk": 7.310197930621154e-05,
-     "R2_trailrisk_alone": 0.014432965793479427,
-     "inc_s_over_trailrisk": 0.0007768000119639993
+     "n": 8669,
+     "c130_style_inc": 0.013361824661187882,
+     "c130_style_R2_rawrisk": 8.184120610588153e-05,
+     "R2_trailrisk_alone": 0.014242415819965699,
+     "inc_s_over_trailrisk": 0.000791237396348393
     },
     "RECENT": {
-     "n": 5388,
-     "c130_style_inc": 0.009998432875415993,
-     "c130_style_R2_rawrisk": 6.871195601598767e-05,
-     "R2_trailrisk_alone": 0.011391687130669773,
-     "inc_s_over_trailrisk": 1.8806842902756542e-06
+     "n": 5367,
+     "c130_style_inc": 0.009858598690562699,
+     "c130_style_R2_rawrisk": 5.554570313226481e-05,
+     "R2_trailrisk_alone": 0.011224742602836763,
+     "inc_s_over_trailrisk": 4.1680959596081055e-06
     }
    }
   }

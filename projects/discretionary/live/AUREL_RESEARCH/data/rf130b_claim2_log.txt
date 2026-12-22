@@ -1,0 +1,70 @@
+[load] n=19404 t=1.3s
+[identity] P(exit=SL | mae>=1 within 49 bars)=1.0000 min(R)=-1.0000 all SL exits == -1.0: True | P(mae>=1 seen | exit=SL)=0.6876
+  => exit_reason != 'SL'  implies the price NEVER reached -1R over the WHOLE trade,
+     which is what makes the A5 repair below exact rather than assumed.
+[assert] rule B SL branch is the identity map: PASS (TP 0.055 / SL 0.338 / fallback 0.607)
+
+=== self-check: reproduce c130 sec.4 gains (rule B - rule A, mean R) ===
+  T=1.0  IS +0.0103  OOS +0.0229  RECENT +0.0254  | affected 0.2562   (c130: T1 +.0103/+.0229/+.0254, T2 +.0059/+.0110/+.0152, T3 +.0060/+.0086/+.0136)
+  T=2.0  IS +0.0059  OOS +0.0110  RECENT +0.0152  | affected 0.0562   (c130: T1 +.0103/+.0229/+.0254, T2 +.0059/+.0110/+.0152, T3 +.0060/+.0086/+.0136)
+  T=3.0  IS +0.0060  OOS +0.0086  RECENT +0.0136  | affected 0.0154   (c130: T1 +.0103/+.0229/+.0254, T2 +.0059/+.0110/+.0152, T3 +.0060/+.0086/+.0136)
+  [selfcheck] max |diff| vs c130's published table = 0.00005  -> PASS=True
+
+=== A5  CENSORING: the cache stops at 49 bars; rule B cannot cap the late runners ===
+  T=0.50 OOS | c130 +0.02254 -> repaired(known) +0.01161 -> upper bound +0.02450  | known repairs n=214 unresolved n= 506  | full-path stratum +0.01602 / truncated stratum +0.04789
+  T=0.75 OOS | c130 +0.02584 -> repaired(known) +0.01124 -> upper bound +0.03602  | known repairs n=262 unresolved n= 735  | full-path stratum +0.01534 / truncated stratum +0.06662
+  T=1.00 OOS | c130 +0.02287 -> repaired(known) +0.00914 -> upper bound +0.04908  | known repairs n=254 unresolved n= 902  | full-path stratum +0.01203 / truncated stratum +0.06498
+  T=1.50 OOS | c130 +0.01722 -> repaired(known) +0.00642 -> upper bound +0.08607  | known repairs n=207 unresolved n=1100  | full-path stratum +0.01235 / truncated stratum +0.03616
+  T=2.00 OOS | c130 +0.01099 -> repaired(known) +0.00398 -> upper bound +0.13124  | known repairs n=131 unresolved n=1188  | full-path stratum +0.01095 / truncated stratum +0.01114
+  T=2.50 OOS | c130 +0.01022 -> repaired(known) +0.00614 -> upper bound +0.18486  | known repairs n= 76 unresolved n=1227  | full-path stratum +0.01234 / truncated stratum +0.00199
+  T=3.00 OOS | c130 +0.00860 -> repaired(known) +0.00588 -> upper bound +0.23883  | known repairs n= 48 unresolved n=1249  | full-path stratum +0.00840 / truncated stratum +0.00939
+  T=3.50 OOS | c130 +0.00549 -> repaired(known) +0.00412 -> upper bound +0.29317  | known repairs n= 22 unresolved n=1256  | full-path stratum +0.00538 / truncated stratum +0.00592
+  T=4.00 OOS | c130 +0.00701 -> repaired(known) +0.00615 -> upper bound +0.35212  | known repairs n= 12 unresolved n=1260  | full-path stratum +0.00631 / truncated stratum +0.00973
+
+  -- block bootstrap (circular, L from acf of D) on the repaired OOS/RECENT gains --
+    T=1.0 OOS     L=  2 | c130 mean +0.02287 z=+3.65 p=0.0000  ->  repaired mean +0.00914 z=+1.43 p=0.1540
+    T=1.0 RECENT  L=  2 | c130 mean +0.02544 z=+2.67 p=0.0107  ->  repaired mean +0.01170 z=+1.21 p=0.2140
+    T=2.0 OOS     L=  1 | c130 mean +0.01099 z=+3.09 p=0.0013  ->  repaired mean +0.00398 z=+1.09 p=0.2693
+    T=2.0 RECENT  L=  1 | c130 mean +0.01521 z=+2.73 p=0.0053  ->  repaired mean +0.00616 z=+1.08 p=0.2827
+    T=3.0 OOS     L=  1 | c130 mean +0.00860 z=+3.62 p=0.0007  ->  repaired mean +0.00588 z=+2.43 p=0.0113
+    T=3.0 RECENT  L=  1 | c130 mean +0.01358 z=+3.48 p=0.0007  ->  repaired mean +0.01003 z=+2.52 p=0.0100
+
+  -- independent inference route: 20 contiguous chunk means, t-test --
+    T=1.0 OOS     | c130 t20=+3.48 (+chunks 0.70)  ->  repaired t20=+1.32 (+chunks 0.60)
+    T=1.0 RECENT  | c130 t20=+2.43 (+chunks 0.70)  ->  repaired t20=+1.12 (+chunks 0.55)
+    T=2.0 OOS     | c130 t20=+2.33 (+chunks 0.70)  ->  repaired t20=+0.84 (+chunks 0.55)
+    T=2.0 RECENT  | c130 t20=+2.22 (+chunks 0.65)  ->  repaired t20=+0.86 (+chunks 0.60)
+
+=== A6  same machinery applied to BREAKEVEN STOP - a rule appendix D records as a LOSER ===
+  breakeven@0.5R | IS +0.03147  OOS +0.04831  RECENT +0.06024  | changed 0.216  OOS z=+8.34 p=0.0000
+  breakeven@1.0R | IS +0.00848  OOS +0.02112  RECENT +0.02844  | changed 0.057  OOS z=+6.12 p=0.0000
+  breakeven@1.5R | IS +0.00251  OOS +0.00810  RECENT +0.01065  | changed 0.017  OOS z=+3.93 p=0.0007
+
+=== A7  multiple testing: family = 9 T values, joint circular block bootstrap (OOS) ===
+  none   OOS     L=  1 | best T=4.0 |z|max=3.75 | per-cell p=0.0000  family-wise p=0.0027
+           gains by T: 0.5:+0.0225 0.75:+0.0258 1.0:+0.0229 1.5:+0.0172 2.0:+0.0110 2.5:+0.0102 3.0:+0.0086 3.5:+0.0055 4.0:+0.0070
+  none   RECENT  L=  1 | best T=2.5 |z|max=3.64 | per-cell p=0.0000  family-wise p=0.0017
+           gains by T: 0.5:+0.0225 0.75:+0.0297 1.0:+0.0254 1.5:+0.0205 2.0:+0.0152 2.5:+0.0169 3.0:+0.0136 3.5:+0.0075 4.0:+0.0096
+  known  OOS     L=  1 | best T=4.0 |z|max=3.18 | per-cell p=0.0017  family-wise p=0.0127
+           gains by T: 0.5:+0.0116 0.75:+0.0112 1.0:+0.0091 1.5:+0.0064 2.0:+0.0040 2.5:+0.0061 3.0:+0.0059 3.5:+0.0041 4.0:+0.0062
+  known  RECENT  L=  1 | best T=4.0 |z|max=2.73 | per-cell p=0.0053  family-wise p=0.0343
+           gains by T: 0.5:+0.0134 0.75:+0.0164 1.0:+0.0117 1.5:+0.0086 2.0:+0.0062 2.5:+0.0114 3.0:+0.0100 3.5:+0.0057 4.0:+0.0085
+
+=== A8  cost in spreads, charged ONLY to trades whose R actually changed ===
+  T=1.0 none   OOS | gain +0.02287 changed 0.2756 cost/1sp 0.01495 | net 1sp +0.00792 2sp -0.00703 3sp -0.02199 | breakeven 1.53 spreads
+  T=1.0 known  OOS | gain +0.00914 changed 0.2989 cost/1sp 0.01610 | net 1sp -0.00697 2sp -0.02307 3sp -0.03917 | breakeven 0.57 spreads
+  T=2.0 none   OOS | gain +0.01099 changed 0.0647 cost/1sp 0.00350 | net 1sp +0.00749 2sp +0.00399 3sp +0.00049 | breakeven 3.14 spreads
+  T=2.0 known  OOS | gain +0.00398 changed 0.0767 cost/1sp 0.00403 | net 1sp -0.00005 2sp -0.00409 3sp -0.00812 | breakeven 0.99 spreads
+  T=3.0 none   OOS | gain +0.00860 changed 0.0175 cost/1sp 0.00094 | net 1sp +0.00766 2sp +0.00671 3sp +0.00577 | breakeven 9.12 spreads
+  T=3.0 known  OOS | gain +0.00588 changed 0.0219 cost/1sp 0.00117 | net 1sp +0.00471 2sp +0.00354 3sp +0.00237 | breakeven 5.03 spreads
+
+=== A9  regime subsets (OOS, T=2, repaired) ===
+  wall=outer  n= 7599 | c130 +0.00878 -> repaired +0.00007
+  wall=mid    n= 3302 | c130 +0.01606 -> repaired +0.01298
+  side=BUY    n= 5740 | c130 +0.01122 -> repaired +0.00356
+  side=SELL   n= 5161 | c130 +0.01073 -> repaired +0.00446
+  jh0-6       n= 3070 | c130 +0.00898 -> repaired -0.00400
+  jh7-23      n= 7831 | c130 +0.01177 -> repaired +0.00711
+  years with positive gain: c130 11/17  ->  repaired 8/17
+
+=== CLAIM-2 VERDICT: BROKEN  (triggers 1/2/3/4 = True/True/False/True) ===

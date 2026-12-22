@@ -1,0 +1,22 @@
+=== 1. consistency assert for the A5 repair ===
+  T=0.5: full-path trades in fallback with R>T = 0 (must be 0) | known repairs (truncated, non-SL, R>T) = 505
+  T=1.0: full-path trades in fallback with R>T = 0 (must be 0) | known repairs (truncated, non-SL, R>T) = 530
+  T=2.0: full-path trades in fallback with R>T = 0 (must be 0) | known repairs (truncated, non-SL, R>T) = 238
+  T=3.0: full-path trades in fallback with R>T = 0 (must be 0) | known repairs (truncated, non-SL, R>T) = 72
+  T=4.0: full-path trades in fallback with R>T = 0 (must be 0) | known repairs (truncated, non-SL, R>T) = 22
+
+=== 2. LITERAL pre-registered A5 (full-path subset only) - the attack as frozen ===
+  T=1.0 OOS     | ALL n=10901 gain +0.02287 z=+3.65 p=0.0000  ||  hold<=49 only n= 8669 gain +0.01203 z=+1.88 p=0.0573
+  T=1.0 RECENT  | ALL n= 6465 gain +0.02544 z=+2.67 p=0.0107  ||  hold<=49 only n= 5367 gain +0.01500 z=+1.71 p=0.0787
+  T=2.0 OOS     | ALL n=10901 gain +0.01099 z=+3.09 p=0.0013  ||  hold<=49 only n= 8669 gain +0.01095 z=+3.00 p=0.0027
+  T=2.0 RECENT  | ALL n= 6465 gain +0.01521 z=+2.73 p=0.0053  ||  hold<=49 only n= 5367 gain +0.01625 z=+2.95 p=0.0020
+  T=3.0 OOS     | ALL n=10901 gain +0.00860 z=+3.62 p=0.0007  ||  hold<=49 only n= 8669 gain +0.00840 z=+3.38 p=0.0000
+  T=3.0 RECENT  | ALL n= 6465 gain +0.01358 z=+3.48 p=0.0007  ||  hold<=49 only n= 5367 gain +0.01244 z=+3.28 p=0.0000
+  -> the literal A5 MISSES: the gain is essentially unchanged inside the full-path stratum.
+
+=== 3. year sign test ===
+  T=2, all years (n=17): c130 11/17 positive, one-sided binomial p=0.166  ->  repaired 8/17 positive, p=0.685
+
+=== 4. c130 sec.6 'most serious refutation' table, recomputed under the A5 repair ===
+  c130      affected n= 705 | mean +0.1699R (+2.83 spreads) | median -0.0070R | improved 0.498 | top-10% carry 0.794
+  repaired  affected n= 836 | mean +0.0519R (+0.90 spreads) | median -0.1180R | improved 0.420 | top-10% carry 3.089

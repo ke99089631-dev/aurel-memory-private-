@@ -1,4 +1,4 @@
-[load] n=19404 t=1.1s
+[load] n=19404 t=1.3s
 [target] Y=1[mfe>=2.0R] rate=0.0570
 [assert] look-ahead PASS (s_hat / trailing risk / causal MA1000, 200 idx each)
 [repro c130 IS] R2_risk=0.00047 inc_s=+0.01168 coef=+0.3113 n=7503
@@ -48,12 +48,12 @@
   K=250 RECENT  | s_hat inc=+0.01276  placebo(trail risk) inc=+0.02316  = 181.6% of s_hat
 
 === A1c  target censoring: Y=0 is forced for paths truncated at 49 bars ===
-  K= 25 IS      full-path n= 5439 | c130-style inc=+0.00719 (R2 raw risk 0.00021) | symmetric inc=+0.00205 (R2 trail risk 0.00635)
-  K= 25 OOS     full-path n= 8708 | c130-style inc=+0.00877 (R2 raw risk 0.00007) | symmetric inc=+0.00105 (R2 trail risk 0.01528)
-  K= 25 RECENT  full-path n= 5388 | c130-style inc=+0.00451 (R2 raw risk 0.00007) | symmetric inc=+0.00016 (R2 trail risk 0.01155)
-  K=250 IS      full-path n= 5439 | c130-style inc=+0.00806 (R2 raw risk 0.00021) | symmetric inc=+0.00026 (R2 trail risk 0.00883)
-  K=250 OOS     full-path n= 8708 | c130-style inc=+0.01353 (R2 raw risk 0.00007) | symmetric inc=+0.00078 (R2 trail risk 0.01443)
-  K=250 RECENT  full-path n= 5388 | c130-style inc=+0.01000 (R2 raw risk 0.00007) | symmetric inc=+0.00000 (R2 trail risk 0.01139)
-  [censoring] frac truncated=0.2313 Y rate full-path=0.0638 truncated=0.0343
+  K= 25 IS      full-path n= 5416 | c130-style inc=+0.00717 (R2 raw risk 0.00020) | symmetric inc=+0.00203 (R2 trail risk 0.00648)
+  K= 25 OOS     full-path n= 8669 | c130-style inc=+0.00884 (R2 raw risk 0.00008) | symmetric inc=+0.00111 (R2 trail risk 0.01518)
+  K= 25 RECENT  full-path n= 5367 | c130-style inc=+0.00458 (R2 raw risk 0.00006) | symmetric inc=+0.00018 (R2 trail risk 0.01150)
+  K=250 IS      full-path n= 5416 | c130-style inc=+0.00784 (R2 raw risk 0.00020) | symmetric inc=+0.00020 (R2 trail risk 0.00890)
+  K=250 OOS     full-path n= 8669 | c130-style inc=+0.01336 (R2 raw risk 0.00008) | symmetric inc=+0.00079 (R2 trail risk 0.01424)
+  K=250 RECENT  full-path n= 5367 | c130-style inc=+0.00986 (R2 raw risk 0.00006) | symmetric inc=+0.00000 (R2 trail risk 0.01122)
+  [censoring] frac truncated=0.2347 Y rate full-path=0.0637 truncated=0.0352
 
 === CLAIM-1 VERDICT: BROKEN (triggers: ratio<1 True / OOS p>=.05 True / placebo>=70% True) ===

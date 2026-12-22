@@ -33,7 +33,11 @@ def load():
         "side":        np.array([t["side"] for t in tr]),
     }
     o["plen"] = np.array([len(t["mfe"]) for t in tr], int)
-    o["full_path"] = o["hold"] <= PATH_CAP          # whole path is known in the cache
+    # the cache stores bars 0..hold inclusive, capped at 49 entries => plen == min(hold+1, 49).
+    # So the whole path is known only when hold <= 48; a trade with hold == 49 is already
+    # missing its final bar. (rf130: c130/§7 used `hold <= 49`, which lets 30 trades whose
+    # realised R exceeds every cached mfe value through as "full path".)
+    o["full_path"] = o["plen"] == (o["hold"] + 1)
     ok = np.arange(n) >= BURNIN
     o["ok"] = ok
     o["m_is"]  = ok & (o["year"] >= IS_Y[0])  & (o["year"] <= IS_Y[1])
