@@ -3292,3 +3292,31 @@ P1「検出閾値が甘い」は**恒等式で誤りと確定**: `mae[j]>mae[j-1
 自認している負債: cycle129〜131 は全て深化。指令の目安は探索:深化≈2:1 なので、**次サイクルは探索側に振るべき**（backlogに明記）。
 2026/12/22 12:44:34.13 done
 ========== 2026/12/22 18:30:01.62 cycle start ==========
+Cycle 132 complete — ran, filled with real numbers, one findings entry appended.
+
+## What I did
+
+**Picked** (exploration, per c131's logged "exploration debt"): backlog **H117-C** — record statistics' up/down asymmetry. Pre-registered in `data/c132_prereg.md` *before* writing code.
+
+**Statistic**: `A(w) = R⁺ − R⁻` (upper minus lower records per window); null = within-window permutation, which preserves the increment multiset — so drift, tails and the marginal are fully preserved and only ordering is destroyed. `D = mean_w[A_obs − Ā_perm]` is exactly 0 under exchangeability. Tail-, scale- and drift-immune. 3 existing npz, no new scan, 4 scripts, ~2 min total.
+
+## Results (pre-registered HIT 4/5, verdict: don't claim H152)
+
+| | result |
+|---|---|
+| P1/P2/P4/P5 (gold D>0, IS/OOS same sign, scale-robust, CI excludes 0) | **HIT** — XAU n=128 IS +0.447 / OOS +0.527 |
+| **P3** (indices opposite sign per leverage effect) | **MISS** — US500 +0.679, US100 +0.505, *same* sign, larger |
+| F0 (calibration) | **FIRED** → verdict held as pre-registered |
+
+Two things matter more than the verdict:
+
+1. **My mechanism was refuted head-on.** "Gold = inverse leverage (up-side excess) / equities = leverage (down-side excess)" predicts opposite signs; all three assets came out positive. The decomposition reframes it: D⁺ and D⁻ are *both* strongly negative (−1.67 / −2.12) — ordering suppresses new extremes on both sides (consistent with c117's obs/N1 = 0.86), and the asymmetry is that **new lows are suppressed 27–93% more than new highs**. Asymmetric anti-persistence, not upside momentum.
+
+2. **D is anchored to the session open, not stationary.** XAU IS by window position: **+1.336 / +0.104 / +0.011**. Drop the opening window and IS *vanishes* (+0.065, centered z +0.30). Only 2020+ survives (XAU +0.434 z+2.67, US500 +0.897 z+3.85, US100 +0.933 z+4.74).
+
+**F0 was my design error, documented not patched**: threshold 0.05 vs the estimator's own 1-draw sd of 0.137 → ~80% chance of firing by accident. Repaired calibration (20 reps): bias −0.0159 ± 0.0306 — the estimator is unbiased. I kept the verdict rather than loosening the clause after seeing numbers. → methodology 443.
+
+**Strongest counter-argument recorded**: the surviving 2020+ effect may be the resumption pop's tail reaching the second window. c117 §2b already shows sessions got shorter in effective moves post-2020, so "position 1" is not the same physical distance across eras — the IS-vs-OOS contrast may be a change in the *unit*, not the market. Not controlled this cycle → backlog **H153** (existing npz, decidable next cycle).
+
+No R was computed anywhere (D2-safe by construction), no promotion candidate, `PROMOTED.md` unchanged. Writes only under `AUREL_RESEARCH/` (5 scripts, 11 data files, findings/backlog/DATA_MAP appends); the other dirty files in git are the live executors writing their own ledgers, untouched by me.
+2026/12/22 18:45:31.39 done
