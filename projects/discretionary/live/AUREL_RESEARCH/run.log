@@ -3320,3 +3320,4 @@ Two things matter more than the verdict:
 
 No R was computed anywhere (D2-safe by construction), no promotion candidate, `PROMOTED.md` unchanged. Writes only under `AUREL_RESEARCH/` (5 scripts, 11 data files, findings/backlog/DATA_MAP appends); the other dirty files in git are the live executors writing their own ledgers, untouched by me.
 2026/12/22 18:45:31.39 done
+========== 2026/12/23  0:30:01.07 cycle start ==========
