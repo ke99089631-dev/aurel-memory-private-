@@ -2948,3 +2948,4 @@
 {"kind": "update", "target": "S-0338", "logged_at": "2026-12-22 10:45:28", "waiting_resolved": true, "status": "no_retest"}
 {"kind": "update", "target": "S-0338", "logged_at": "2026-12-22 10:45:28", "reaccel": {"status": "no_retest"}, "reaccel_frozen": true}
 {"kind": "update", "target": "S-0339", "logged_at": "2026-12-22 10:45:28", "reaccel": {"retest_time": 1797903000, "retest_jst": "2026-12-22 10:30", "retest_tol": 0.87, "status": "waiting"}, "reaccel_frozen": true}
+{"kind": "update", "target": "S-0339", "logged_at": "2026-12-22 11:00:18", "waiting_resolved": true, "entry": 3615.6, "entry_time": 1797903900, "entry_jst": "2026-12-22 10:45", "status": "closed", "mfe_R": 4.82, "mae_R": 3.56, "hold_bars": 0, "exit": 3616.472, "exit_reason": "SL", "R": -1.0, "exit_time": 1797903900, "outcome": "ダマシ"}
