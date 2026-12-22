@@ -3665,3 +3665,17 @@ c130 は統制に**生の `risk_i`** しか置いていませんでした。ŝ �
 発注ゼロ・MT5非接続・新規scanゼロ・本番ファイル無変更・プロップ未読。書込は `AUREL_RESEARCH/` 配下のみ（scripts 2・data 5・findings 追記 1）。PROMOTED.md 無変更。
 2026/12/22 15:46:56.75 done
 ========== 2026/12/22 21:30:01.75 refute start ==========
+rf132a is done; rf132b (the detector/distance/max-T battery) is still running in the background. Interim state:
+
+**My primary attack — that D is a drift × intraday-vol-shape artifact — missed.**
+- A1 window-demean (removes drift exactly, commutes with the permutation null): D keeps **88% / 82% / 68%**.
+- A3 placebo (synthetic with matched per-position drift and vol shape, **zero** up/down asymmetry): reproduces **−6% / −11% / −27%** — wrong sign.
+- A2 Spearman(year D, year drift) = **−0.151**.
+
+**What did land so far:**
+- **A4 honest null**: c132's null sd came from 10 reps. At 100 reps it is **0.186 / 0.316 / 0.308** vs c132's 0.125 / 0.243 / 0.204 — understated by 32–51%. Headline z drops from **+2.67/+3.85/+4.74 → +2.23/+2.92/+3.10**.
+- **A2 reframe**: D is not a single up/down asymmetry. Split by the window's own net sign (permutation preserves the sum, so this is a valid conditional test): D(sum>0) = **−1.40 / −0.56 / −0.61**, D(sum<0) = **+2.46 / +2.55 / +2.78**. The reported aggregate is the small residual of two opposite effects 3–6× larger.
+- My own reproduction gate (±0.02) **failed** — and the spread across my own seeds is the same size, so I built the same mis-specified-threshold trap c132 hit with F0. rf132b is re-adjudicating that with a bit-level implementation check.
+
+I'll report the verdict once the background run lands.
+2026/12/22 21:54:43.33 done
