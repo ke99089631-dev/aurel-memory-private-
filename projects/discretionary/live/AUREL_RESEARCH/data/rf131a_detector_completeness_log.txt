@@ -1,0 +1,69 @@
+[load] n=19404  IS/OOS/RECENT=7503/10901/6465  full_path=0.7629  t=1.2s
+
+=== T1  is the A0 identity audit able to fail?  (c131 sec.4's only evidence) ===
+  [real data]        must_cross= 1776  MISSED=0   (c131 reported 0/1776)
+  algebraic check: max mae[k] over triggered trades = 0.9960  (must be < 1.0, else the trade was already stopped out)  -> HOLDS
+  => for any trade with R==-1 and b_SL<INF: mae reaches 1.0 > mae[k] at j=b_SL>k,
+     so the UPPER condition is satisfied BY CONSTRUCTION. the audit cannot return >0.
+  [placebo shuffle    ] must_cross=  903  MISSED=0
+  [placebo reversed   ] must_cross=    0  MISSED=0
+  [placebo randomwalk ] must_cross=  769  MISSED=0
+  [POSITIVE CONTROL] 500 synthetic trades, each with a bar closing at +0.05R whose low
+     may be below entry while the cumulative mae is unchanged (invisible break-even touch),
+     final R=+3.0.  triggered=500  audit's must_cross set=0  MISSED reported=0
+     => the audit never even looks at them (must_cross requires R==-1). POWER = 0.
+  Q1 (audit has no power) = True
+
+=== T2  how big is the invisible wick?  D0 = cl[0] + mae[0]  (bar 0 = unconditional) ===
+  D0 >= 0 for all trades: True   (low <= close is required)
+  risk bin 0 (n= 3881, risk 3.00-3.00): D0 median 0.1630R  q75 0.3000  q90 0.4890
+  risk bin 1 (n= 3881, risk 3.00-3.34): D0 median 0.1610R  q75 0.3110  q90 0.5430
+  risk bin 2 (n= 3881, risk 3.34-3.82): D0 median 0.1430R  q75 0.2810  q90 0.4600
+  risk bin 3 (n= 3881, risk 3.82-4.86): D0 median 0.1820R  q75 0.3350  q90 0.5660
+  risk bin 4 (n= 3880, risk 4.86-106.41): D0 median 0.2080R  q75 0.4160  q90 0.6651
+  POOLED D0 median = 0.1690R   mean 0.2441   q25 0.0720  q75 0.3230
+  Q2 (median D0 >= 0.15R) = True
+
+=== T3  CAL: fill the UPPER..LOOSE gap with a calibrated probability, not a convention ===
+  --- X=0.5  triggered=10629  UPPER-converted=4161  not converted=6468  mean p_touch INDEP=0.284 MAXDEP=0.154
+  E X=0.5 UPPER              IS +0.03147  OOS +0.04831  RECENT +0.06024 | chg 0.216 | OOS z=+8.36 p=0.0000
+  E X=0.5 CAL-INDEP          IS -0.05778  OOS -0.05123  RECENT -0.04435 | chg 0.418 | OOS z=-7.22 p=0.0000
+  E X=0.5 CAL-MAXDEP         IS -0.01441  OOS -0.00597  RECENT +0.00341 | chg 0.418 | OOS z=-0.94 p=0.3470
+  [CLAIM-C test] OOS gain destroyed by the invisible channel: mae[k]>0 trades +1085.771R (100.1%)  vs mae[k]==0 trades -0.722R  | n_deep=6431 n_flat=37
+  --- X=1.0  triggered=4921  UPPER-converted=1081  not converted=3840  mean p_touch INDEP=0.155 MAXDEP=0.063
+  E X=1.0 UPPER              IS +0.00848  OOS +0.02112  RECENT +0.02844 | chg 0.057 | OOS z=+6.13 p=0.0000
+  E X=1.0 CAL-INDEP          IS -0.02535  OOS -0.02221  RECENT -0.02157 | chg 0.160 | OOS z=-5.13 p=0.0000
+  E X=1.0 CAL-MAXDEP         IS -0.00426  OOS +0.00252  RECENT +0.00658 | chg 0.160 | OOS z=+0.69 p=0.4860
+  --- X=1.5  triggered=2316  UPPER-converted=324  not converted=1992  mean p_touch INDEP=0.082 MAXDEP=0.033
+  E X=1.5 UPPER              IS +0.00251  OOS +0.00810  RECENT +0.01065 | chg 0.017 | OOS z=+3.95 p=0.0000
+  E X=1.5 CAL-INDEP          IS -0.00770  OOS -0.00822  RECENT -0.00979 | chg 0.062 | OOS z=-3.09 p=0.0020
+  E X=1.5 CAL-MAXDEP         IS -0.00130  OOS +0.00120  RECENT +0.00168 | chg 0.062 | OOS z=+0.53 p=0.5720
+  Q3 (CAL-INDEP X=0.5 OOS <= +0.01R) = True   [UPPER +0.04831 -> INDEP -0.05123 (206.0% gone) -> MAXDEP -0.00597 (112.4% gone)]
+
+  -- eps sweep: fire when a post-trigger bar closes within eps of entry --
+  E X=0.5 eps=0.00           IS +0.03147  OOS +0.04831  RECENT +0.06024 | chg 0.216 | OOS z=+8.36 p=0.0000
+  E X=0.5 eps=0.05           IS +0.02478  OOS +0.03958  RECENT +0.05188 | chg 0.225 | OOS z=+6.59 p=0.0000
+  E X=0.5 eps=0.10           IS +0.01450  OOS +0.03072  RECENT +0.04405 | chg 0.236 | OOS z=+4.96 p=0.0000
+  E X=0.5 eps=0.15           IS +0.00416  OOS +0.02025  RECENT +0.03249 | chg 0.247 | OOS z=+3.17 p=0.0010
+  E X=0.5 eps=0.20           IS -0.00583  OOS +0.00475  RECENT +0.01863 | chg 0.259 | OOS z=+0.72 p=0.4660
+  E X=0.5 eps=0.30           IS -0.02866  OOS -0.02202  RECENT -0.00900 | chg 0.285 | OOS z=-3.15 p=0.0010
+
+=== T4  symmetric control: does rule B (extremum family) have the same blind channel? ===
+  rule E (break-even, intermediate level): blind bars 76716/80877 = 0.9486 of post-trigger bars carry ZERO detection capability
+  rule B (TP cap at T=2.0, new extremum)  : blind bars 0/419221 = 0.000000  (deductively 0: any touch of T sets a new cumulative mfe max)
+  B T=2 tieSL (c130)         IS +0.00595  OOS +0.01099  RECENT +0.01521 | chg 0.056 | OOS z=+3.08 p=0.0020
+  B T=2 +hypoth. channel     IS +0.07752  OOS +0.07995  RECENT +0.08583 | chg 0.659 | OOS z=+20.36 p=0.0000
+  Q4 (rule B has a structurally EMPTY blind channel) = True   [if it had one of the same size it would move 627.7% -> the asymmetry is real, not an artefact of a small channel]
+
+=== T5  censoring: the side c131 says it never touched, applied to rule E ===
+  censored trades 4319 (0.235 of sample); triggered & unconverted & ended SL = 276 (OOS 151)
+  E X=0.5 UPPER + censor fix IS +0.04587  OOS +0.06216  RECENT +0.07447 | chg 0.230 | OOS z=+10.56 p=0.0000
+  => censoring moves rule E by +0.01385R (OOS), the OPPOSITE sign to rule B's censoring bias (rf130: -0.0070R)
+  Q5 (rule E censoring correction >= +0.002R and positive) = True
+  E X=0.5 CAL-INDEP+censor   IS -0.05507  OOS -0.04895  RECENT -0.04214 | chg 0.419 | OOS z=-6.88 p=0.0000
+
+=== VERDICT (frozen rule, data/rf131_prereg.md sec.3) ===
+  {'Q1': True, 'Q2': True, 'Q3': True, 'Q4': True, 'Q5': True}  -> HIT 5/5
+  CLAIM-A (detector is strictly equivalent / defect-free) = BROKEN
+  CLAIM-B (extremum family is identifiable; metho.440)    = SURVIVED
+  CLAIM-C (c131 sec.9.4: P4 was 'true but irrelevant')     = BROKEN - P4 named the mechanism
