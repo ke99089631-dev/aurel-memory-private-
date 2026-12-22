@@ -1,61 +1,41 @@
 {
  "summary": {
-  "n": 1,
+  "n": 0,
   "entry_slip_0.3": {
-   "n": 1,
-   "median": 0.0,
+   "n": 0,
+   "median": null,
    "mean": 0.0,
-   "p90": 0.0,
+   "p90": null,
    "adverse_share": 0.0
-  },
-  "chase_slip_0.3": {
-   "n": 1,
-   "median": -0.12,
-   "p90": -0.12
   },
   "entry_slip_1": {
-   "n": 1,
-   "median": 0.07,
-   "mean": 0.07,
-   "p90": 0.07,
-   "adverse_share": 100.0
-  },
-  "chase_slip_1": {
-   "n": 1,
-   "median": -0.51,
-   "p90": -0.51
-  },
-  "entry_slip_3": {
-   "n": 1,
-   "median": -0.06,
-   "mean": -0.06,
-   "p90": -0.06,
+   "n": 0,
+   "median": null,
+   "mean": 0.0,
+   "p90": null,
    "adverse_share": 0.0
   },
-  "chase_slip_3": {
-   "n": 1,
-   "median": -0.97,
-   "p90": -0.97
+  "entry_slip_3": {
+   "n": 0,
+   "median": null,
+   "mean": 0.0,
+   "p90": null,
+   "adverse_share": 0.0
   },
   "entry_slip_120": {
-   "n": 1,
-   "median": 1.26,
-   "mean": 1.26,
-   "p90": 1.26,
-   "adverse_share": 100.0
-  },
-  "chase_slip_120": {
-   "n": 1,
-   "median": 2.05,
-   "p90": 2.05
+   "n": 0,
+   "median": null,
+   "mean": 0.0,
+   "p90": null,
+   "adverse_share": 0.0
   },
   "sl": {
-   "n": 1,
-   "measured": 1,
+   "n": 0,
+   "measured": 0,
    "not_triggered_on_tick": 0,
-   "median": 0.104,
-   "p90": 0.104,
-   "max": 0.104
+   "median": null,
+   "p90": null,
+   "max": null
   },
   "tp": {
    "n": 0,
@@ -63,33 +43,13 @@
    "fill_miss": 0
   },
   "spread_at_entry": {
-   "median": 0.16,
-   "p90": 0.16,
-   "max": 0.16
+   "median": null,
+   "p90": null,
+   "max": null
   },
-  "open_vs_tick_abs_median": 0.0,
+  "open_vs_tick_abs_median": null,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-22 14:58:38"
+  "generated": "2026-12-22 15:28:38"
  },
- "rows": [
-  {
-   "id": "S-0845",
-   "side": "SELL",
-   "risk": 0.7260000000001128,
-   "exit_reason": "SL",
-   "R": -1.0,
-   "bid0": 3606.68,
-   "spread_pt": 0.16,
-   "slip_0.3": 0.0,
-   "slip_1": 0.07,
-   "slip_3": -0.06,
-   "slip_120": 1.26,
-   "open_vs_tick": 0.0,
-   "chase_slip_0.3": -0.12,
-   "chase_slip_1": -0.51,
-   "chase_slip_3": -0.97,
-   "chase_slip_120": 2.05,
-   "sl_slip": 0.104
-  }
- ]
+ "rows": []
 }
