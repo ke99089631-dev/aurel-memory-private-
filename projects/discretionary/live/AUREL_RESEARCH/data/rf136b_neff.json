@@ -1,0 +1,94 @@
+{
+ "RF5_bootstrap": {
+  "`R`": {
+   "mean": 0.041379,
+   "se_iid": 0.088909,
+   "se_block": 0.096327,
+   "inflation": 1.0834,
+   "icc_pred": 1.1075
+  },
+  "`hold`": {
+   "mean": 13.429565,
+   "se_iid": 1.251806,
+   "se_block": 1.222498,
+   "inflation": 0.9766,
+   "icc_pred": 1.2695
+  }
+ },
+ "RF5_verdict": "survived",
+ "RF5b": {
+  "icc": 0.032572,
+  "ci": [
+   -0.007562,
+   0.089919
+  ],
+  "neff": 0.8153,
+  "neff_ci": [
+   1.0528,
+   0.6189
+  ],
+  "straddles_p4": true
+ },
+ "RF6": {
+  "UTC 退出日（c136）": {
+   "k": 72,
+   "hold": {
+    "icc": 0.087939,
+    "hi95": 0.061089,
+    "outside": true
+   },
+   "R": {
+    "icc": 0.032572,
+    "hi95": 0.064868,
+    "outside": false
+   }
+  },
+  "ET 取引日 17:00 境界": {
+   "k": 65,
+   "hold": {
+    "icc": 0.090969,
+    "hi95": 0.044156,
+    "outside": true
+   },
+   "R": {
+    "icc": 0.065179,
+    "hi95": 0.05699,
+    "outside": true
+   }
+  },
+  "JST 退出日": {
+   "k": 73,
+   "hold": {
+    "icc": 0.130773,
+    "hi95": 0.059307,
+    "outside": true
+   },
+   "R": {
+    "icc": 0.042611,
+    "hi95": 0.07195,
+    "outside": false
+   }
+  },
+  "UTC **エントリ日**": {
+   "k": 70,
+   "hold": {
+    "icc": 0.083022,
+    "hi95": 0.0551,
+    "outside": true
+   },
+   "R": {
+    "icc": 0.032405,
+    "hi95": 0.062816,
+    "outside": false
+   }
+  }
+ },
+ "RF6_verdict": "survived",
+ "RF7": {
+  "q": 0.06,
+  "n_split": 500,
+  "med_best": 0.055864,
+  "p90_best": 0.097244,
+  "verdict": "survived"
+ }
+}
