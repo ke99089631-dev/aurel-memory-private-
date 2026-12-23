@@ -4,28 +4,28 @@
  "fake_th": 0.6,
  "streak_th": 3,
  "n_needed": 30,
- "generated": "2026-12-23 06:45",
+ "generated": "2026-12-24 06:45",
  "summary": {
   "all": {
-   "n": 594,
-   "avg_R": 0.094,
-   "sum_R": 55.68,
-   "win": 46.3,
-   "max_dd_R": -17.77
+   "n": 604,
+   "avg_R": 0.091,
+   "sum_R": 55.19,
+   "win": 46.4,
+   "max_dd_R": -20.53
   },
   "dead": {
-   "n": 86,
-   "avg_R": 0.179,
-   "sum_R": 15.39,
-   "win": 48.8,
+   "n": 88,
+   "avg_R": 0.196,
+   "sum_R": 17.25,
+   "win": 50.0,
    "max_dd_R": -9.84
   },
   "not_dead": {
-   "n": 508,
-   "avg_R": 0.079,
-   "sum_R": 40.29,
-   "win": 45.9,
-   "max_dd_R": -24.43
+   "n": 516,
+   "avg_R": 0.074,
+   "sum_R": 37.94,
+   "win": 45.7,
+   "max_dd_R": -27.79
   }
  },
  "labels": {
@@ -5374,6 +5374,96 @@
    "dead": false,
    "R": -1.0,
    "entry_jst": "2026-12-23 05:15"
+  },
+  "S-0855": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-23 11:30"
+  },
+  "S-0856": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 3,
+   "dead": true,
+   "R": 0.605,
+   "entry_jst": "2026-12-23 13:25"
+  },
+  "S-0857": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-23 13:55"
+  },
+  "S-0859": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": 0.648,
+   "entry_jst": "2026-12-23 16:40"
+  },
+  "S-0861": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 0.991,
+   "entry_jst": "2026-12-23 20:50"
+  },
+  "S-0863": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-23 23:00"
+  },
+  "S-0864": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-23 23:25"
+  },
+  "S-0865": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-24 00:15"
+  },
+  "S-0866": {
+   "version": "deadrange_v1",
+   "fake10": 0.8,
+   "fake_n": 10,
+   "streak": 3,
+   "dead": true,
+   "R": 1.261,
+   "entry_jst": "2026-12-24 02:35"
+  },
+  "S-0867": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": 1.007,
+   "entry_jst": "2026-12-24 05:00"
   }
  }
 }

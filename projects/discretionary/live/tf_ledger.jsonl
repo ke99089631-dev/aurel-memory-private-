@@ -1478,3 +1478,4 @@
 {"kind": "update", "target": "TF-0242", "logged_at": "2026-12-24 06:20:30", "status": "skip_risk", "entry": 3622.62, "sl": 3621.85, "tp": 3676.73, "risk": 0.77, "entry_time": 1798060500, "entry_jst": "2026-12-24 06:15", "rr": 70.27}
 {"kind": "update", "target": "TF-0241", "logged_at": "2026-12-24 06:30:11", "mfe_R": 0.97, "mae_R": 0.0, "hold_bars": 2}
 {"kind": "update", "target": "TF-0243", "logged_at": "2026-12-24 06:30:11", "status": "retest", "rtime": 1798060500, "rjst": "2026-12-24 06:15", "rlo": 3619.99, "rhi": 3624.72}
+{"kind": "update", "target": "TF-0241", "logged_at": "2026-12-24 06:45:27", "mfe_R": 0.97, "mae_R": 0.0, "hold_bars": 3}
