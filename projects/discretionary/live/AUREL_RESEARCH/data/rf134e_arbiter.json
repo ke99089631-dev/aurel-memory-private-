@@ -1,0 +1,25 @@
+{
+ "p_oos_matched_synth": 0.008264462809917356,
+ "p_is_matched_synth": 0.04132231404958678,
+ "synth78": {
+  "mean": -0.0896548484437558,
+  "sd": 0.10064705618451952,
+  "p95": 0.07944034056764072,
+  "p99": 0.11979006657240499
+ },
+ "synth120": {
+  "mean": -0.10052090801548208,
+  "sd": 0.09071085383271953,
+  "p95": 0.04509989225897783,
+  "p99": 0.08620794197694197
+ },
+ "verdict": "SURVIVED (all 6 pre-registered attacks failed to fire)",
+ "broken_flags": {
+  "RF2": false,
+  "RF5": false,
+  "RF6": false,
+  "RF3": false,
+  "RF4": false,
+  "RF1": false
+ }
+}
