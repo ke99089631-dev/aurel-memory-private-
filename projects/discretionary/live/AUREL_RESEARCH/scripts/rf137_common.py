@@ -95,7 +95,7 @@ def load_lane(fn, freeze=None):
       rows   : 閉じた建玉（c137d の規約: setup と結合でき break 日 >= START_DAY）
       byday  : 日 -> [(break_time, atr14), ...]  全検出（建玉に至らないものも含む）
     """
-    setups = {}; best = {}
+    setups = {}; best = {}; aux = {}; slog = {}
     with open(os.path.join(LIVE, fn), encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.strip()
@@ -114,10 +114,22 @@ def load_lane(fn, freeze=None):
                 if isinstance(bt, (int, float)) and d.get("id"):
                     ft = (d.get("features") or {}).get("atr14")
                     setups[d["id"]] = (int(bt), float(ft) if isinstance(ft, (int, float)) else np.nan)
+                    slog[d["id"]] = la          # ★ 情報時刻の監査用: setup 行が書かれた時刻
+                    aux.setdefault(d["id"], {})
+                    for q in ("sl", "entry"):
+                        if isinstance(d.get(q), (int, float)):
+                            aux[d["id"]][q] = float(d[q])
             elif k == "update":
+                tid = d.get("target")
+                if tid:
+                    a = aux.setdefault(tid, {})
+                    for q in ("spread_pt", "slip_pt"):
+                        if isinstance(d.get(q), (int, float)):
+                            a[q] = float(d[q])
+                if tid and isinstance(d.get("entry"), (int, float)):
+                    aux[tid]["entry"] = float(d["entry"])
                 if d.get("R") is None or not d.get("exit_reason"):
                     continue
-                tid = d.get("target")
                 if tid and (tid not in best or la >= best[tid][0]):
                     best[tid] = (la, d)
 
@@ -134,8 +146,13 @@ def load_lane(fn, freeze=None):
         if day < START_DAY:
             continue
         xt = d.get("exit_time"); et = d.get("entry_time")
+        a = aux.get(tid, {})
         rows.append(dict(
             id=tid, day=day, bt=int(bt), own=own,
+            setup_logged=slog.get(tid, ""),
+            sl=a.get("sl", np.nan), entry_px=a.get("entry", np.nan),
+            exit_px=(float(d["exit"]) if isinstance(d.get("exit"), (int, float)) else np.nan),
+            spread_pt=a.get("spread_pt", np.nan), slip_pt=a.get("slip_pt", np.nan),
             xt=(int(xt) if isinstance(xt, (int, float)) else None),
             et=(int(et) if isinstance(et, (int, float)) else None),
             R=float(d["R"]),
@@ -175,6 +192,39 @@ def build(rows, byday):
     out["tdays"] = tdays
     out["gidx"] = np.array([tdays.index(d) for d in out["DAY"]], int)
     return out
+
+
+def setup_log_times(fn, freeze=None):
+    """★情報時刻の監査用: 全 setup 行の (break_time, logged_at 文字列) を返す。
+    `gap`/`P` は break_time から作られるが、実際に**台帳に書かれた**のは logged_at。
+    後者が break_time より大きく遅れていれば、その検出は当時リアルタイムには存在しなかった。"""
+    out = {}
+    with open(os.path.join(LIVE, fn), encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                d = json.loads(line)
+            except Exception:
+                continue
+            la = d.get("logged_at") or ""
+            if freeze is not None and la and la > freeze:
+                continue
+            if d.get("kind") == "setup" and d.get("id") and isinstance(d.get("break_time"), (int, float)):
+                out[d["id"]] = (int(d["break_time"]), la)
+    return out
+
+
+def jst_epoch(s):
+    """'YYYY-MM-DD HH:MM:SS'（JST と仮定）-> epoch 秒。台帳の logged_at は JST 表記。"""
+    if not s:
+        return np.nan
+    try:
+        dt = datetime.datetime.strptime(s[:19], "%Y-%m-%d %H:%M:%S")
+    except Exception:
+        return np.nan
+    return dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=9))).timestamp()
 
 
 def day_clock_arrays(byday):
