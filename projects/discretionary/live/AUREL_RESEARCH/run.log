@@ -3357,3 +3357,4 @@ No R was computed anywhere (D2-safe by construction), no promotion candidate, `P
 
 発注ゼロ・デモ発注ゼロ・MT5非接続・外部通信ゼロ。執行機／ライブサーバ／schtask 未接触、本番ファイル無変更、プロップ・秘密 未読。書込は `AUREL_RESEARCH/` 配下のみ（scripts 3・data 8・findings/backlog/DATA_MAP 追記）。git に出ている他の差分は執行機が自分の台帳を書いているもので、私は触っていません。
 2026/12/23  6:44:21.51 done
+========== 2026/12/23 12:30:01.46 cycle start ==========
