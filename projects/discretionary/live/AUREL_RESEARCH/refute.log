@@ -3768,3 +3768,4 @@ I'll report the verdict once the background run lands.
 
 発注ゼロ・MT5 非接続・新規 scan ゼロ・台帳は読取のみ・本番ファイル無改変、書き込みは `AUREL_RESEARCH/` 配下だけです（git 上で私が触れたのは findings 1 本と新規の data/scripts のみ）。
 2026/12/23 21:52:13.21 done
+========== 2026/12/24  3:30:01.07 refute start ==========
