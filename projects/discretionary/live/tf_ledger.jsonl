@@ -1460,3 +1460,4 @@
 {"kind": "update", "target": "TF-0238", "logged_at": "2026-12-23 00:00:16", "status": "retest", "rtime": 1797244500, "rjst": "2026-12-14 19:35", "rlo": 3675.53, "rhi": 3679.22}
 {"kind": "update", "target": "TF-0238", "logged_at": "2026-12-23 00:00:16", "status": "no_resume"}
 {"id": "TF-0239", "kind": "tf", "tf": 5, "logged_at": "2026-12-24 00:05:21", "btime": 1798038000, "bjst": "2026-12-24 00:00", "dir": -1, "side": "SELL", "wall": 3574.93, "width": 46.76, "zone": "ダマシ巣", "status": "break"}
+{"kind": "update", "target": "TF-0239", "logged_at": "2026-12-24 00:10:27", "status": "retest", "rtime": 1798038300, "rjst": "2026-12-24 00:05", "rlo": 3574.56, "rhi": 3579.29}
