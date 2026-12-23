@@ -3743,3 +3743,4 @@ I'll report the verdict once the background run lands.
 
 記録: `findings/2026-12-23.md` に `[REFUTE] rf135` を追記（+9,457 bytes）。事前固定 `data/rf135_prereg.md`、スクリプト 4 本・出力 8 本は `AUREL_RESEARCH/` 配下のみ。**G0 再現ゲート 9/9 が差 0.00e+00 のビット一致**（推定量を改変していない証明）。発注ゼロ・MT5 非接続・新規 scan ゼロ・R 不使用・本番ファイル無改変・`PROMOTED.md` 無変更。総実行 155.6 秒。
 2026/12/23 15:45:03.80 done
+========== 2026/12/23 21:30:01.55 refute start ==========
