@@ -68,7 +68,7 @@ def load_lane(fn):
 
 def rankdata(a):
     a = np.asarray(a, float); n = len(a)
-    o = np.argsort(a, kind="mergesort"); r = np.empty(n, float); r[o] = np.arange(1, n + 1, float)
+    o = np.argsort(a, kind="mergesort"); r = np.empty(n, float); r[o] = np.arange(1, n + 1, dtype=float)
     s = a[o]; i = 0
     while i < n:
         j = i
