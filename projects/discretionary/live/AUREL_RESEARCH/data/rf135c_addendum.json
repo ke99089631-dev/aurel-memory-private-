@@ -1,0 +1,76 @@
+{
+ "LR": {
+  "p_step": 0.9825,
+  "p_null": 0.8575,
+  "LR": 1.1457725947521866
+ },
+ "SENS": {
+  "phi0.3_cut108": {
+   "phi1": 0.3,
+   "cut": 108,
+   "p3_hit": 0.97,
+   "cut_med": 66.0,
+   "cover_better": 0.125
+  },
+  "phi0.3_cut120": {
+   "phi1": 0.3,
+   "cut": 120,
+   "p3_hit": 0.945,
+   "cut_med": 67.5,
+   "cover_better": 0.175
+  },
+  "phi0.3_cut132": {
+   "phi1": 0.3,
+   "cut": 132,
+   "p3_hit": 0.855,
+   "cut_med": 75.0,
+   "cover_better": 0.215
+  },
+  "phi0.6_cut108": {
+   "phi1": 0.6,
+   "cut": 108,
+   "p3_hit": 0.995,
+   "cut_med": 63.0,
+   "cover_better": 0.035
+  },
+  "phi0.6_cut120": {
+   "phi1": 0.6,
+   "cut": 120,
+   "p3_hit": 0.995,
+   "cut_med": 72.0,
+   "cover_better": 0.02
+  },
+  "phi0.6_cut132": {
+   "phi1": 0.6,
+   "cut": 132,
+   "p3_hit": 0.95,
+   "cut_med": 81.0,
+   "cover_better": 0.045
+  },
+  "phi0.9_cut108": {
+   "phi1": 0.9,
+   "cut": 108,
+   "p3_hit": 1.0,
+   "cut_med": 63.0,
+   "cover_better": 0.0
+  },
+  "phi0.9_cut120": {
+   "phi1": 0.9,
+   "cut": 120,
+   "p3_hit": 0.995,
+   "cut_med": 69.0,
+   "cover_better": 0.0
+  },
+  "phi0.9_cut132": {
+   "phi1": 0.9,
+   "cut": 132,
+   "p3_hit": 0.99,
+   "cut_med": 78.0,
+   "cover_better": 0.005
+  }
+ },
+ "ramp_rate": {
+  "step": 0.7725,
+  "null": 0.64
+ }
+}
