@@ -1,0 +1,111 @@
+{
+ "G0": {
+  "passed": true,
+  "rows": [
+   {
+    "name": "ρ (Spearman)",
+    "ref": 0.8031358885017421,
+    "got": 0.8031358885017421,
+    "tol": 0.005
+   },
+   {
+    "name": "SSE 線形",
+    "ref": 0.16926507410620886,
+    "got": 0.16926507410620886,
+    "tol": 0.002
+   },
+   {
+    "name": "SSE 2020ステップ",
+    "ref": 0.7020302258649296,
+    "got": 0.7020302258649296,
+    "tol": 0.002
+   },
+   {
+    "name": "最良転換点(月idx)",
+    "ref": 519.0,
+    "got": 519.0,
+    "tol": 0.5
+   },
+   {
+    "name": "4分割 A[2]",
+    "ref": 0.3828244807218445,
+    "got": 0.3828244807218445,
+    "tol": 0.005
+   },
+   {
+    "name": "4分割 A[3]",
+    "ref": 0.09863263648173935,
+    "got": 0.09863263648173935,
+    "tol": 0.005
+   }
+  ],
+  "n_windows": 41,
+  "n_months": 198
+ },
+ "RF1": {
+  "k_support": 1,
+  "cut2020": 120.0,
+  "st_max": 120,
+  "sse_const": 0.7120468823920686,
+  "sse_step2020": 0.7020302258649296,
+  "rel_diff": 0.014067411535443844,
+  "holds": true,
+  "start_first": "2010-01",
+  "start_last": "2020-01"
+ },
+ "RF2": {
+  "sse_lin": 0.16926507410620886,
+  "sse_step2020": 0.7020302258649296,
+  "sse_ramp": 0.2921729505121105,
+  "sse_cover": 0.124222135184505,
+  "ramp_onset_idx": 42,
+  "ramp_onset_month": "2013-07",
+  "best_2020": 0.124222135184505,
+  "ratio": 0.7338911221966515,
+  "holds": true,
+  "best_cut_start": "2013-04",
+  "best_cut_newly_entered_last": "2019-09"
+ },
+ "RF3": {
+  "step": {
+   "label": "真のステップ φ 0→0.6 @2020-01",
+   "phi1": 0.6,
+   "n": 400,
+   "p3_hit_rate": 0.9825,
+   "cut_median": 72.0,
+   "cut_q25": 63.0,
+   "cut_q75": 87.0,
+   "rho_median": 0.8976480836236933,
+   "ramp_within10pct_rate": 0.7725
+  },
+  "null": {
+   "label": "変化なし φ 0→0",
+   "phi1": 0.0,
+   "n": 400,
+   "p3_hit_rate": 0.8575,
+   "cut_median": 60.0,
+   "cut_q25": 39.0,
+   "cut_q75": 84.0,
+   "rho_median": 0.0274390243902439,
+   "ramp_within10pct_rate": 0.64
+  },
+  "rf3a": true,
+  "rf3b": true,
+  "cut_median_month_step": "2016-01"
+ },
+ "RF5": {
+  "iqr_months": 45.0,
+  "holds": false,
+  "median": "2015-01"
+ },
+ "verdict": {
+  "target": "c135 §5-1 / P3 / §9棄却",
+  "verdict": "BROKEN",
+  "rf2": true,
+  "rf3a": true,
+  "rf3b": true,
+  "rf1": true,
+  "rf5": false,
+  "g0": true
+ }
+}
