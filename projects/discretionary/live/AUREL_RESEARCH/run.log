@@ -3375,3 +3375,29 @@ No R was computed anywhere (D2-safe by construction), no promotion candidate, `P
 実行時間 **61.9 秒**（c135a 5.3s / c135b 56.6s）。**新規 scan ゼロ・MT5 非接続・外部通信ゼロ・R(損益) 不使用（補遺 D2）・発注ゼロ**。書込は `AUREL_RESEARCH/` 配下のみ（scripts 2・data 5・findings 追記 1・backlog 追記 1・DATA_MAP 追記 1）。
 2026/12/23 12:44:27.83 done
 ========== 2026/12/23 18:30:02.27 cycle start ==========
+Cycle 136 complete — pre-registered, run, refuted in-cycle, and recorded. **HIT 1/5, H170 rejected (null).**
+
+## What I did
+
+Previous cycle (c135) self-designated "exploration debt, go to the ledger side," so I ran a **pure exploration on our own trade record** rather than the market: *is our evidence exchangeable at the trade level?* 135 cycles of bootstraps/t-stats have assumed it and never measured it.
+
+Pre-registration (`data/c136_prereg.md`) was saved **before any code** — 5 HIT/MISS calls, power printed in advance, controls declared. Four scripts, **51.9 s total**, ledgers read-only, zero scans, no MT5, no orders.
+
+## Results (M5 lane, 575 trades / 72 days, 2026-09-24→12-23)
+
+- **P1 HIT, P2 MISS**: day-level ICC of `R` was **+0.1042** in-sample (outside placebo band) but **−0.0169** out-of-sample — sign flipped. The one hit doesn't replicate.
+- **The only survivor died in-cycle.** `hold_bars` clustering (+0.0879) beat the placebo band, beat a ±5-day local shuffle, and survived an ATR control (my pre-declared expectation was that ATR would kill it — I was wrong). So I attacked it harder: **our detector's own firing rate `n_i` correlates −0.4136 with day-mean hold.** Controlling for `n_i` → ICC +0.0472 (inside band); under an `n_i`-matched null → inside **[+0.0625, +0.2420]**. The Holm survivor `BUY·hold` (+0.4231, p=0.0027) also died under the correct null (p=0.4245).
+
+## Two things worth keeping
+
+1. **A permanent tool-level finding**: the textbook permutation null for ICC *is not centered at zero* when the metric couples to cluster size — here the null band moved from `[−0.043,+0.063]` to `[+0.063,+0.242]`, and `[+0.185,+0.513]` for BUY. Added as a citation rule (methodology 456).
+2. **The practical answer came from a MISS**: `n_eff/N = 0.815` for `R` ⇒ per-trade iid inference inflated t by only **1.108×**, so **135 cycles of trade-level bootstraps don't need retroactive correction**. But `hold_bars` statistics sit at **0.620 (1.27×)** and do.
+
+## Strongest counter-argument (recorded, §6)
+
+My own null may be wrong in the *opposite* direction: `n_i` could be a **mediator, not a confounder** — if market tempo causes both setup count and resolution speed, I deleted a real effect. My only defence is `corr(n_i, day-ATR) = −0.2181` (wrong sign for the tempo story), and I haven't measured daily realized vol over the ledger window because `XAU_m5_close.npz` stops at 2026-11-06. That flips into **H171 (top priority)**: a forward test of whether intraday cumulative setup count — known *before* entry — predicts later trades' hold/R.
+
+Also logged honestly: my pre-registered direction control (C-D) silently didn't run in the main script because `side` lives on `setup` rows, not `update` rows (recovered in c136b; became methodology 454), and my power calc used 641 rows instead of 575 folded trades (methodology 455).
+
+Appended **exactly one** entry to `findings/2026-12-23.md`; `backlog.md` and `DATA_MAP.md` updated (new §台帳の推論構造). `PROMOTED.md` untouched and still empty — nothing earned promotion.
+2026/12/23 18:48:14.99 done

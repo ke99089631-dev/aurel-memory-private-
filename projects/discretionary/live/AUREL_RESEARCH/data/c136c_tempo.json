@@ -1,0 +1,78 @@
+{
+ "coupling": {
+  "k": 72,
+  "corr_n_hold": -0.413595,
+  "spearman_n_hold": -0.234645,
+  "corr_n_atr": -0.218145,
+  "mde": 0.198,
+  "ni_median": 8.0,
+  "ni_min": 1.0,
+  "ni_max": 17.0
+ },
+ "ni_control": {
+  "`hold` 生": {
+   "icc": 0.087939,
+   "lo": -0.042533,
+   "hi": 0.062083,
+   "outside": true
+  },
+  "`hold` − β·n_i": {
+   "icc": 0.047236,
+   "lo": -0.043368,
+   "hi": 0.058985,
+   "outside": false
+  },
+  "`hold` − β·log(n_i)": {
+   "icc": 0.03973,
+   "lo": -0.041728,
+   "hi": 0.057969,
+   "outside": false
+  },
+  "`hold` − β·(n_i, log atr14)": {
+   "icc": 0.041351,
+   "lo": -0.04268,
+   "hi": 0.055917,
+   "outside": false
+  }
+ },
+ "matched_null": {
+  "`hold`": {
+   "icc": 0.087939,
+   "lo": 0.06245,
+   "hi": 0.241982,
+   "outside": false
+  },
+  "`R`": {
+   "icc": 0.032572,
+   "lo": -0.029989,
+   "hi": 0.043639,
+   "outside": false
+  }
+ },
+ "holm_side": {
+  "BUY·hold": {
+   "icc": 0.423065,
+   "p": 0.002749,
+   "holm_thr": 0.0125,
+   "survives": true
+  },
+  "BUY·R": {
+   "icc": 0.14995,
+   "p": 0.025744,
+   "holm_thr": 0.016667,
+   "survives": false
+  },
+  "SELL·hold": {
+   "icc": 0.078232,
+   "p": 0.097476,
+   "holm_thr": 0.025,
+   "survives": false
+  },
+  "SELL·R": {
+   "icc": -0.024943,
+   "p": 0.489128,
+   "holm_thr": 0.05,
+   "survives": false
+  }
+ }
+}
