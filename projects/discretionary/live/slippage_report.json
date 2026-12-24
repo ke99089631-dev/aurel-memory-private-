@@ -1,33 +1,53 @@
 {
  "summary": {
-  "n": 0,
+  "n": 1,
   "entry_slip_0.3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 1,
+   "median": 0.11,
+   "mean": 0.11,
+   "p90": 0.11,
+   "adverse_share": 100.0
+  },
+  "chase_slip_0.3": {
+   "n": 1,
+   "median": 0.1,
+   "p90": 0.1
   },
   "entry_slip_1": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 1,
+   "median": 0.08,
+   "mean": 0.08,
+   "p90": 0.08,
+   "adverse_share": 100.0
+  },
+  "chase_slip_1": {
+   "n": 1,
+   "median": 0.15,
+   "p90": 0.15
   },
   "entry_slip_3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 1,
+   "median": 0.16,
+   "mean": 0.16,
+   "p90": 0.16,
+   "adverse_share": 100.0
+  },
+  "chase_slip_3": {
+   "n": 1,
+   "median": 0.46,
+   "p90": 0.46
   },
   "entry_slip_120": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 1,
+   "median": 0.1,
+   "mean": 0.1,
+   "p90": 0.1,
+   "adverse_share": 100.0
+  },
+  "chase_slip_120": {
+   "n": 1,
+   "median": 1.7,
+   "p90": 1.7
   },
   "sl": {
    "n": 0,
@@ -38,18 +58,38 @@
    "max": null
   },
   "tp": {
-   "n": 0,
-   "fill_ok": 0,
+   "n": 1,
+   "fill_ok": 1,
    "fill_miss": 0
   },
   "spread_at_entry": {
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.15,
+   "p90": 0.15,
+   "max": 0.15
   },
-  "open_vs_tick_abs_median": null,
+  "open_vs_tick_abs_median": 0.0,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-24 14:43:04"
+  "generated": "2026-12-24 15:13:05"
  },
- "rows": []
+ "rows": [
+  {
+   "id": "S-0871",
+   "side": "BUY",
+   "risk": 7.15099999999984,
+   "exit_reason": "TP",
+   "R": 3.425,
+   "bid0": 3626.56,
+   "spread_pt": 0.15,
+   "slip_0.3": 0.11,
+   "slip_1": 0.08,
+   "slip_3": 0.16,
+   "slip_120": 0.1,
+   "open_vs_tick": 0.0,
+   "chase_slip_0.3": 0.1,
+   "chase_slip_1": 0.15,
+   "chase_slip_3": 0.46,
+   "chase_slip_120": 1.7,
+   "tp_fill_ok": true
+  }
+ ]
 }
