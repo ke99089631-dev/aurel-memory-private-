@@ -129,6 +129,21 @@ def main():
     dd_now = round(cum - peak, 2)
     g2 = {"cum_R": round(cum, 2), "peak_R": round(peak, 2), "dd_now": dd_now, "limit": DD_LIMIT,
           "hit": dd_now <= DD_LIMIT, "state": "触れた" if dd_now <= DD_LIMIT else "想定内(%.1fR / 線%.0fR)" % (dd_now, DD_LIMIT)}
+    # 落ち方の観測(2026-12-24・判定線ではない)。第二研究員の反例: +2R x10 → +0.1R x70 → -1R x20 を
+    # 繰り返すと 平均+0.07R / 大当たり率10% / CUSUM最大21.0(線80) で診断3本とも鳴らないのに毎周-20Rの
+    # 落ち幅が出る。つまり①③④は「落ち方の悪化」に盲目。新しい判定線を足すのは新規の事前固定(会長GO)
+    # なので、ここでは数えて出すだけにする。
+    run_peak = 0.0; dd_worst = 0.0; bars_in_dd = 0; cur_loss = 0; worst_loss_run = 0
+    for x in tr:
+        run_peak = max(run_peak, x["cum"])
+        d = x["cum"] - run_peak
+        dd_worst = min(dd_worst, d)
+        bars_in_dd = 0 if d >= 0 else bars_in_dd + 1
+        cur_loss = cur_loss + 1 if x["R"] < 0 else 0
+        worst_loss_run = max(worst_loss_run, cur_loss)
+    dd_obs = {"worst_dd_R": round(dd_worst, 2), "bars_in_current_dd": bars_in_dd,
+              "longest_losing_run": worst_loss_run, "current_losing_run": cur_loss,
+              "note": "判定には使わない観測。落ち幅の深さ・続いた本数・連敗の固まり方(2026-12-24追加)"}
     # ③ 大当たり頻度
     last = tr[-BIG_WIN:]
     big = sum(1 for x in last if x["R"] >= BIG_R)
@@ -160,7 +175,7 @@ def main():
     res = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "rule": "R-05 (2026-11-17 会長GO) / ②は2026-12-24に痛みの上限へ格付け直し(会長⭕️)",
            "metric": "紙・再加速 正味R(コックピットと同じ)", "n_closed": len(tr),
            "g1_chop_avg": g1, "g2_drawdown": g2, "g3_big_share": g3, "g4_cusum": g4,
-           "any_hit": any_hit, "diag_hit": diag_hit, "pain_cap_hit": pain_cap_hit,
+           "any_hit": any_hit, "diag_hit": diag_hit, "pain_cap_hit": pain_cap_hit, "dd_shape_obs": dd_obs,
            "action": "①③④に触れたら『合わない』の検討(サイズ縮小/休止・会長GO)。②は痛みの上限=記録のみ(実弾が動いている期間はその車線の新規発注停止)。どちらもレシピは変えない。"}
     json.dump(res, open(OUT_JS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     md = "# 危ない判定 R-05+R-06(紙・再加速 正味R) %s\n\n" % res["generated"]
@@ -179,6 +194,8 @@ def main():
     else:
         verdict = "4本とも触れていない → 継続(レシピ不変)"
     md += "  判定: %s\n" % verdict
+    md += "  観測(判定ではない・落ち方): これまでの最深 %+.2fR / 今の落ち幅が続いて %d本 / 最長連敗 %d本(今 %d本)\n" % (
+        dd_obs["worst_dd_R"], dd_obs["bars_in_current_dd"], dd_obs["longest_losing_run"], dd_obs["current_losing_run"])
     open(OUT_MD, "w", encoding="utf-8").write(md)
     print(md)
 
