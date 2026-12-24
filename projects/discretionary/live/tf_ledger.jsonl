@@ -1663,3 +1663,16 @@
 {"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 16:35:15", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 40}
 {"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 16:35:15", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 30}
 {"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 16:35:15", "mfe_R": 1.62, "mae_R": 0.76, "hold_bars": 17}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 16:40:19", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 41}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 16:40:19", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 31}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 16:40:19", "mfe_R": 1.62, "mae_R": 0.76, "hold_bars": 18}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 16:45:26", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 42}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 16:45:26", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 32}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 16:45:26", "mfe_R": 1.62, "mae_R": 0.76, "hold_bars": 19}
+{"kind": "update", "target": "TF-0250", "logged_at": "2026-12-24 16:45:26", "mfe_R": 5.32, "mae_R": 0.25, "hold_bars": 17}
+{"kind": "update", "target": "TF-0252", "logged_at": "2026-12-24 16:45:26", "mfe_R": 2.98, "mae_R": 0.32, "hold_bars": 13}
+{"kind": "update", "target": "TF-0254", "logged_at": "2026-12-24 16:45:26", "mfe_R": 2.53, "mae_R": 0.61, "hold_bars": 9}
+{"kind": "update", "target": "TF-0256", "logged_at": "2026-12-24 16:45:26", "mfe_R": 0.47, "mae_R": 0.84, "hold_bars": 5}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 16:50:02", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 43}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 16:50:02", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 33}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 16:50:02", "mfe_R": 1.62, "mae_R": 0.76, "hold_bars": 20}
