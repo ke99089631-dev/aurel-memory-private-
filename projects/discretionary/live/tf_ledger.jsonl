@@ -1555,3 +1555,11 @@
 {"kind": "update", "target": "TF-0254", "logged_at": "2026-12-24 14:15:14", "status": "retest", "rtime": 1798088400, "rjst": "2026-12-24 14:00", "rlo": 3640.68, "rhi": 3645.76}
 {"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 14:20:19", "mfe_R": 1.65, "mae_R": 0.17, "hold_bars": 13}
 {"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 14:20:19", "mfe_R": 0.32, "mae_R": 0.77, "hold_bars": 3}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 14:25:24", "mfe_R": 1.65, "mae_R": 0.17, "hold_bars": 14}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 14:25:24", "mfe_R": 0.32, "mae_R": 0.77, "hold_bars": 4}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 14:30:29", "mfe_R": 1.83, "mae_R": 0.17, "hold_bars": 15}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 14:30:29", "mfe_R": 0.53, "mae_R": 0.77, "hold_bars": 5}
+{"kind": "update", "target": "TF-0250", "logged_at": "2026-12-24 14:30:29", "mfe_R": 2.92, "mae_R": 0.25, "hold_bars": 8}
+{"kind": "update", "target": "TF-0252", "logged_at": "2026-12-24 14:30:29", "mfe_R": 1.17, "mae_R": 0.32, "hold_bars": 4}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 14:35:05", "mfe_R": 1.83, "mae_R": 0.17, "hold_bars": 16}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 14:35:05", "mfe_R": 0.53, "mae_R": 0.77, "hold_bars": 6}
