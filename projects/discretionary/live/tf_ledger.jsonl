@@ -1573,3 +1573,15 @@
 {"kind": "update", "target": "TF-0254", "logged_at": "2026-12-24 14:45:17", "mfe_R": 0.37, "mae_R": 0.61, "hold_bars": 1}
 {"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 14:50:23", "mfe_R": 1.92, "mae_R": 0.17, "hold_bars": 19}
 {"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 14:50:23", "mfe_R": 0.64, "mae_R": 0.77, "hold_bars": 9}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 14:55:28", "mfe_R": 1.92, "mae_R": 0.17, "hold_bars": 20}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 14:55:28", "mfe_R": 0.64, "mae_R": 0.77, "hold_bars": 10}
+{"id": "TF-0255", "kind": "tf", "tf": 5, "logged_at": "2026-12-24 15:00:04", "btime": 1798091700, "bjst": "2026-12-24 14:55", "dir": 1, "side": "BUY", "wall": 3648.69, "width": 80.3, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 15:00:04", "mfe_R": 2.23, "mae_R": 0.17, "hold_bars": 21}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 15:00:04", "mfe_R": 0.99, "mae_R": 0.77, "hold_bars": 11}
+{"id": "TF-0256", "kind": "tf", "tf": 15, "logged_at": "2026-12-24 15:00:04", "btime": 1798091100, "bjst": "2026-12-24 14:45", "dir": 1, "side": "BUY", "wall": 3648.69, "width": 80.3, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0250", "logged_at": "2026-12-24 15:00:04", "mfe_R": 3.31, "mae_R": 0.25, "hold_bars": 10}
+{"kind": "update", "target": "TF-0252", "logged_at": "2026-12-24 15:00:04", "mfe_R": 1.47, "mae_R": 0.32, "hold_bars": 6}
+{"kind": "update", "target": "TF-0254", "logged_at": "2026-12-24 15:00:04", "mfe_R": 0.65, "mae_R": 0.61, "hold_bars": 2}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 15:05:09", "mfe_R": 2.35, "mae_R": 0.17, "hold_bars": 22}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 15:05:09", "mfe_R": 1.13, "mae_R": 0.77, "hold_bars": 12}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 15:05:09", "status": "retest", "rtime": 1798092000, "rjst": "2026-12-24 15:00", "rlo": 3647.28, "rhi": 3651.06}
