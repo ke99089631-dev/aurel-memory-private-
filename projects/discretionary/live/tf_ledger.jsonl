@@ -1610,3 +1610,17 @@
 {"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 15:35:11", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 28}
 {"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 15:35:11", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 18}
 {"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 15:35:11", "mfe_R": 1.62, "mae_R": 0.08, "hold_bars": 5}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 15:40:17", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 29}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 15:40:17", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 19}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 15:40:17", "mfe_R": 1.62, "mae_R": 0.08, "hold_bars": 6}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 15:45:22", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 30}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 15:45:22", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 20}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 15:45:22", "mfe_R": 1.62, "mae_R": 0.08, "hold_bars": 7}
+{"kind": "update", "target": "TF-0250", "logged_at": "2026-12-24 15:45:22", "mfe_R": 5.32, "mae_R": 0.25, "hold_bars": 13}
+{"kind": "update", "target": "TF-0252", "logged_at": "2026-12-24 15:45:22", "mfe_R": 2.98, "mae_R": 0.32, "hold_bars": 9}
+{"kind": "update", "target": "TF-0254", "logged_at": "2026-12-24 15:45:22", "mfe_R": 2.53, "mae_R": 0.61, "hold_bars": 5}
+{"kind": "update", "target": "TF-0256", "logged_at": "2026-12-24 15:45:22", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3655.54, "sl": 3647.08, "tp": 3728.99, "risk": 8.46, "entry_time": 1798093800, "entry_jst": "2026-12-24 15:30", "rr": 8.68}
+{"kind": "update", "target": "TF-0256", "logged_at": "2026-12-24 15:45:22", "mfe_R": 0.33, "mae_R": 0.2, "hold_bars": 1}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 15:50:28", "mfe_R": 4.26, "mae_R": 0.17, "hold_bars": 31}
+{"kind": "update", "target": "TF-0253", "logged_at": "2026-12-24 15:50:28", "mfe_R": 3.35, "mae_R": 0.77, "hold_bars": 21}
+{"kind": "update", "target": "TF-0255", "logged_at": "2026-12-24 15:50:28", "mfe_R": 1.62, "mae_R": 0.08, "hold_bars": 8}
