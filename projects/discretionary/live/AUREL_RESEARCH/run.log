@@ -3537,3 +3537,37 @@ So I re-registered the question as **H194** on ledger-internal, detection-time l
 Backlog and DATA_MAP updated; `PROMOTED.md` untouched (still empty — the prototype remains strongest). Exploration debt back to 0, so the next cycle may go deepening.
 2026/12/25  0:42:51.13 done
 ========== 2026/12/25  6:30:01.68 cycle start ==========
+Cycle 142 complete — pre-registered, run, and recorded with real numbers.
+
+## What I did
+
+Picked the top backlog item **H195** (deepening; c141 had repaid the exploration debt): *does within-day entry order `ORD` carry information about per-trade R?* c141 had observed post-hoc that "the day's 1st trade is worst, ORD≥5 best" — but that comparison is structurally confounded (ORD≥5 only exists on busy days, so "late" ≡ "crowded day").
+
+Wrote `data/c142_prereg.md` before any analysis code, then ran 4 scripts (**71.4 s total**, no new scan, existing ledgers only, same freeze `logged_at <= 2026-12-24 12:30`, G0 mother-sample gate PASS).
+
+## Verdict: P1 MISS / P2–P5 PASS ⇒ **H195 = null** (by the pre-fixed wording rule)
+
+Main family, 6 tests, Bonferroni α=0.0167 — none passed:
+
+| | T1 (within-day perm) | T2 (clock-controlled) | T3 (ORD=0 contrast) |
+|---|---|---|---|
+| M5 | +0.0989, p=0.0430 | +0.0554, p=0.232 | +0.1145, p=0.655 |
+| M15 | +0.2150, p=0.0229 | +0.0444, p=0.606 | −0.2427, p=0.543 |
+
+## Four hard facts, which are the real output
+
+1. **Within a day, `ORD` and intraday clock are the same variable** — ORD rank ≡ CLK rank in **67/67 (M5) and 34/34 (M15) days = 100%**. Separating "order" from "time of day" is impossible once the day is fixed; only cross-day matched-clock comparison can, and there the effect shrinks 44%/79%.
+2. **The effect lives entirely in the SL/TP binary, not in winner size.** Excluding SL hits, it dies and flips: M5 +0.143/p=0.232, M15 −0.135/p=0.603.
+3. **R is a mass-point distribution**: **398/584 M5 trades are exactly −1.0 (68.2%)**. So rank statistics on R in this lane are a disguised SL-rate test.
+4. **c141's "ORD=0 is worst" is not confirmed** (p=0.44/0.79), and the two natural definitions of "the day's first trade" give *opposite signs* in M5 (−0.26 vs +0.11).
+
+## Strongest counter-argument (recorded as §5-A0)
+
+My own null is a power statement, not absence: observed |T1| is **0.62× (M5) / 0.70× (M15) of MDE80** — just below the decidable zone, with 6/6 sub-splits agreeing in sign (Fisher p=0.0078, not claimable). I fixed the falsification condition numerically: **M5 needs ~100 trading days for criticality / 183 for 80% power (now 71); M15 ~44 / ~80 (now 39)** — it self-resolves around spring 2027.
+
+## I broke my own tool mid-cycle
+
+The pre-registered δ-injection MDE returned power 1.000 at δ=0.05. I suspected it and ran δ=1e−6 → still **1.000**. The 68% tie mass means an infinitesimal monotone injection resolves every tie in the injected direction. That injection curve is now permanently **quote-forbidden**; valid MDEs come from null-sd units and a tie-preserving q-injection. Also corrected a past misreading: G0's `N=57.99` is `sqrt(ΣS_d²)`, **not** total R — actual ΣR is **+27.787 (M5) / +14.254 (M15)**.
+
+Appended exactly one entry to `findings/2026-12-25.md`; updated `backlog.md` (H198–H201 + methodology 476/477/478) and `DATA_MAP.md` (§3-c142). `PROMOTED.md` untouched — no promotion candidate, prototype still strongest. Writes confined to `AUREL_RESEARCH/`; no orders, no executor/server contact, no prop or secrets read.
+2026/12/25  6:45:44.20 done

@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-24 13:26",
+ "generated": "2026-12-25 06:45",
  "rule": "R-05 (2026-11-17 会長GO) / ②は2026-12-24に痛みの上限へ格付け直し(会長⭕️)",
  "metric": "紙・再加速 正味R(コックピットと同じ)",
- "n_closed": 606,
+ "n_closed": 613,
  "g1_chop_avg": {
   "n": 271,
   "n_needed": 100,
   "avg_R": 0.012,
-  "unlabeled": 1,
+  "unlabeled": 8,
   "hit": false,
   "state": "本数到達・平均R≥0=無事"
  },
  "g2_drawdown": {
-  "cum_R": 36.35,
+  "cum_R": 36.45,
   "peak_R": 57.79,
-  "dd_now": -21.44,
+  "dd_now": -21.34,
   "limit": -15.0,
   "hit": true,
   "state": "触れた"
@@ -28,24 +28,24 @@
   "state": "健在(5%)"
  },
  "g4_cusum": {
-  "n": 164,
+  "n": 171,
   "since": "2026-11-28",
   "k": 0.052,
   "h": 80.0,
-  "S": 28.06,
+  "S": 28.32,
   "S_max": 30.8,
   "fired_at": null,
   "hit": false,
-  "state": "遅れ28.1 / 線80(前向き164本)"
+  "state": "遅れ28.3 / 線80(前向き171本)"
  },
  "any_hit": true,
  "diag_hit": false,
  "pain_cap_hit": true,
  "dd_shape_obs": {
   "worst_dd_R": -24.39,
-  "bars_in_current_dd": 122,
+  "bars_in_current_dd": 129,
   "longest_losing_run": 9,
-  "current_losing_run": 0,
+  "current_losing_run": 1,
   "note": "判定には使わない観測。落ち幅の深さ・続いた本数・連敗の固まり方(2026-12-24追加)"
  },
  "action": "①③④に触れたら『合わない』の検討(サイズ縮小/休止・会長GO)。②は痛みの上限=記録のみ(実弾が動いている期間はその車線の新規発注停止)。どちらもレシピは変えない。"

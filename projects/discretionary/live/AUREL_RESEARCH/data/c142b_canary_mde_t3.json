@@ -1,0 +1,98 @@
+{
+ "prereg": "data/c142_prereg.md",
+ "freeze": "2026-12-24 12:30:00",
+ "seed": 20261225,
+ "alpha_bonf": 0.016666666666666666,
+ "M5": {
+  "tag": "M5",
+  "n": 584,
+  "K": 71,
+  "G0_corrected": {
+   "n": 584,
+   "K": 71,
+   "sumR": 27.787000000000013,
+   "N_l2_of_daily_sums": 57.99376605291296,
+   "meanR": 0.04758047945205482,
+   "ref_N": 57.99376605291296,
+   "PASS": true
+  },
+  "identifiability": {
+   "days_checked": 67,
+   "ord_equals_clockrank_frac": 1.0
+  },
+  "T3a_literal_ORD0": {
+   "D0": -0.2597151909875022,
+   "p_two": 0.4426778661066947,
+   "days": 38,
+   "n_first": 38,
+   "n_rest": 299,
+   "mean_ORD0": -0.1276315789473684,
+   "mean_rest": 0.13208361204013377,
+   "pooled_mean_ORD0_allays": -0.09095238095238097,
+   "n_ORD0_all": 42
+  },
+  "P5_canary_and_MDE": {
+   "outer": 300,
+   "inner_B": 400,
+   "alpha": 0.016666666666666666,
+   "curve": {
+    "0.00": 0.02,
+    "0.05": 1.0,
+    "0.10": 1.0,
+    "0.20": 1.0,
+    "0.40": 1.0
+   },
+   "canary_PASS": true
+  }
+ },
+ "M15": {
+  "tag": "M15",
+  "n": 186,
+  "K": 39,
+  "G0_corrected": {
+   "n": 186,
+   "K": 39,
+   "sumR": 14.253999999999998,
+   "N_l2_of_daily_sums": 23.170014328869115,
+   "meanR": 0.07663440860215052,
+   "ref_N": 23.170014328869115,
+   "PASS": true
+  },
+  "identifiability": {
+   "days_checked": 34,
+   "ord_equals_clockrank_frac": 1.0
+  },
+  "T3a_literal_ORD0": {
+   "D0": -0.14242408622305533,
+   "p_two": 0.7867606619669016,
+   "days": 22,
+   "n_first": 22,
+   "n_rest": 97,
+   "mean_ORD0": -0.1646818181818182,
+   "mean_rest": -0.022257731958762888,
+   "pooled_mean_ORD0_allays": -0.10347826086956526,
+   "n_ORD0_all": 23
+  },
+  "P5_canary_and_MDE": {
+   "outer": 300,
+   "inner_B": 400,
+   "alpha": 0.016666666666666666,
+   "curve": {
+    "0.00": 0.01,
+    "0.05": 0.99,
+    "0.10": 1.0,
+    "0.20": 1.0,
+    "0.40": 1.0
+   },
+   "canary_PASS": true
+  }
+ },
+ "exploratory_fisher_T1": {
+  "note": "NOT pre-registered; 2 lanes are not fully independent (same instrument family)",
+  "p_M5": 0.043,
+  "p_M15": 0.0229,
+  "chi2_df4": 13.846347063421035,
+  "p_combined": 0.007801948976675347
+ },
+ "elapsed_s": 37.6
+}

@@ -490,3 +490,13 @@ Traceback (most recent call last):
     seg = np.asarray(closes[-win:], dtype=float)
                      ~~~~~~^^^^^^^
 TypeError: 'NoneType' object is not subscriptable
+Traceback (most recent call last):
+  File "C:\Users\user\.aurel\memory\projects\farms\live\regime_recorder.py", line 85, in <module>
+    main()
+  File "C:\Users\user\.aurel\memory\projects\farms\live\regime_recorder.py", line 67, in main
+    ge = er(gold_closes()) if True else None
+         ^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\.aurel\memory\projects\farms\live\regime_recorder.py", line 30, in er
+    seg = np.asarray(closes[-win:], dtype=float)
+                     ~~~~~~^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
