@@ -249,32 +249,37 @@ for lname, fn in LANES:
         return estimates(derive(rows2, bd2))
 
     real = drop_days(set(novdays))
-    # プラセボは 1 ドロー = 全推定量を一度に（5x 削減）
+    # ★修正: P-rand は**全日**から k 日を抽く（非11月から抽くと M15 で k=全非11月日数となり退化する）。
+    #   帰無「日は交換可能」の下では不偏、対立「11月が特別」の下では保守的（抽いた集合も11月を一部含むため）。
     rg = np.random.default_rng(SEED + 101)
     PR = {key: [] for key, _ in ESTS}
     for _ in range(B_PLACEBO):
-        ds = set(rg.choice(nondays, size=min(k, len(nondays)), replace=False).tolist())
+        ds = set(rg.choice(alldays, size=k, replace=False).tolist())
         e = drop_days(ds)
         for key, _ in ESTS:
             if np.isfinite(e[key][0]):
                 PR[key].append(abs(e[key][0] - base[key][0]))
+    # P-block: 連続 k 日。まず「11月を含まない窓」を探し、本数が足りなければ全窓にして**退化を明示**する。
     rg2 = np.random.default_rng(SEED + 202)
-    nb = max(1, len(alldays) - k)
-    starts = [i for i in range(nb)
-              if not any(alldays[j].startswith("2026-11") for j in range(i, min(i + k, len(alldays))))]
-    if not starts:
-        starts = list(range(nb))
+    nb = max(1, len(alldays) - k + 1)
+    starts_clean = [i for i in range(nb)
+                    if not any(alldays[j].startswith("2026-11") for j in range(i, min(i + k, len(alldays))))]
+    block_mode = "11月を含まない連続窓"
+    starts = starts_clean
+    if len(starts_clean) < 5:
+        starts = list(range(nb)); block_mode = "**退化: 11月を含まない窓が %d 本しか無い ⇒ 全窓（11月を含む）**" % len(starts_clean)
     PB = {key: [] for key, _ in ESTS}
-    for _ in range(min(B_PLACEBO, 400)):
-        i = int(rg2.choice(starts))
+    for i in starts if len(starts) <= 400 else rg2.choice(starts, 400, replace=True).tolist():
         e = drop_days(set(alldays[i:i + k]))
         for key, _ in ESTS:
             if np.isfinite(e[key][0]):
                 PB[key].append(abs(e[key][0] - base[key][0]))
+    say("**P-block の母数: %s（窓 %d 本・うち 11月非混入 %d 本）**" % (block_mode, len(starts), len(starts_clean)))
+    say("")
     say("### %s — 全 %d 日のうち 11 月 %d 日（%.0f%%）・残 %d 日" % (
         lname, len(alldays), k, 100.0 * k / max(1, len(alldays)), len(alldays) - k))
     say("")
-    say("| 推定量 | full | 11月除外 | Δρ(実) | P-rand \\|Δρ\\| p50 / p95 | 実の位置(%ile) | P-block \\|Δρ\\| p50 / p95 | 実の位置(%ile) | 判定 |")
+    say("| 推定量 | full | 11月除外 | Δρ(実) | P-rand \\|Δρ\\| p50 / p95 (uniq) | 実の位置(%ile) | P-block \\|Δρ\\| p50 / p95 (uniq) | 実の位置(%ile) | 判定 |")
     say("|---|---|---|---|---|---|---|---|---|")
     o = {}
     for key, lab in ESTS:
@@ -287,10 +292,13 @@ for lname, fn in LANES:
         vr = "**11月は特別**" if (np.isfinite(pct_r) and pct_r >= 95) else "普通の k 日と区別不能"
         if np.isfinite(pct_b) and pct_b >= 95 and not (np.isfinite(pct_r) and pct_r >= 95):
             vr = "block のみ特別"
-        say("| %s | %+.4f | %+.4f | %+.4f | %.4f / %.4f | **%.1f** | %.4f / %.4f | **%.1f** | %s |" % (
+        nur, nub = len(np.unique(np.round(pr, 6))), len(np.unique(np.round(pb, 6)))
+        if min(nur, nub) < 5:
+            vr = "**退化(uniq<5) ⇒ 判定不能**"
+        say("| %s | %+.4f | %+.4f | %+.4f | %.4f / %.4f (%d) | **%.1f** | %.4f / %.4f (%d) | **%.1f** | %s |" % (
             lab, base[key][0], real[key][0], dreal,
-            (np.percentile(pr, 50) if len(pr) else np.nan), (np.percentile(pr, 95) if len(pr) else np.nan), pct_r,
-            (np.percentile(pb, 50) if len(pb) else np.nan), (np.percentile(pb, 95) if len(pb) else np.nan), pct_b, vr))
+            (np.percentile(pr, 50) if len(pr) else np.nan), (np.percentile(pr, 95) if len(pr) else np.nan), nur, pct_r,
+            (np.percentile(pb, 50) if len(pb) else np.nan), (np.percentile(pb, 95) if len(pb) else np.nan), nub, pct_b, vr))
         o[key] = dict(full=base[key][0], nonov=real[key][0], delta=dreal,
                       prand_p50=(float(np.percentile(pr, 50)) if len(pr) else None),
                       prand_p95=(float(np.percentile(pr, 95)) if len(pr) else None), pct_rand=pct_r,
