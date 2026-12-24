@@ -4,8 +4,12 @@
   物差しはコックピットと同じ「正味R」(スプレッド時間帯中央値+手数料を控除・break_time順)。
   ① レンジ側(ER<0.12)の平均R: 2026-11-01以降の確定本で数え、100本到達時に平均R<0 なら触れた。
   ② 山からの落ち幅: 正味累積Rの最高値から現在までの落ち幅が -15R に届いたら触れた(想定DD-10.6R)。
+     ★2026-12-24 会長⭕️で**「型の診断」から「痛みの上限(資金管理)」に格付け直し**。
+       理由: 同じ校正を当てると何も壊れていなくても1年で触れる確率99.9%・この型は既に-17.51Rを経験済み
+       (11-28にAURELから申告・発火は12-20・決裁は12-24=根拠は発火より前/決裁は後であることを明記して残す)。
+       鳴った時: 記録と1行報告のみ。型の格付けには使わない。実弾が動いている期間だけその車線の新規発注を止める。
   ③ 大当たり頻度: 直近100本(確定・正味)のうち +2R以上の割合が 5% を切ったら触れた(基準10〜12%)。
-  どれか1つで「合わない」の検討に入る=レシピ変更でなく サイズ縮小/休止 の検討(会長GO必須)。
+  診断は ①③④ が持つ。どれか1つで「合わない」の検討に入る=レシピ変更でなく サイズ縮小/休止 の検討(会長GO必須)。
   出力: RESULTS_danger_gauge.md / danger_gauge.json(コックピット用)。
 
   R-06(2026-11-28 会長GO「goしてくれ」・事前固定) 4本目=「遅れの溜まり」:
@@ -147,22 +151,34 @@ def main():
           "state": ("触れた(%d本目)" % fired_at) if fired_at else
                    ("遅れ%.1f / 線%.0f(前向き%d本)" % (S, CUSUM_H, len(fwd)))}
 
-    any_hit = g1["hit"] or g2["hit"] or g3["hit"] or g4["hit"]
-    res = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "rule": "R-05 (2026-11-17 会長GO)",
+    # 2026-12-24 会長⭕️: ②(落ち幅)は「型の診断」から外し「痛みの上限(資金管理)」に格付け直した。
+    #   診断に入るのは ①③④ だけ。②は鳴っても記録のみ(実弾が動いている期間だけ新規発注停止)。
+    #   any_hit は従来どおり「4本のどれかが触れた」の意味のまま残す(読む側を黙って壊さないため)。
+    diag_hit = g1["hit"] or g3["hit"] or g4["hit"]
+    pain_cap_hit = g2["hit"]
+    any_hit = diag_hit or pain_cap_hit
+    res = {"generated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "rule": "R-05 (2026-11-17 会長GO) / ②は2026-12-24に痛みの上限へ格付け直し(会長⭕️)",
            "metric": "紙・再加速 正味R(コックピットと同じ)", "n_closed": len(tr),
-           "g1_chop_avg": g1, "g2_drawdown": g2, "g3_big_share": g3, "g4_cusum": g4, "any_hit": any_hit,
-           "action": "触れたら『合わない』の検討(サイズ縮小/休止・会長GO)。レシピは変えない。"}
+           "g1_chop_avg": g1, "g2_drawdown": g2, "g3_big_share": g3, "g4_cusum": g4,
+           "any_hit": any_hit, "diag_hit": diag_hit, "pain_cap_hit": pain_cap_hit,
+           "action": "①③④に触れたら『合わない』の検討(サイズ縮小/休止・会長GO)。②は痛みの上限=記録のみ(実弾が動いている期間はその車線の新規発注停止)。どちらもレシピは変えない。"}
     json.dump(res, open(OUT_JS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     md = "# 危ない判定 R-05+R-06(紙・再加速 正味R) %s\n\n" % res["generated"]
     md += "確定%d本・正味累積%+.2fR(最高%+.2fR)\n" % (len(tr), cum, peak)
     md += "  ① レンジ側(ER<0.12・%s以降)平均R: n=%d/%d 平均%s → %s%s\n" % (
         CHOP_SINCE, g1["n"], CHOP_N, ("%+.3f" % chop_avg) if chop_avg is not None else "n/a", g1["state"],
         (" (ラベル未付与%d本)" % unl) if unl else "")
-    md += "  ② 山からの落ち幅: %+.2fR(線 %.0fR) → %s\n" % (dd_now, DD_LIMIT, g2["state"])
+    md += "  ② 山からの落ち幅【痛みの上限・診断ではない(2026-12-24 会長⭕️)】: %+.2fR(線 %.0fR) → %s\n" % (dd_now, DD_LIMIT, g2["state"])
     md += "  ③ 直近%d本の+2R以上: %d本=%s → %s\n" % (len(last), big, ("%.0f%%" % (100 * share)) if share is not None else "n/a", g3["state"])
     md += "  ④ 遅れの溜まり(R-06・%s以降を0から): %.1f(線 %.0f) → %s\n" % (
         CUSUM_SINCE, g4["S"], CUSUM_H, g4["state"])
-    md += "  判定: %s\n" % ("★どれかが触れた → 『合わない』の検討へ(サイズ縮小/休止・会長GO)" if any_hit else "4本とも触れていない → 継続(レシピ不変)")
+    if diag_hit:
+        verdict = "★診断の線(①③④)が触れた → 『合わない』の検討へ(サイズ縮小/休止・会長GO)"
+    elif pain_cap_hit:
+        verdict = "②(痛みの上限)のみ触れた → 記録のみ。型の判定には使わない。実弾が動いている期間はその車線の新規発注を止める(今は実弾停止中=記録のみ)"
+    else:
+        verdict = "4本とも触れていない → 継続(レシピ不変)"
+    md += "  判定: %s\n" % verdict
     open(OUT_MD, "w", encoding="utf-8").write(md)
     print(md)
 
