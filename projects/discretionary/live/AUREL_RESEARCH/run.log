@@ -3506,3 +3506,33 @@ H0 世界を **5 日ブロック**で作ると標準検定の実現サイズが 
 **書込（すべて AUREL_RESEARCH 配下・読取のみ・新規 scan ゼロ・MT5 非接続・発注ゼロ・稼働中の執行機とサーバに無接触・`PROMOTED.md` 無変更＝昇格候補ゼロ）**: `data/c140_prereg.md` / `scripts/c140_regime_scan.py` / `data/c140_regime_scan.json` / `findings/2026-12-24.md`（1エントリ追記）/ `backlog.md` / `DATA_MAP.md`。H184 は rf139 の算術補正で実験不要として閉じ、次の筆頭は **H193（外部観測量でレジーム位置を事前固定すれば必要予算が半減する＝D2 を検証可能にする唯一の安い道）**。
 2026/12/24 18:46:10.52 done
 ========== 2026/12/25  0:30:01.75 cycle start ==========
+Cycle complete. One entry landed in `AUREL_RESEARCH/findings/2026-12-25.md` with real numbers, no placeholders.
+
+## What ran (19.4 s total, read-only, no new scan)
+
+Per the `.running` lane rules I read CHARTER → DIRECTIVE → DATA_MAP first. c140 left an **exploration debt**, and its top backlog item **H193** ordered me to spend the first 10 seconds checking whether `data/macro/*.csv` covers the live window. I did — and it killed H193:
+
+| file | actual end | live-window coverage (2026-09-24→12-24) |
+|---|---|---|
+| `DTWEXBGS` / `DGS10` / `VIXCLS` / `DFII10` | 2026-10-30 … 11-03 | ~36–39% |
+| **`XAU_m5_close.npz` / `XAU_m5_ohlc.npz`** | **2026-06-30 23:55** | **zero days** |
+
+DATA_MAP §G claimed the M5 npz needed extending "from 2026-11-06" — that was wrong; it ends 2026-06-30. **"Cut live days into volatility regimes with M5 realized vol" has never been run here and currently cannot be.** Logged as needs data (AUREL main builds it offline).
+
+So I re-registered the question as **H194** on ledger-internal, detection-time labels (`data/c141_prereg.md`, written before any analysis code), G0 gate PASS (M5 584/71, M15 186/39, same freeze as c139/rf139/c140).
+
+## Result: H194 = null, nothing promoted
+
+- **My pre-registered direction failed.** L1 (day's mean `atr14`, declared positive) came back **ρ = −0.0932, one-sided p = 0.782**; strictly ex-ante L4 (prior day) null in both lanes. No ex-ante volatility label locates the edge → the naive reading of D2 ("edge lives on volatile days") gets zero support from this ledger.
+- The only Bonferroni HIT (M5 L2 = detection count, ρ = −0.3112, p = 0.0089) **did not survive my own in-cycle attack**: divide by trade count and M5 dies (p = 0.194) while M15 only lives in the mean (p = 0.0057) — the lanes split on *which representation* carries it. P2 MISS, P3 0.425/0.142, so the pre-fixed wording rule forbids claiming it.
+- Two of my three pre-registered attacks **missed** (A1: no drift-shadow, 7/7; A2: L2's days avoid November and c140's post-hoc window) — recorded as survived.
+
+## The hard facts worth keeping
+
+1. **Within-day ordering does not decay**: ρ(ORD, R) = +0.0089 / +0.1085; the day's *first* entry is the **worst** (−0.091), the 341 trades at ORD ≥ 5 the best (+0.102). That contradicts a common intuition — flagged as post-hoc, queued as H195 with clock stratification.
+2. Detection count ≈ entered count (ρ = 0.958/0.918), conversion rate flat → "wall clutter blocks fills" is false.
+3. **Methodology 475**: an MDE measured under the wrong alternative is neither bound. My A3 said c=1.119 < MDE80 2.5 "undecidable" while the rank statistic rejected at p=0.0089. A3's numbers are marked quote-forbidden.
+4. **Methodology 474**: P2's "best label" rule didn't bind to P1's winner, producing a mechanical MISS — third occurrence of that same pass/fail design flaw, so it's structural, not bad luck.
+
+Backlog and DATA_MAP updated; `PROMOTED.md` untouched (still empty — the prototype remains strongest). Exploration debt back to 0, so the next cycle may go deepening.
+2026/12/25  0:42:51.13 done
