@@ -1884,3 +1884,15 @@
 {"kind": "update", "target": "TF-0250", "logged_at": "2026-12-24 21:30:29", "mfe_R": 5.46, "mae_R": 0.25, "hold_bars": 36}
 {"kind": "update", "target": "TF-0252", "logged_at": "2026-12-24 21:30:29", "mfe_R": 3.08, "mae_R": 0.32, "hold_bars": 32}
 {"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 21:35:04", "mfe_R": 4.4, "mae_R": 0.17, "hold_bars": 100}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 21:40:10", "mfe_R": 4.4, "mae_R": 0.17, "hold_bars": 101}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 21:45:15", "mfe_R": 4.4, "mae_R": 0.17, "hold_bars": 102}
+{"kind": "update", "target": "TF-0250", "logged_at": "2026-12-24 21:45:15", "mfe_R": 5.46, "mae_R": 0.25, "hold_bars": 37}
+{"kind": "update", "target": "TF-0252", "logged_at": "2026-12-24 21:45:15", "mfe_R": 3.08, "mae_R": 0.32, "hold_bars": 33}
+{"kind": "update", "target": "TF-0251", "logged_at": "2026-12-24 21:50:20", "mfe_R": 4.4, "mae_R": 0.17, "hold_bars": 103}
+{"id": "TF-0257", "kind": "tf", "tf": 15, "logged_at": "2026-12-24 21:50:20", "btime": 1797409800, "bjst": "2026-12-16 17:30", "dir": -1, "side": "SELL", "wall": 3669.24, "width": 57.36, "zone": "中立", "status": "break"}
+{"id": "TF-0258", "kind": "tf", "tf": 15, "logged_at": "2026-12-24 21:50:20", "btime": 1797412500, "bjst": "2026-12-16 18:15", "dir": -1, "side": "SELL", "wall": 3659.81, "width": 66.79, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0257", "logged_at": "2026-12-24 21:50:20", "status": "retest", "rtime": 1797410700, "rjst": "2026-12-16 17:45", "rlo": 3663.36, "rhi": 3668.77}
+{"kind": "update", "target": "TF-0257", "logged_at": "2026-12-24 21:50:20", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3662.67, "sl": 3668.97, "tp": 3611.88, "risk": 6.3, "entry_time": 1797412500, "entry_jst": "2026-12-16 18:15", "rr": 8.06}
+{"kind": "update", "target": "TF-0257", "logged_at": "2026-12-24 21:50:20", "status": "closed", "exit": 3668.97, "exit_reason": "SL", "exit_time": 1797415200, "exit_jst": "2026-12-16 19:00", "hold_bars": 4, "mfe_R": 2.31, "mae_R": 1.1, "R": -1.0, "netR": -1.089}
+{"kind": "update", "target": "TF-0258", "logged_at": "2026-12-24 21:50:20", "status": "retest", "rtime": 1797413400, "rjst": "2026-12-16 18:30", "rlo": 3655.35, "rhi": 3666.84}
+{"kind": "update", "target": "TF-0258", "logged_at": "2026-12-24 21:50:20", "status": "no_resume"}
