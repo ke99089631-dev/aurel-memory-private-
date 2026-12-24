@@ -674,15 +674,13 @@ def build_ai_stats(since_epoch=None):
                 "jst_hour": r.get("jst_hour"), "exit_reason": ra.get("exit_reason")}
         rn, _, _ = _net_R(fake, cm)
         re_net.append({"id": r["id"], "R": rn, "bt": bt, "kind": r.get("wall_kind")})
-        # 2つ避け: ブレイク時ER>=0.12 は外す(ERが無い本は撃つ=実装どおり) かつ 予定の利幅÷損切り幅 >= 1.0
+        # トレンド避け: ブレイク時ER>=0.12 は外す(ERが無い本は撃つ=実装どおり)。
+        # ★2026-12-24 会長⭕️で「悪い賭けを抜く(R-08)」をこの表示から外した(12-20に不合格確定・無効の棚)。
         er = (_lab.get(r["id"]) or {}).get("er")
         if er is not None and float(er) >= 0.12:
             continue
-        e, s_, tp = ra.get("entry"), ra.get("sl"), ra.get("tp")
-        if not (e and s_ and tp):
-            continue
-        risk = abs(float(e) - float(s_))
-        if risk <= 0 or abs(float(tp) - float(e)) / risk < 1.0:
+        e, s_ = ra.get("entry"), ra.get("sl")
+        if not (e and s_) or abs(float(e) - float(s_)) <= 0:
             continue
         re_net_g.append({"id": r["id"], "R": rn, "bt": bt, "kind": r.get("wall_kind")})
     out["reaccel"] = _r_stats(re_net); out["reaccel_gross"] = _r_stats(re_gross)
@@ -947,8 +945,13 @@ def build_setups(tick=None):
     reaccel = [r["reaccel"] for r in recs if (r.get("reaccel") or {}).get("status") == "closed"]
     # ★2026-12-02 会長GO「2つを避けた設定の成績を再加速の横に置きたい」
     #   トレンド避け(R-01・11-16採用): ブレイク時ER>=0.12 は撃たない。ERが無い本は撃つ(実装どおり)。
-    #   悪い賭けを抜く(R-08・12-01の発見・前向き判定はまだ): 予定の利幅 ÷ 損切り幅 < 1.0 は撃たない。
     #   数字は隣と同じ土俵(gross)。コストを入れた版は日次レポート RESULTS_combo_gate.md。
+    # ★2026-12-24 会長⭕️「表示をトレンド避けだけに差し替える」:
+    #   同居させていた「悪い賭けを抜く(R-08・予定の利幅÷損切り幅<1.0は撃たない)」を**表示から外した**。
+    #   理由=R-08は12-20に不合格が確定してB(無効)の棚へ移したのに、画面には毎日出続けていた。
+    #   前向きの窓(12-01〜159本)で測ると R-08 側は -0.097R で、2つ避けの伸びを打ち消していた
+    #   (検算 avoid_compare.py / RESULTS_avoid_compare.md)。キー名 reaccel_gated は読む側を
+    #   黙って壊さないため変えない。中身が「トレンド避けだけ」になった点は表示文言で示す。
     _lab = _load_regime_labels()
     _gated = []
     for r in recs:
@@ -958,11 +961,8 @@ def build_setups(tick=None):
         er = (_lab.get(r.get("id")) or {}).get("er")
         if er is not None and float(er) >= 0.12:
             continue
-        e, s_, tp = ra.get("entry"), ra.get("sl"), ra.get("tp")
-        if not (e and s_ and tp):
-            continue
-        risk = abs(float(e) - float(s_))
-        if risk <= 0 or abs(float(tp) - float(e)) / risk < 1.0:
+        e, s_ = ra.get("entry"), ra.get("sl")
+        if not (e and s_) or abs(float(e) - float(s_)) <= 0:
             continue
         _gated.append(ra)
     linked = [s for s in recs if s.get("chairman")]

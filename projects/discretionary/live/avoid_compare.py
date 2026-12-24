@@ -66,6 +66,35 @@ def block(P, title, df, note=""):
     P("")
 
 
+def dd_of(s):
+    """山からの最大の落ち幅(正味Rの累積)。"""
+    c = np.cumsum(np.asarray(s, float))
+    return float(np.min(c - np.maximum.accumulate(np.maximum(c, 0)))) if len(c) else 0.0
+
+
+def totals(P, df):
+    """トレンド避けだけの『合計成績』(2026-12-24 会長の質問)。"""
+    P("## トレンド避けだけ — 合計成績（今の記録のまま）")
+    P("")
+    P("| 窓 | 撃った本数 | 合計R | 1本あたり | 勝率 | 山からの最大の落ち幅 | 全部撃ちの合計R | 差 |")
+    P("|---|---|---|---|---|---|---|---|")
+    wins = [("全期間（発見窓を含む）", df),
+            ("採用後だけ（2026-11-16 17時〜）", df[df["ts"] >= ADOPT]),
+            ("12-01〜（R-08と同じ前向き窓）", df[df["ts"] >= R08_START])]
+    for name, d in wins:
+        if len(d) == 0:
+            continue
+        v = variants(d)
+        g = v["トレンド避けだけ"]["real"]
+        b = v["全部撃つ（今のやり方）"]["real"]
+        P("| %s | %d | **%+.1f** | %+.3f | %.0f%% | %+.1fR | %+.1f | %+.1f |"
+          % (name, len(g), g.sum(), g.mean(), 100 * (g > 0).mean(), dd_of(g), b.sum(), g.sum() - b.sum()))
+    P("")
+    cut = " / ".join("%s %d本" % (n, len(d) - len(variants(d)["トレンド避けだけ"])) for n, d in wins if len(d))
+    P("※ 外した本数: %s。**直近の窓の差はごく少数の本で出来ている＝本数としては未証明**。" % cut)
+    P("")
+
+
 def main():
     df = gs.build()
     L = []
@@ -82,6 +111,7 @@ def main():
     P("2. **全期間の数字は条件を見つけた窓を含む＝優位の証拠にならない。** 前向きだけを見る。")
     P("3. ここは点数(R)。**採用の最終判定は金額**（2026-12-18 会長⭕️）。点数が良くても金額で勝つとは限らない。")
     P("")
+    totals(P, df)
     block(P, "全期間（発見窓を含む・証拠にはならない）", df)
     block(P, "トレンド避けの採用後だけ（2026-11-16 17時〜）", df[df["ts"] >= ADOPT],
           "※ R-08 はこの窓では前向きではない（12-01に事前固定）＝混ざっている。")
