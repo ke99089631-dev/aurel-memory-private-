@@ -1955,3 +1955,4 @@
 {"kind": "update", "target": "TF-0261", "logged_at": "2026-12-25 02:45:09", "status": "retest", "rtime": 1797428100, "rjst": "2026-12-16 22:35", "rlo": 3625.38, "rhi": 3631.82}
 {"kind": "update", "target": "TF-0261", "logged_at": "2026-12-25 02:45:09", "status": "no_resume"}
 {"kind": "update", "target": "TF-0250", "logged_at": "2026-12-25 02:45:09", "mfe_R": 5.46, "mae_R": 0.6, "hold_bars": 57}
+{"kind": "update", "target": "TF-0250", "logged_at": "2026-12-25 03:00:28", "mfe_R": 5.46, "mae_R": 0.78, "hold_bars": 58}
