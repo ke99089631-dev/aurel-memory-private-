@@ -1504,3 +1504,5 @@
 {"kind": "update", "target": "TF-0241", "logged_at": "2026-12-24 08:45:21", "mfe_R": 1.76, "mae_R": 0.0, "hold_bars": 7}
 {"kind": "update", "target": "TF-0243", "logged_at": "2026-12-24 08:45:21", "mfe_R": 1.08, "mae_R": 0.68, "hold_bars": 4}
 {"kind": "update", "target": "TF-0245", "logged_at": "2026-12-24 08:45:21", "status": "no_resume"}
+{"kind": "update", "target": "TF-0241", "logged_at": "2026-12-24 09:00:06", "mfe_R": 1.76, "mae_R": 0.75, "hold_bars": 8}
+{"kind": "update", "target": "TF-0243", "logged_at": "2026-12-24 09:00:06", "status": "closed", "exit": 3619.79, "exit_reason": "SL", "exit_time": 1798069500, "exit_jst": "2026-12-24 08:45", "hold_bars": 5, "mfe_R": 1.08, "mae_R": 1.85, "R": -1.0, "netR": -1.123}
