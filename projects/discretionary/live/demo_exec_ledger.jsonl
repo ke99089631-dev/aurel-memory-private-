@@ -228,3 +228,4 @@
 {"kind": "live", "sid": "T2-1798068900", "side": "BUY", "lot": 0.01, "mode": "touch2sb", "wall_kind": "outer_sb", "v1_keep": null, "sl": 3607.17, "tp": 3675.468, "entry_ref": 3624.21, "retcode": 10009, "deal": 57139870, "order": 63745320, "fill_price": 3624.37, "ok": true, "logged_at": "2026-12-24 08:40:17"}
 {"kind": "observe", "sid": "S-0870", "side": "BUY", "wall_kind": "outer", "mode": "reaccel", "sl": 3617.794, "tp": 3633.053, "entry_ref": 3623.16, "logged_at": "2026-12-24 11:05:28"}
 {"kind": "observe", "sid": "S-0871", "side": "BUY", "wall_kind": "outer", "mode": "reaccel", "sl": 3619.409, "tp": 3651.052, "entry_ref": 3629.2, "logged_at": "2026-12-24 12:20:24"}
+{"kind": "skip", "sid": "S-0872", "side": "BUY", "mode": "reaccel", "sl": 3635.829, "tp": 3652.84, "entry_ref": 3641.98, "age_known_s": 317, "age_raw_s": 617, "why": "発火が古い>180s (分かってから317s)", "logged_at": "2026-12-24 14:10:17"}
