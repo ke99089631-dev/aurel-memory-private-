@@ -1,0 +1,55 @@
+{
+ "freeze": "2026-12-24 12:30:00",
+ "seed": 20261227,
+ "B": 200000,
+ "prereg": "data/rf142_prereg.md",
+ "purpose": "rf142a RF1 の MC 誤差を潰す（自己反証）",
+ "per_lane": {
+  "M5": {
+   "obs_full": 0.09893095167843764,
+   "K": 71,
+   "n": 584,
+   "p_cond": 0.045545,
+   "n_cond": 9109,
+   "A2_pair_agree": 0.7733011307498079,
+   "A2_pair_se": 0.0043869597371167645,
+   "P2_pair_agree": 0.9780436930508288,
+   "P2_pair_se": 0.0015354066745328113,
+   "three_cell_agree": 0.7733011307498079
+  },
+  "M15": {
+   "obs_full": 0.2150240954902282,
+   "K": 39,
+   "n": 186,
+   "p_cond": 0.022635,
+   "n_cond": 4527,
+   "A2_pair_agree": 0.6609233487961123,
+   "A2_pair_se": 0.0070358932682829615,
+   "P2_pair_agree": 0.9169427877181356,
+   "P2_pair_se": 0.0041016117390515775,
+   "three_cell_agree": 0.6609233487961123
+  }
+ },
+ "factored_6cell": 0.25554638648149164,
+ "direct_6cell": 0.25980392156862747,
+ "direct_6cell_se": 0.030703024369310914,
+ "n_cond_both": 204,
+ "factored_4cell_A2": 0.25554638648149164,
+ "factored_4cell_isoos": 0.44840505520808377,
+ "direct_10cell": 0.24509803921568626,
+ "lane_sign_agree": 0.497325,
+ "bits": {
+  "naive_6cell_bits": 5.0,
+  "actual_6cell_bits": 1.9683429036356819,
+  "naive_4cell_isoos_bits": 3.0,
+  "actual_4cell_isoos_bits": 1.1571255520639991,
+  "lane_agreement_bits": 1.0077391391750554
+ },
+ "naive_6cell": 0.03125,
+ "overstatement_factored": 8.177484367407732,
+ "B1_factored": false,
+ "B1_direct": false,
+ "rf142a_direct_was": 0.4783,
+ "rf142a_n_cond_was": 23,
+ "elapsed_s": 8.0
+}
