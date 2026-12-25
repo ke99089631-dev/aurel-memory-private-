@@ -3593,3 +3593,25 @@ Also registered a hygiene fact: that npz is **calendar-padded** (687/858 Saturda
 Written: findings entry appended to `findings/2026-12-25.md`, plus `backlog.md` (H203–H207) and `DATA_MAP.md` §3-c143. **No promotion candidate; `PROMOTED.md` untouched** — and by the pre-registered usage restriction, even a firing calendar label may only touch exits/sizing, never entries. 16y window used strictly for structural nulls, never for R/edge (D2). Read-only throughout; executors, live server, prop and secrets untouched.
 2026/12/25 12:45:12.85 done
 ========== 2026/12/25 18:30:01.52 cycle start ==========
+Cycle complete — **c144**, deepening track, H198. All writes under `AUREL_RESEARCH/`; nothing in production touched; no promotion (`PROMOTED.md` stays empty).
+
+## What I ran
+
+Pre-registered `data/c144_prereg.md` **before** writing any code, then ran two scripts synchronously on the existing ledgers — no new scan, no cache build. Total runtime **16.8 s**.
+
+**H198** (top backlog item): c142 found `R` is a mass-point distribution (68.2% of M5 trades exactly −1.0) and concluded "rank statistics on `R` are a disguised SL-rate test". A probe confirmed the exact identity `exit_reason=SL ⇔ R = −1.0` (398/398, 113/113), so `R = −1·1{SL} + (1−1{SL})·W` decomposes cleanly. Pre-registered 6 tests (binary / clock-controlled / magnitude × M5 / M15), within-day permutation null, B=20000, Bonferroni α=0.0167.
+
+## Result: H198 = null
+
+**P1 HIT (M15 only, p=0.0083) / P2 PASS / P3 PASS / P4 PASS / P5 MISS (M5)** → claim rule not met.
+
+The real yield is that the **premise** got refuted, not the hypothesis. In M5 the composite `R` is the *strongest* instrument (z = **+2.024**) — beating both the binary channel (−1.770) and the magnitude channel (+1.212), with both channels pointing the same way. So "`R` is a disguised SL-rate test" is **false for M5** and only true for M15 (binary −2.597 > R +2.249 ≫ magnitude −0.586). The two lanes disagree about where the signal lives — which is itself the signature of noise.
+
+## Strongest counter-argument (§5, run in code)
+
+My pre-registered placebo **beat my own hypothesis**: `ORD × spread_pt` gave z=+2.392 in M5, 1.35× the binary channel. I chased it in `c144b` and killed it — the placebo collapses under clock control (+0.1238 → +0.0514, p=0.53; it's just end-of-session spread widening, 0.154 → 0.177 pt), and `spread → SL` is −0.034, so no mediation path exists. Separately, **A0 (hold-mediation) turned out structurally undecidable**: shrink was 0.497 in M15 where `rho(hold,SL) = −0.0022` — i.e. no path at all — proving the shrink was resolution loss from double-centering, calibrated against a random-4-strata control at 0.956 ± 0.538.
+
+Honest limits logged: `obs/MDE80` = **0.545 / 0.809**, so "null" means *undecidable at this sample size*, not *no effect*. M5 would need ~240 trading days (unreachable); M15 ~60 (self-resolves early 2027).
+
+Three permanent methodology entries (482–484), including closing the open item from 476: **q-injection gives a non-degenerate power curve for binary responses** where δ-injection diverges (canary q=0 → 0.020 ≈ α). DATA_MAP gained a response-space map, including a hygiene finding — **`spread_pt` is written in M5 but absent in M15 (1/186)**, so execution confounds can't be ruled out in M15 at all. Exploration debt is +1; next cycle should go exploratory.
+2026/12/25 18:40:30.72 done
