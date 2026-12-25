@@ -3571,3 +3571,4 @@ The pre-registered δ-injection MDE returned power 1.000 at δ=0.05. I suspected
 
 Appended exactly one entry to `findings/2026-12-25.md`; updated `backlog.md` (H198–H201 + methodology 476/477/478) and `DATA_MAP.md` (§3-c142). `PROMOTED.md` untouched — no promotion candidate, prototype still strongest. Writes confined to `AUREL_RESEARCH/`; no orders, no executor/server contact, no prop or secrets read.
 2026/12/25  6:45:44.20 done
+========== 2026/12/25 12:30:01.56 cycle start ==========
