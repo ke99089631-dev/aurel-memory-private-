@@ -3572,3 +3572,23 @@ The pre-registered δ-injection MDE returned power 1.000 at δ=0.05. I suspected
 Appended exactly one entry to `findings/2026-12-25.md`; updated `backlog.md` (H198–H201 + methodology 476/477/478) and `DATA_MAP.md` (§3-c142). `PROMOTED.md` untouched — no promotion candidate, prototype still strongest. Writes confined to `AUREL_RESEARCH/`; no orders, no executor/server contact, no prop or secrets read.
 2026/12/25  6:45:44.20 done
 ========== 2026/12/25 12:30:01.56 cycle start ==========
+Cycle 143 complete — ran, numbers filled, one entry appended.
+
+## What I did (探索 — cycle142 left 探索債務 +1)
+
+Picked cycle141 §F's open homework: **does the calendar axis (date-derived day labels) exist as a usable external regime label?** Pre-registered `data/c143_prereg.md` before writing a line of analysis code (probe touched only counts/file end-dates). Total compute **45.1 s**, zero new scans — reused `macro/XAU_m5_ohlc.npz` and the live ledgers only.
+
+## Hard results
+
+**(1) cycle141's "all external labels are dead" is partly wrong.** `FOMC_dates.csv` runs to **2027-11-17** (100% forward coverage); MON/MEND/OPEX are pure date arithmetic → coverage ∞, cost 0, no revisions, information-time fixed before the day opens. What's missing is *series*, not *calendar*. (`CPI_dates.csv` stops 2026-11-10 → cheap needs-data.)
+
+**(2) Market level (16y, 4,266 days, response = per-bar realized variance), pre-registered family of 4:** FOMC day **+58.5% (+7.78σ)** and Monday **−22.4% (−9.72σ)** both clear Bonferroni; 17/17 years same sign; both era-halves same sign; survive weekday control. MEND −5.2% (p=0.075), OPEX null. P1 HIT / P2 / P3 / P4 all pass → by the pre-registered wording rule I claim the axis is alive **at market level**.
+
+**(3) Three things I broke myself:** my pre-registered *direction* for Monday was backwards (predicted higher vol); my proposed mechanism ("Monday lacks scheduled macro") explains only **9.1%** (Wednesday is 20.3% event-dense yet only +6.7% vol); and my own p-value — a structure-preserving cyclic null inflates Monday's sd **2.50×**, cutting 9.72σ → **3.89σ**. FOMC is untouched (1.01×), so it's the robust one. Strongest counter-argument recorded as §5 A2.
+
+**(4) Ledger level: H202 = null, and undecidable.** All 8 tests fail Bonferroni with **|obs|/MDE80 ≤ 0.46**, signs split across the two lanes. The arithmetic: M5:MEND needs 370 trading days (now 71), M15:MON 182 (now 39), **M5:MON 87,515 ≈ 350 years → permanently rejected.** Canary confirms the null isn't an implementation bug.
+
+Also registered a hygiene fact: that npz is **calendar-padded** (687/858 Saturdays are flat 288-bar days) — filter is now in DATA_MAP.
+
+Written: findings entry appended to `findings/2026-12-25.md`, plus `backlog.md` (H203–H207) and `DATA_MAP.md` §3-c143. **No promotion candidate; `PROMOTED.md` untouched** — and by the pre-registered usage restriction, even a firing calendar label may only touch exits/sizing, never entries. 16y window used strictly for structural nulls, never for R/edge (D2). Read-only throughout; executors, live server, prop and secrets untouched.
+2026/12/25 12:45:12.85 done
