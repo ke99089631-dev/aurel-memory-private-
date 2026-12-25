@@ -1,0 +1,69 @@
+{
+ "freeze": "2026-12-24 12:30:00",
+ "seed": 777144,
+ "NDRAW": 20000,
+ "NCTRL": 400,
+ "RF3_sign_agreement_calibration": {
+  "n_partitions": 16,
+  "P_all_same_sign_under_null": 0.0354,
+  "P_all_same_sign_given_both_globals_negative": 0.06967378171566653,
+  "n_draws_both_globals_negative": 4966,
+  "P_all_same_sign_given_globals_as_large_as_observed": 0.1111111111111111,
+  "n_draws_globals_as_large": 9,
+  "naive_reading_2pow_minus_15": 3.0517578125e-05,
+  "observed_agreement": "16/16 (c144 §4)",
+  "note": "16 区画はすべて日単位の入れ子部分集合。日内中心化は共通なので独立証拠ではない。"
+ },
+ "_spread_lane": {},
+ "RF4_clock_control": {
+  "M5": {
+   "a_T2b_vs_random_groups": {
+    "T1b": -0.088317886163209,
+    "T2b_clock": -0.05715669136855814,
+    "shrink_obs": 0.6471700563907764,
+    "shrink_random_mean": 0.2050146714247176,
+    "shrink_random_sd": 0.14880599211449844,
+    "shrink_random_q": [
+     0.017727292217763882,
+     0.18053684817651514,
+     0.5523473381140406
+    ],
+    "z_of_obs_vs_control": 2.9713547061051364,
+    "clock_explains_claim_supported": false
+   }
+  },
+  "M15": {
+   "a_T2b_vs_random_groups": {
+    "T1b": -0.24536952768189232,
+    "T2b_clock": -0.10827168639880781,
+    "shrink_obs": 0.4412597090669544,
+    "shrink_random_mean": 0.4411019098847317,
+    "shrink_random_sd": 0.18907748792379775,
+    "shrink_random_q": [
+     0.07668156287313373,
+     0.4498713689209818,
+     0.790801633743806
+    ],
+    "z_of_obs_vs_control": 0.000834574141826402,
+    "clock_explains_claim_supported": false
+   }
+  }
+ },
+ "RF4_A3_clock_shadow_control_M5": {
+  "ORD_spread_withinday": 0.12384270062418087,
+  "ORD_spread_day_x_clockbin": 0.051380538845379665,
+  "shrink_obs": 0.4148854844606592,
+  "c144_reported_shrink": 0.415,
+  "shrink_random_mean": 1.01297762376727,
+  "shrink_random_sd": 0.44407756472652093,
+  "shrink_random_q": [
+   0.19808916305876503,
+   1.01566511614591,
+   1.9467582410783477
+  ],
+  "z_of_obs_vs_control": -1.3468190848032093,
+  "clock_shadow_claim_supported": false,
+  "n": 584
+ },
+ "elapsed_s": 12.3
+}
