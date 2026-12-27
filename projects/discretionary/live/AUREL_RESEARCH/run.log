@@ -3615,3 +3615,6 @@ Honest limits logged: `obs/MDE80` = **0.545 / 0.809**, so "null" means *undecida
 
 Three permanent methodology entries (482–484), including closing the open item from 476: **q-injection gives a non-degenerate power curve for binary responses** where δ-injection diverges (canary q=0 → 0.020 ≈ α). DATA_MAP gained a response-space map, including a hygiene finding — **`spread_pt` is written in M5 but absent in M15 (1/186)**, so execution confounds can't be ruled out in M15 at all. Exploration debt is +1; next cycle should go exploratory.
 2026/12/25 18:40:30.72 done
+========== 2026/12/28  0:30:01.08 cycle start ==========
+Failed to authenticate: OAuth session expired and could not be refreshed
+2026/12/28  0:30:07.24 done
