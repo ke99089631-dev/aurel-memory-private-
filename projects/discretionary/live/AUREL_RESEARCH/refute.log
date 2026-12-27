@@ -4039,3 +4039,6 @@ c141 唯一の Bonferroni 通過（M5 `L2`, p=0.0089 → 本レーン 0.0077）�
 
 読取のみ・発注ゼロ・新規 scan ゼロ。書込は `AUREL_RESEARCH/`（findings 追記 + scripts 4 本 + data 5 本）のみです。
 2026/12/25 21:47:52.81 done
+========== 2026/12/28  3:30:01.15 refute start ==========
+Failed to authenticate: OAuth session expired and could not be refreshed
+2026/12/28  3:30:05.57 done
