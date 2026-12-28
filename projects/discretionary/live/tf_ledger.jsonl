@@ -1966,3 +1966,4 @@
 {"kind": "update", "target": "TF-0262", "logged_at": "2026-12-28 09:45:20", "status": "retest", "rtime": 1797438300, "rjst": "2026-12-17 01:25", "rlo": 3616.1, "rhi": 3618.84}
 {"kind": "update", "target": "TF-0262", "logged_at": "2026-12-28 09:45:20", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3615.25, "sl": 3619.04, "tp": 3507.4, "risk": 3.79, "entry_time": 1797438900, "entry_jst": "2026-12-17 01:35", "rr": 28.46}
 {"kind": "update", "target": "TF-0262", "logged_at": "2026-12-28 09:45:20", "status": "closed", "exit": 3619.04, "exit_reason": "SL", "exit_time": 1797439200, "exit_jst": "2026-12-17 01:40", "hold_bars": 2, "mfe_R": 0.45, "mae_R": 1.24, "R": -1.0, "netR": -1.148}
+{"id": "TF-0263", "kind": "tf", "tf": 5, "logged_at": "2026-12-28 11:35:24", "btime": 1798425000, "bjst": "2026-12-28 11:30", "dir": -1, "side": "SELL", "wall": 3606.27, "width": 56.18, "zone": "本物帯", "status": "break"}
