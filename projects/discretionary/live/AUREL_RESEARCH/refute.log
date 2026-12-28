@@ -4042,3 +4042,6 @@ c141 唯一の Bonferroni 通過（M5 `L2`, p=0.0089 → 本レーン 0.0077）�
 ========== 2026/12/28  3:30:01.15 refute start ==========
 Failed to authenticate: OAuth session expired and could not be refreshed
 2026/12/28  3:30:05.57 done
+========== 2026/12/28  9:30:01.91 refute start ==========
+Failed to authenticate: OAuth session expired and could not be refreshed
+2026/12/28  9:30:06.57 done
