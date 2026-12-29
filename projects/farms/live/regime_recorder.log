@@ -1149,3 +1149,4 @@ TypeError: 'NoneType' object is not subscriptable
 [regime] 2026-12-29T13:49:09 金ER=0.0002(chop) US100ER=0.0506(chop)
 [regime] 2026-12-29T14:19:09 金ER=0.0001(chop) US100ER=0.0482(chop)
 [regime] 2026-12-29T14:49:08 金ER=0.0138(chop) US100ER=0.0456(chop)
+[regime] 2026-12-29T15:19:08 金ER=0.0408(chop) US100ER=0.018(chop)
