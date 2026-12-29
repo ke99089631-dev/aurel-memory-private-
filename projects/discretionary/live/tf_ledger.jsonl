@@ -2043,3 +2043,4 @@
 {"id": "TF-0283", "kind": "tf", "tf": 5, "logged_at": "2026-12-30 01:50:14", "btime": 1797585300, "bjst": "2026-12-18 18:15", "dir": -1, "side": "SELL", "wall": 3651.41, "width": 67.74, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0283", "logged_at": "2026-12-30 01:50:14", "status": "retest", "rtime": 1797585600, "rjst": "2026-12-18 18:20", "rlo": 3647.98, "rhi": 3654.33}
 {"kind": "update", "target": "TF-0283", "logged_at": "2026-12-30 01:50:14", "status": "no_resume"}
+{"kind": "update", "target": "TF-0278", "logged_at": "2026-12-30 02:00:25", "mfe_R": 2.93, "mae_R": 0.13, "hold_bars": 7}
