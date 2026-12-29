@@ -62,3 +62,4 @@
 {"farm": "A-US100", "entry_time": "2026-10-15 14:05:00+00:00", "side": "SELL", "entry": 29788.75, "risk": 217.75, "R": -1.0, "netR": -1.011, "reason": "SL", "wtouch": 2, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-23 14:19:07"}
 {"farm": "A-US100", "entry_time": "2026-12-23 18:20:00+00:00", "side": "BUY", "entry": 28017.5, "risk": 153.83, "R": 0.086, "netR": 0.071, "reason": "TIME", "wtouch": 1, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-24 03:49:08"}
 {"farm": "A-US100", "entry_time": "2026-12-29 18:55:00+00:00", "side": "SELL", "entry": 28027.5, "risk": 82.49, "R": 0.276, "netR": 0.248, "reason": "TIME", "wtouch": 2, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-30 04:19:08"}
+{"farm": "A-US100", "entry_time": "2026-12-29 20:35:00+00:00", "side": "SELL", "entry": 28032.25, "risk": 84.61, "R": 0.024, "netR": -0.003, "reason": "TIME", "wtouch": 2, "need_touches": 2, "mode": "observe", "logged_at": "2026-12-30 05:49:08"}
