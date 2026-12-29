@@ -2029,3 +2029,4 @@
 {"kind": "update", "target": "TF-0278", "logged_at": "2026-12-30 00:30:10", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3575.45, "sl": 3583.34, "tp": 3539.41, "risk": 7.89, "entry_time": 1798557300, "entry_jst": "2026-12-30 00:15", "rr": 4.57}
 {"kind": "update", "target": "TF-0278", "logged_at": "2026-12-30 00:30:10", "mfe_R": 1.99, "mae_R": 0.13, "hold_bars": 1}
 {"kind": "update", "target": "TF-0278", "logged_at": "2026-12-30 00:45:26", "mfe_R": 1.99, "mae_R": 0.13, "hold_bars": 2}
+{"kind": "update", "target": "TF-0278", "logged_at": "2026-12-30 01:00:14", "mfe_R": 2.03, "mae_R": 0.13, "hold_bars": 3}
