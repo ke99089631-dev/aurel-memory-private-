@@ -2018,3 +2018,6 @@
 {"kind": "update", "target": "TF-0276", "logged_at": "2026-12-29 11:40:25", "status": "retest", "rtime": 1797530700, "rjst": "2026-12-18 03:05", "rlo": 3710.03, "rhi": 3714.53}
 {"kind": "update", "target": "TF-0276", "logged_at": "2026-12-29 11:40:25", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3714.87, "sl": 3709.83, "tp": 3807.07, "risk": 5.04, "entry_time": 1797531300, "entry_jst": "2026-12-18 03:15", "rr": 18.29}
 {"kind": "update", "target": "TF-0276", "logged_at": "2026-12-29 11:40:25", "status": "closed", "exit": 3709.83, "exit_reason": "SL", "exit_time": 1797532200, "exit_jst": "2026-12-18 03:30", "hold_bars": 4, "mfe_R": 0.85, "mae_R": 1.57, "R": -1.0, "netR": -1.111}
+{"id": "TF-0277", "kind": "tf", "tf": 5, "logged_at": "2026-12-29 23:40:13", "btime": 1798554900, "bjst": "2026-12-29 23:35", "dir": -1, "side": "SELL", "wall": 3582.6, "width": 41.45, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0277", "logged_at": "2026-12-29 23:45:18", "status": "retest", "rtime": 1798555200, "rjst": "2026-12-29 23:40", "rlo": 3574.88, "rhi": 3581.01}
+{"id": "TF-0278", "kind": "tf", "tf": 15, "logged_at": "2026-12-29 23:45:18", "btime": 1798554600, "bjst": "2026-12-29 23:30", "dir": -1, "side": "SELL", "wall": 3581.73, "width": 42.32, "zone": "中立", "status": "break"}
