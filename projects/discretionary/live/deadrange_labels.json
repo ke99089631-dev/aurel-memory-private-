@@ -4,28 +4,28 @@
  "fake_th": 0.6,
  "streak_th": 3,
  "n_needed": 30,
- "generated": "2026-12-29 06:45",
+ "generated": "2026-12-30 06:45",
  "summary": {
   "all": {
-   "n": 617,
-   "avg_R": 0.091,
-   "sum_R": 56.33,
-   "win": 46.4,
+   "n": 621,
+   "avg_R": 0.085,
+   "sum_R": 52.96,
+   "win": 46.1,
    "max_dd_R": -20.53
   },
   "dead": {
-   "n": 89,
-   "avg_R": 0.198,
-   "sum_R": 17.64,
-   "win": 50.6,
+   "n": 90,
+   "avg_R": 0.185,
+   "sum_R": 16.64,
+   "win": 50.0,
    "max_dd_R": -9.84
   },
   "not_dead": {
-   "n": 528,
-   "avg_R": 0.073,
-   "sum_R": 38.69,
-   "win": 45.6,
-   "max_dd_R": -27.79
+   "n": 531,
+   "avg_R": 0.068,
+   "sum_R": 36.32,
+   "win": 45.4,
+   "max_dd_R": -28.4
   }
  },
  "labels": {
@@ -5581,6 +5581,42 @@
    "dead": false,
    "R": 0.754,
    "entry_jst": "2026-12-28 11:05"
+  },
+  "S-0884": {
+   "version": "deadrange_v1",
+   "fake10": 0.7,
+   "fake_n": 10,
+   "streak": 0,
+   "dead": false,
+   "R": -0.37,
+   "entry_jst": "2026-12-28 11:45"
+  },
+  "S-0885": {
+   "version": "deadrange_v1",
+   "fake10": 0.6,
+   "fake_n": 10,
+   "streak": 1,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-29 13:05"
+  },
+  "S-0886": {
+   "version": "deadrange_v1",
+   "fake10": 0.6,
+   "fake_n": 10,
+   "streak": 2,
+   "dead": false,
+   "R": -1.0,
+   "entry_jst": "2026-12-29 15:10"
+  },
+  "S-0888": {
+   "version": "deadrange_v1",
+   "fake10": 0.6,
+   "fake_n": 10,
+   "streak": 3,
+   "dead": true,
+   "R": -1.0,
+   "entry_jst": "2026-12-29 22:45"
   }
  }
 }
