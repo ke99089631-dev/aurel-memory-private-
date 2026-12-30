@@ -17123,3 +17123,5 @@
 {"kind": "update", "target": "S-0900", "logged_at": "2026-12-31 01:30:03", "reaccel": {"retest_time": 1798647900, "retest_jst": "2026-12-31 01:25", "retest_tol": 2.86, "status": "waiting"}, "reaccel_frozen": true}
 {"kind": "update", "target": "S-0899", "logged_at": "2026-12-31 01:35:04", "waiting_resolved": true, "status": "no_retest"}
 {"kind": "update", "target": "S-0900", "logged_at": "2026-12-31 01:35:04", "waiting_resolved": true, "entry": 3525.75, "entry_time": 1798648200, "entry_jst": "2026-12-31 01:30", "status": "open", "mfe_R": 0.03, "mae_R": 0.41, "hold_bars": 0}
+{"kind": "update", "target": "S-0900", "logged_at": "2026-12-31 01:50:05", "frozen": true, "mfe_R": 0.15, "mae_R": 0.41, "hold_bars": 3}
+{"kind": "update", "target": "S-0900", "logged_at": "2026-12-31 01:50:05", "reaccel": {"retest_time": 1798647900, "retest_jst": "2026-12-31 01:25", "retest_tol": 2.86, "entry": 3526.42, "entry_time": 1798649100, "entry_jst": "2026-12-31 01:45", "sl": 3535.0, "tp": 3496.995, "swing": 3529.54, "wait_bars": 4, "status": "open", "mfe_R": 0.24, "mae_R": 0.08, "hold_bars": 0}, "reaccel_frozen": true}
