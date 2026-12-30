@@ -2134,3 +2134,7 @@
 {"kind": "update", "target": "TF-0296", "logged_at": "2026-12-31 03:15:16", "mfe_R": 0.8, "mae_R": 0.6, "hold_bars": 3}
 {"kind": "update", "target": "TF-0298", "logged_at": "2026-12-31 03:15:16", "status": "no_resume"}
 {"kind": "update", "target": "TF-0296", "logged_at": "2026-12-31 03:30:06", "status": "closed", "exit": 3522.7, "exit_reason": "SL", "exit_time": 1798654500, "exit_jst": "2026-12-31 03:15", "hold_bars": 4, "mfe_R": 0.8, "mae_R": 1.09, "R": -1.0, "netR": -1.112}
+{"id": "TF-0299", "kind": "tf", "tf": 5, "logged_at": "2026-12-31 06:35:23", "btime": 1797862200, "bjst": "2026-12-21 23:10", "dir": -1, "side": "SELL", "wall": 3624.24, "width": 65.79, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0299", "logged_at": "2026-12-31 06:35:23", "status": "retest", "rtime": 1797862500, "rjst": "2026-12-21 23:15", "rlo": 3619.86, "rhi": 3626.64}
+{"kind": "update", "target": "TF-0299", "logged_at": "2026-12-31 06:35:23", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3621.82, "sl": 3626.84, "tp": 3558.45, "risk": 5.02, "entry_time": 1797863100, "entry_jst": "2026-12-21 23:25", "rr": 12.62}
+{"kind": "update", "target": "TF-0299", "logged_at": "2026-12-31 06:35:23", "status": "closed", "exit": 3626.84, "exit_reason": "SL", "exit_time": 1797863400, "exit_jst": "2026-12-21 23:30", "hold_bars": 2, "mfe_R": 1.76, "mae_R": 1.12, "R": -1.0, "netR": -1.112}
