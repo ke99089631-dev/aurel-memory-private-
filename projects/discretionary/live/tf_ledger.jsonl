@@ -2121,3 +2121,5 @@
 {"id": "TF-0295", "kind": "tf", "tf": 5, "logged_at": "2026-12-31 02:00:27", "btime": 1798649700, "bjst": "2026-12-31 01:55", "dir": -1, "side": "SELL", "wall": 3521.5, "width": 51.24, "zone": "ダマシ巣", "status": "break"}
 {"id": "TF-0296", "kind": "tf", "tf": 15, "logged_at": "2026-12-31 02:00:27", "btime": 1798649100, "bjst": "2026-12-31 01:45", "dir": -1, "side": "SELL", "wall": 3521.5, "width": 51.24, "zone": "ダマシ巣", "status": "break"}
 {"kind": "update", "target": "TF-0295", "logged_at": "2026-12-31 02:05:05", "status": "retest", "rtime": 1798650000, "rjst": "2026-12-31 02:00", "rlo": 3515.87, "rhi": 3519.94}
+{"kind": "update", "target": "TF-0296", "logged_at": "2026-12-31 02:15:27", "status": "retest", "rtime": 1798650000, "rjst": "2026-12-31 02:00", "rlo": 3515.87, "rhi": 3522.5}
+{"kind": "update", "target": "TF-0295", "logged_at": "2026-12-31 02:20:09", "status": "skip_risk", "entry": 3521.03, "sl": 3520.14, "tp": 3470.26, "risk": -0.89, "entry_time": 1798650900, "entry_jst": "2026-12-31 02:15", "rr": null}
