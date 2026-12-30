@@ -2133,3 +2133,4 @@
 {"kind": "update", "target": "TF-0298", "logged_at": "2026-12-31 03:00:27", "status": "retest", "rtime": 1798652700, "rjst": "2026-12-31 02:45", "rlo": 3513.69, "rhi": 3517.59}
 {"kind": "update", "target": "TF-0296", "logged_at": "2026-12-31 03:15:16", "mfe_R": 0.8, "mae_R": 0.6, "hold_bars": 3}
 {"kind": "update", "target": "TF-0298", "logged_at": "2026-12-31 03:15:16", "status": "no_resume"}
+{"kind": "update", "target": "TF-0296", "logged_at": "2026-12-31 03:30:06", "status": "closed", "exit": 3522.7, "exit_reason": "SL", "exit_time": 1798654500, "exit_jst": "2026-12-31 03:15", "hold_bars": 4, "mfe_R": 0.8, "mae_R": 1.09, "R": -1.0, "netR": -1.112}
