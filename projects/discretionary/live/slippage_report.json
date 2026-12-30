@@ -1,55 +1,86 @@
 {
  "summary": {
-  "n": 0,
+  "n": 2,
   "entry_slip_0.3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 0.03,
+   "mean": 0.015,
+   "p90": 0.03,
+   "adverse_share": 50.0
   },
   "entry_slip_1": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 0.19,
+   "mean": 0.095,
+   "p90": 0.19,
+   "adverse_share": 50.0
   },
   "entry_slip_3": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 0.54,
+   "mean": 0.365,
+   "p90": 0.54,
+   "adverse_share": 100.0
   },
   "entry_slip_120": {
-   "n": 0,
-   "median": null,
-   "mean": 0.0,
-   "p90": null,
-   "adverse_share": 0.0
+   "n": 2,
+   "median": 1.62,
+   "mean": 1.415,
+   "p90": 1.62,
+   "adverse_share": 100.0
   },
   "sl": {
-   "n": 0,
-   "measured": 0,
+   "n": 1,
+   "measured": 1,
    "not_triggered_on_tick": 0,
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.07,
+   "p90": 0.07,
+   "max": 0.07
   },
   "tp": {
-   "n": 0,
-   "fill_ok": 0,
+   "n": 1,
+   "fill_ok": 1,
    "fill_miss": 0
   },
   "spread_at_entry": {
-   "median": null,
-   "p90": null,
-   "max": null
+   "median": 0.15,
+   "p90": 0.15,
+   "max": 0.15
   },
-  "open_vs_tick_abs_median": null,
+  "open_vs_tick_abs_median": 0.0,
   "adopt_latency_s": 1.0,
-  "generated": "2026-12-30 22:22:12"
+  "generated": "2026-12-30 22:52:28"
  },
- "rows": []
+ "rows": [
+  {
+   "id": "S-0895",
+   "side": "SELL",
+   "risk": 3.099999999999909,
+   "exit_reason": "TP",
+   "R": 2.857,
+   "bid0": 3531.55,
+   "spread_pt": 0.15,
+   "slip_0.3": 0.0,
+   "slip_1": 0.0,
+   "slip_3": 0.19,
+   "slip_120": 1.62,
+   "open_vs_tick": 0.0,
+   "tp_fill_ok": true
+  },
+  {
+   "id": "S-0896",
+   "side": "SELL",
+   "risk": 2.549999999999727,
+   "exit_reason": "SL",
+   "R": -1.0,
+   "bid0": 3529.38,
+   "spread_pt": 0.15,
+   "slip_0.3": 0.03,
+   "slip_1": 0.19,
+   "slip_3": 0.54,
+   "slip_120": 1.21,
+   "open_vs_tick": 0.0,
+   "sl_slip": 0.07
+  }
+ ]
 }
