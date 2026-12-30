@@ -10254,3 +10254,7 @@ RuntimeError: yfinance ES=F 取得0件
 [live観測] yfinance ES=F 取得中...
   M5 13295本 (2026-10-20 04:05:00+00:00..2026-12-30 19:00:00+00:00)
   新規記録 0本 / 台帳累計 72本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_b_forward_ledger.jsonl
+[live観測] yfinance ES=F 取得中...
+  M5 13307本 (2026-10-20 04:05:00+00:00..2026-12-30 20:00:00+00:00)
+  新規記録 1本 / 台帳累計 73本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_b_forward_ledger.jsonl
+    2026-12-30 19:45:00+00:00 SELL entry7369.8 risk30.4 R+0.05 net+0.03
