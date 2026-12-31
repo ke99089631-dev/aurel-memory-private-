@@ -433,3 +433,6 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [observe・発注せず記録のみ] S-0900 SELL outer(reaccel) SL3535.000 TP3496.995
 [observe・発注せず記録のみ] S-0901 SELL mid(reaccel) SL3526.648 TP3516.735
 [observe・発注せず記録のみ] S-0902 SELL outer(reaccel) SL3524.518 TP3513.651
+[LIVE→発注] 新規発火 T2-1798679700 SELL outer_sb(touch2sb) lot0.01 SL3533.177 TP3463.498 (entry≈3518.580 wall3513.690)
+   結果 ok=True retcode=10009 deal=57579127
+[snapshot error・継続] PermissionError(13, 'アクセスが拒否されました。')
