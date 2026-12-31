@@ -2143,3 +2143,4 @@
 {"kind": "update", "target": "TF-0300", "logged_at": "2026-12-31 10:25:22", "status": "no_resume"}
 {"id": "TF-0301", "kind": "tf", "tf": 5, "logged_at": "2026-12-31 12:35:16", "btime": 1798687800, "bjst": "2026-12-31 12:30", "dir": 1, "side": "BUY", "wall": 3572.74, "width": 63.51, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0301", "logged_at": "2026-12-31 12:40:21", "status": "retest", "rtime": 1798688100, "rjst": "2026-12-31 12:35", "rlo": 3571.32, "rhi": 3576.82}
+{"kind": "update", "target": "TF-0301", "logged_at": "2026-12-31 12:55:11", "status": "no_resume"}
