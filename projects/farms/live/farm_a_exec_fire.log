@@ -61230,3 +61230,15 @@ RuntimeError: MT5Farm initialize失敗: (-6, 'Terminal: Authorization failed')
 [接続] 畑A 806782 / VantageTradingLtd-Demo / 残高1014.63 / NAS100.r  armed=True
 [!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
 [終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高1014.63 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[紙双子・決着] cid1798662300 SELL TP R1.497
+[終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高1014.63 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[紙双子・決着] cid1798661700 SELL TP R1.908
+[終了]
+[接続] 畑A 806782 / VantageTradingLtd-Demo / 残高1014.63 / NAS100.r  armed=True
+[!!] 二重ロック解錠=LIVEデモ発注モード。NAS100.rに実際に撃ちます。
+[決着記録] SELL 64187923 建値27645.78→出口27345.92 TP R3.147 損益30.11
+[終了]
