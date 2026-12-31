@@ -2165,3 +2165,7 @@
 {"id": "TF-0307", "kind": "tf", "tf": 15, "logged_at": "2027-01-01 02:35:10", "btime": 1797933600, "bjst": "2026-12-22 19:00", "dir": -1, "side": "SELL", "wall": 3587.02, "width": 64.7, "zone": "中立", "status": "break"}
 {"kind": "update", "target": "TF-0307", "logged_at": "2027-01-01 02:35:10", "status": "retest", "rtime": 1797934500, "rjst": "2026-12-22 19:15", "rlo": 3582.74, "rhi": 3587.1}
 {"kind": "update", "target": "TF-0307", "logged_at": "2027-01-01 02:35:10", "status": "no_resume"}
+{"id": "TF-0308", "kind": "tf", "tf": 5, "logged_at": "2027-01-01 05:35:28", "btime": 1797943800, "bjst": "2026-12-22 21:50", "dir": -1, "side": "SELL", "wall": 3576.5, "width": 71.31, "zone": "中立", "status": "break"}
+{"kind": "update", "target": "TF-0308", "logged_at": "2027-01-01 05:35:28", "status": "retest", "rtime": 1797944100, "rjst": "2026-12-22 21:55", "rlo": 3572.15, "rhi": 3577.04}
+{"kind": "update", "target": "TF-0308", "logged_at": "2027-01-01 05:35:28", "status": "open", "mfe_R": 0.0, "mae_R": 0.0, "hold_bars": 0, "entry": 3570.96, "sl": 3577.24, "tp": 3505.19, "risk": 6.28, "entry_time": 1797944700, "entry_jst": "2026-12-22 22:05", "rr": 10.47}
+{"kind": "update", "target": "TF-0308", "logged_at": "2027-01-01 05:35:28", "status": "closed", "exit": 3577.24, "exit_reason": "SL", "exit_time": 1797945000, "exit_jst": "2026-12-22 22:10", "hold_bars": 2, "mfe_R": 0.01, "mae_R": 1.08, "R": -1.0, "netR": -1.089}
