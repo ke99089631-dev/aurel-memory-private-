@@ -10379,3 +10379,7 @@ OpenBLAS error: Memory allocation still failed after 10 retries, giving up.
 [live観測] yfinance NQ=F 取得中...
   M5 13390本 (2026-10-20 04:05:00+00:00..2026-12-31 04:00:00+00:00)
   新規記録 0本 / 台帳累計 66本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_a_forward_ledger.jsonl
+[live観測] yfinance NQ=F 取得中...
+  M5 13075本 (2026-10-21 04:05:00+00:00..2026-12-31 05:00:00+00:00)
+  新規記録 1本 / 台帳累計 67本 → C:\Users\user\.aurel\memory\projects\farms\live\farm_a_forward_ledger.jsonl
+    2026-12-30 16:30:00+00:00 SELL entry27874.8 risk120.4 R+0.51 net+0.49
