@@ -438,3 +438,5 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8f in position 0: invalid 
 [snapshot error・継続] PermissionError(13, 'アクセスが拒否されました。')
 [observe・発注せず記録のみ] S-0905 BUY mid(reaccel) SL3523.900 TP3538.110
 [snapshot error・継続] PermissionError(13, 'アクセスが拒否されました。')
+[observe・発注せず記録のみ] S-0906 BUY outer(reaccel) SL3543.028 TP3574.000
+[observe・発注せず記録のみ] S-0907 BUY outer(reaccel) SL3546.085 TP3596.967
