@@ -4090,3 +4090,6 @@ Failed to authenticate: OAuth session expired and could not be refreshed
 ========== 2027/01/01  3:30:02.27 refute start ==========
 Failed to authenticate: OAuth session expired and could not be refreshed
 2027/01/01  3:30:08.17 done
+========== 2027/01/01  9:30:02.91 refute start ==========
+Failed to authenticate: OAuth session expired and could not be refreshed
+2027/01/01  9:30:08.23 done
